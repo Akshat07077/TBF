@@ -1,0 +1,97 @@
+"use client";
+
+import { useCart } from "@/components/providers/Providers";
+import { Button } from "@/components/ui/Button";
+import { DeliveryInfo } from "@/components/delivery/DeliveryInfo";
+import { QuantitySelector } from "@/components/ui/QuantitySelector";
+import { Stars } from "@/components/ui/Stars";
+import { productWhatsappMessage, whatsappHref } from "@/lib/businessConfig";
+import { formatINR } from "@/lib/format";
+import type { Product } from "@/types";
+import Image from "next/image";
+import Link from "next/link";
+import { useState } from "react";
+
+export function ProductDetails({ product }: { product: Product }) {
+  const { addItem } = useCart();
+  const [quantity, setQuantity] = useState(1);
+  const [added, setAdded] = useState(false);
+
+  function add() {
+    addItem({ productId: product.id, quantity, mode: "once" });
+    setAdded(true);
+    window.setTimeout(() => setAdded(false), 1400);
+  }
+
+  return (
+    <div className="grid items-start gap-10 lg:grid-cols-12">
+      <div className="lg:col-span-7">
+        <div className="relative aspect-[4/5] overflow-hidden bg-paper-2 sm:aspect-[5/4]">
+          <Image
+            src={product.image}
+            alt={product.imageAlt}
+            fill
+            priority
+            sizes="(max-width: 1024px) 100vw, 58vw"
+            className="object-cover"
+          />
+        </div>
+      </div>
+      <div className="lg:col-span-5 lg:pt-4">
+        <p className="text-[11px] uppercase tracking-[0.2em] text-gold">{product.category.replace("-", " ")}</p>
+        <h1 className="display mt-3 text-[clamp(2.6rem,5vw,4.4rem)]">{product.name}</h1>
+        <div className="mt-4">
+          <Stars rating={product.rating} reviews={product.reviews} />
+        </div>
+        <p className="mt-5 font-display text-3xl tracking-[-0.03em]">
+          {formatINR(product.price)}
+          <span className="ml-2 font-sans text-base text-muted">/ {product.unit}</span>
+        </p>
+        <p className="mt-4 max-w-md text-base leading-relaxed text-muted">{product.description}</p>
+
+        <div className="mt-6">
+          <p className="mb-2 text-[11px] uppercase tracking-[0.16em] text-muted">Quantity</p>
+          <QuantitySelector value={quantity} onChange={setQuantity} />
+        </div>
+
+        <div className="mt-6">
+          <DeliveryInfo />
+        </div>
+
+        <div className="mt-6 flex flex-col gap-3">
+          <Button type="button" onClick={add} disabled={!product.available}>
+            {product.available ? (added ? "Added to cart" : "Add to cart") : "Out of stock"}
+          </Button>
+          {product.subscriptionAvailable && product.available ? (
+            <Button href={`/subscription?product=${product.slug}`} variant="secondary">
+              Subscribe & Save
+            </Button>
+          ) : null}
+          <a
+            href={whatsappHref(productWhatsappMessage(product.name, product.unit))}
+            target="_blank"
+            rel="noreferrer"
+            className="text-center text-sm text-muted underline-offset-4 hover:text-ink hover:underline"
+          >
+            Order on WhatsApp
+          </a>
+        </div>
+
+        <div className="mt-10 border-t border-line pt-6">
+          <h2 className="font-display text-2xl tracking-[-0.03em]">Why you will love it</h2>
+          <ul className="mt-4 space-y-2 text-sm text-ink-soft">
+            {product.details.map((detail) => (
+              <li key={detail} className="flex gap-3">
+                <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-gold" />
+                {detail}
+              </li>
+            ))}
+          </ul>
+          <Link href="/shop" className="mt-6 inline-block text-sm underline-offset-4 hover:underline">
+            Continue browsing
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+}

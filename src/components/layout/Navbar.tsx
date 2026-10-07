@@ -1,0 +1,158 @@
+"use client";
+
+import { useCart } from "@/components/providers/Providers";
+import { Logo } from "@/components/ui/Logo";
+import { products } from "@/data/products";
+import { cn } from "@/lib/format";
+import { Menu, Search, ShoppingBag, User, X } from "lucide-react";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useMemo, useState } from "react";
+
+const links = [
+  { href: "/shop", label: "Shop" },
+  { href: "/categories", label: "Categories" },
+  { href: "/subscription", label: "Subscriptions" },
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
+];
+
+export function Navbar() {
+  const pathname = usePathname();
+  const router = useRouter();
+  const { count, openCart } = useCart();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [query, setQuery] = useState("");
+
+  function closeOverlays() {
+    setMenuOpen(false);
+    setSearchOpen(false);
+  }
+
+  useEffect(() => {
+    document.body.style.overflow = menuOpen || searchOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [menuOpen, searchOpen]);
+
+  const results = useMemo(() => {
+    const needle = query.trim().toLowerCase();
+    if (!needle) return products.slice(0, 5);
+    return products
+      .filter((product) => product.name.toLowerCase().includes(needle) || product.description.toLowerCase().includes(needle))
+      .slice(0, 6);
+  }, [query]);
+
+  function active(href: string) {
+    return pathname === href || pathname.startsWith(`${href}/`);
+  }
+
+  return (
+    <header className="sticky top-0 z-40 border-b border-line bg-paper/90 backdrop-blur-md">
+      <div className="shell flex h-[72px] items-center justify-between gap-3">
+        <Logo />
+        <nav className="hidden items-center gap-6 lg:flex" aria-label="Primary">
+          {links.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className={cn("text-sm", active(link.href) ? "text-ink" : "text-muted hover:text-ink")}
+              aria-current={active(link.href) ? "page" : undefined}
+            >
+              {link.label}
+            </Link>
+          ))}
+        </nav>
+        <div className="flex items-center gap-1 sm:gap-2">
+          <button type="button" className="grid h-10 w-10 place-items-center" aria-label="Search products" onClick={() => setSearchOpen(true)}>
+            <Search size={18} />
+          </button>
+          <Link href="/account" className="hidden h-10 w-10 place-items-center sm:grid" aria-label="Account">
+            <User size={18} />
+          </Link>
+          <button type="button" className="relative grid h-10 w-10 place-items-center" aria-label={`Open cart, ${count} ${count === 1 ? "item" : "items"}`} onClick={openCart}>
+            <ShoppingBag size={18} />
+            {count > 0 ? (
+              <span className="absolute right-1 top-1 grid h-4 min-w-4 place-items-center bg-green px-1 text-[10px] text-cream">
+                {count}
+              </span>
+            ) : null}
+          </button>
+          <Link href="/subscription" className="ml-1 hidden h-10 items-center bg-green px-4 text-sm text-cream hover:bg-green-2 lg:inline-flex">
+            Subscribe
+          </Link>
+          <button type="button" className="grid h-10 w-10 place-items-center lg:hidden" aria-label={menuOpen ? "Close menu" : "Open menu"} onClick={() => setMenuOpen((open) => !open)}>
+            {menuOpen ? <X size={18} /> : <Menu size={18} />}
+          </button>
+        </div>
+      </div>
+
+      {menuOpen ? (
+        <div className="fixed inset-0 z-50 bg-paper lg:hidden">
+          <div className="shell flex h-[72px] items-center justify-between">
+            <Logo />
+            <button type="button" aria-label="Close menu" onClick={() => setMenuOpen(false)} className="grid h-10 w-10 place-items-center">
+              <X size={18} />
+            </button>
+          </div>
+          <nav className="shell flex flex-col gap-4 pt-6" aria-label="Mobile">
+            {links.map((link) => (
+              <Link key={link.href} href={link.href} onClick={closeOverlays} className="font-display text-4xl tracking-[-0.03em]">
+                {link.label}
+              </Link>
+            ))}
+            <Link href="/account" onClick={closeOverlays} className="pt-4 text-sm text-muted">
+              Account
+            </Link>
+            <Link href="/subscription" onClick={closeOverlays} className="mt-4 inline-flex h-12 items-center justify-center bg-green text-cream">
+              Subscribe
+            </Link>
+          </nav>
+        </div>
+      ) : null}
+
+      {searchOpen ? (
+        <div className="fixed inset-0 z-50 bg-ink/40" role="dialog" aria-modal="true" aria-label="Search products">
+          <div className="mx-auto mt-16 w-[min(640px,calc(100%-2rem))] bg-cream p-5 shadow-xl sm:mt-24">
+            <div className="flex items-center justify-between">
+              <p className="text-[11px] uppercase tracking-[0.18em] text-muted">Search the farm shop</p>
+              <button type="button" aria-label="Close search" onClick={() => setSearchOpen(false)}>
+                <X size={18} />
+              </button>
+            </div>
+            <form
+              className="mt-4"
+              onSubmit={(event) => {
+                event.preventDefault();
+                router.push(query.trim() ? `/shop?q=${encodeURIComponent(query.trim())}` : "/shop");
+                setSearchOpen(false);
+              }}
+            >
+              <input
+                autoFocus
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                placeholder="Milk, paneer, palak..."
+                className="field"
+                aria-label="Search products"
+              />
+            </form>
+            <ul className="mt-4 divide-y divide-line">
+              {results.map((product) => (
+                <li key={product.id}>
+                  <Link href={`/product/${product.slug}`} onClick={closeOverlays} className="flex items-center justify-between py-3 text-sm hover:text-green">
+                    <span>{product.name}</span>
+                    <span className="text-muted">{product.unit}</span>
+                  </Link>
+                </li>
+              ))}
+              {results.length === 0 ? <li className="py-6 text-sm text-muted">No products match that search.</li> : null}
+            </ul>
+          </div>
+        </div>
+      ) : null}
+    </header>
+  );
+}

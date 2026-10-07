@@ -1,0 +1,127 @@
+export type CategorySlug = "vegetables" | "fruits" | "dairy" | "farm-essentials";
+
+export type Frequency = "daily" | "weekly" | "monthly";
+
+export type PurchaseMode = "once" | "subscribe";
+
+export type Product = {
+  id: string;
+  name: string;
+  slug: string;
+  category: CategorySlug;
+  description: string;
+  details: string[];
+  price: number;
+  unit: string;
+  image: string;
+  imageAlt: string;
+  rating: number;
+  reviews: number;
+  available: boolean;
+  subscriptionAvailable: boolean;
+  featured?: boolean;
+};
+
+export type Category = {
+  slug: CategorySlug;
+  name: string;
+  description: string;
+  image: string;
+  imageAlt: string;
+};
+
+export type CartLine = {
+  id: string;
+  productId: string;
+  quantity: number;
+  mode: PurchaseMode;
+  frequency?: Frequency;
+  deliveryDay?: string;
+  startDate?: string;
+};
+
+export type PaymentMethod = "upi" | "card" | "cod";
+
+export type PlacedOrder = {
+  id: string;
+  createdAt: string;
+  customerName: string;
+  phone: string;
+  email: string;
+  addressLine: string;
+  area: string;
+  city: string;
+  pincode: string;
+  slotLabel: string;
+  payment: PaymentMethod;
+  lines: Array<{
+    name: string;
+    unit: string;
+    quantity: number;
+    price: number;
+    mode: PurchaseMode;
+    frequency?: Frequency;
+    deliveryDay?: string;
+  }>;
+  subtotal: number;
+  delivery: number;
+  total: number;
+};
+
+export type OrderStatus =
+  | "Pending"
+  | "Confirmed"
+  | "Packed"
+  | "Out for Delivery"
+  | "Delivered"
+  | "Cancelled";
+
+export type SubscriptionStatus = "Active" | "Paused" | "Cancelled";
+
+export type AdminOrder = {
+  id: string;
+  customer: string;
+  items: string;
+  itemCount: number;
+  amount: number;
+  payment: string;
+  delivery: string;
+  status: OrderStatus;
+};
+
+export type AdminSubscription = {
+  id: string;
+  customer: string;
+  product: string;
+  quantity: string;
+  frequency: string;
+  deliveryDay: string;
+  nextDelivery: string;
+  status: SubscriptionStatus;
+};
+
+export type AdminCustomer = {
+  id: string;
+  name: string;
+  since: string;
+  orders: number;
+  subscriptions: number;
+  spend: number;
+};
+
+export type AdminCoupon = {
+  id: string;
+  code: string;
+  detail: string;
+  status: "Active" | "Paused";
+};
+
+export type AdminProduct = {
+  id: string;
+  name: string;
+  category: string;
+  price: number;
+  unit: string;
+  stock: number;
+  status: "In stock" | "Low" | "Out";
+};
