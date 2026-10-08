@@ -25,8 +25,8 @@ export function ProductDetails({ product }: { product: Product }) {
 
   return (
     <div className="grid items-start gap-10 lg:grid-cols-12">
-      <div className="lg:col-span-7">
-        <div className="relative aspect-[4/5] overflow-hidden bg-paper-2 sm:aspect-[5/4]">
+      <div className="lg:col-span-6">
+        <div className="relative aspect-[4/3] overflow-hidden bg-paper-2">
           <Image
             src={product.image}
             alt={product.imageAlt}
@@ -37,7 +37,7 @@ export function ProductDetails({ product }: { product: Product }) {
           />
         </div>
       </div>
-      <div className="lg:col-span-5 lg:pt-4">
+      <div className="lg:col-span-6 lg:pt-2">
         <p className="text-[11px] uppercase tracking-[0.2em] text-gold">{product.category.replace("-", " ")}</p>
         <h1 className="display mt-3 text-[clamp(2.6rem,5vw,4.4rem)]">{product.name}</h1>
         <div className="mt-4">

@@ -14,9 +14,9 @@ export default function CategoriesPage() {
     <div className="shell py-10 md:py-14">
       <p className="text-[11px] uppercase tracking-[0.22em] text-gold">Categories</p>
       <h1 className="display mt-3 max-w-3xl text-[clamp(2.6rem,5vw,4.5rem)]">Ghee and oil, first.</h1>
-      <div className="mt-10 grid gap-4 md:grid-cols-2">
+      <div className="mt-8 grid gap-3 md:grid-cols-2">
         {categories.map((category) => (
-          <CategoryCard key={category.slug} category={category} />
+          <CategoryCard key={category.slug} category={category} compact />
         ))}
       </div>
       <Link href="/shop?collection=staples" className="mt-4 block border border-line bg-white px-6 py-6 hover:border-ink">

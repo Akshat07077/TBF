@@ -32,11 +32,11 @@ export function Hero() {
               <dd className="mt-1 font-display text-xl tracking-[-0.03em]">UPI or cash</dd>
             </div>
           </dl>
-          <p className="mt-4 text-xs text-muted">Morning window {businessConfig.morningWindow}. Slots are chosen at checkout.</p>
+          <p className="mt-4 text-xs text-muted">Morning window {businessConfig.morningWindow}.</p>
         </div>
         <div className="lg:col-span-6">
           <div className="relative">
-            <div className="relative aspect-[4/5] overflow-hidden bg-paper-2 sm:aspect-[5/4]">
+            <div className="relative aspect-[4/3] overflow-hidden bg-paper-2">
               <Image
                 src="/images/ghee-jar.jpg"
                 alt="A jar of ghee with a spoon"

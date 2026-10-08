@@ -21,7 +21,7 @@ export function ProductCard({ product }: { product: Product }) {
 
   return (
     <article className="flex flex-col">
-      <Link href={`/product/${product.slug}`} aria-label={product.name} className="relative block aspect-[4/5] overflow-hidden bg-paper-2">
+      <Link href={`/product/${product.slug}`} aria-label={product.name} className="relative block aspect-square overflow-hidden bg-paper-2">
         <Image
           src={product.image}
           alt={product.imageAlt}
