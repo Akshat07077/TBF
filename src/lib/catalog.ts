@@ -23,7 +23,7 @@ export function relatedProducts(product: Product, limit = 4) {
 }
 
 export function staples() {
-  return products.filter((product) => product.subscriptionAvailable && product.available);
+  return products.filter((product) => product.category === "ghee" || product.category === "oils");
 }
 
 export type ShopQuery = {
@@ -39,7 +39,7 @@ export function filterProducts(query: ShopQuery) {
   let list = [...products];
 
   if (query.collection === "staples") {
-    list = list.filter((product) => product.subscriptionAvailable);
+    list = list.filter((product) => product.category === "ghee" || product.category === "oils");
   }
 
   if (query.q) {

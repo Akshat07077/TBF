@@ -7,21 +7,21 @@ import type {
 } from "@/types";
 
 export const adminOrders: AdminOrder[] = [
-  { id: "TBF1042", customer: "Sample customer A", items: "Milk, Curd, Eggs", itemCount: 3, amount: 268, payment: "UPI", delivery: "Morning slot", status: "Out for Delivery" },
-  { id: "TBF1041", customer: "Sample customer B", items: "Paneer, Palak, Tomatoes", itemCount: 3, amount: 212, payment: "Cash on Delivery", delivery: "Evening slot", status: "Packed" },
-  { id: "TBF1038", customer: "Sample customer C", items: "Atta, Rice, Honey", itemCount: 3, amount: 370, payment: "UPI", delivery: "Morning slot", status: "Confirmed" },
+  { id: "TBF1042", customer: "Sample customer A", items: "Jar of Ghee, Mustard Oil", itemCount: 2, amount: 850, payment: "UPI", delivery: "Morning slot", status: "Out for Delivery" },
+  { id: "TBF1041", customer: "Sample customer B", items: "Tin of Ghee, Sesame Oil", itemCount: 2, amount: 1500, payment: "Cash on Delivery", delivery: "Evening slot", status: "Packed" },
+  { id: "TBF1038", customer: "Sample customer C", items: "Mustard Oil, Sesame Oil", itemCount: 2, amount: 530, payment: "UPI", delivery: "Morning slot", status: "Confirmed" },
   { id: "TBF1036", customer: "Sample customer D", items: "Milk, Eggs", itemCount: 2, amount: 220, payment: "Card", delivery: "Morning slot", status: "Delivered" },
   { id: "TBF1033", customer: "Sample customer E", items: "Mangoes, Bananas", itemCount: 2, amount: 215, payment: "UPI", delivery: "Evening slot", status: "Delivered" },
   { id: "TBF1029", customer: "Sample customer F", items: "Onions, Potatoes, Coriander", itemCount: 3, amount: 120, payment: "Cash on Delivery", delivery: "Morning slot", status: "Pending" },
   { id: "TBF1024", customer: "Sample customer A", items: "White Butter, Curd", itemCount: 2, amount: 248, payment: "UPI", delivery: "Morning slot", status: "Cancelled" },
-  { id: "TBF1018", customer: "Sample customer B", items: "Milk subscription refill", itemCount: 1, amount: 136, payment: "UPI", delivery: "Morning slot", status: "Delivered" },
+  { id: "TBF1018", customer: "Sample customer B", items: "Ghee subscription refill", itemCount: 1, amount: 640, payment: "UPI", delivery: "Morning slot", status: "Delivered" },
 ];
 
 export const adminSubscriptions: AdminSubscription[] = [
-  { id: "SUB-21", customer: "Sample customer A", product: "Farm Fresh Milk", quantity: "2 L", frequency: "Daily", deliveryDay: "Every day", nextDelivery: "Tomorrow", status: "Active" },
-  { id: "SUB-18", customer: "Sample customer B", product: "Farm Eggs", quantity: "6 pcs", frequency: "Weekly", deliveryDay: "Monday", nextDelivery: "Monday", status: "Active" },
-  { id: "SUB-16", customer: "Sample customer C", product: "Chakki Atta", quantity: "2 kg", frequency: "Monthly", deliveryDay: "1st", nextDelivery: "1 Nov", status: "Active" },
-  { id: "SUB-14", customer: "Sample customer D", product: "Set Curd", quantity: "400 g", frequency: "Weekly", deliveryDay: "Wednesday", nextDelivery: "Wednesday", status: "Paused" },
+  { id: "SUB-21", customer: "Sample customer A", product: "Jar of Ghee", quantity: "500 g", frequency: "Monthly", deliveryDay: "1st", nextDelivery: "1 Nov", status: "Active" },
+  { id: "SUB-18", customer: "Sample customer B", product: "Mustard Oil", quantity: "1 L", frequency: "Monthly", deliveryDay: "1st", nextDelivery: "1 Nov", status: "Active" },
+  { id: "SUB-16", customer: "Sample customer C", product: "Tin of Ghee", quantity: "1 kg", frequency: "Monthly", deliveryDay: "15th", nextDelivery: "15 Oct", status: "Active" },
+  { id: "SUB-14", customer: "Sample customer D", product: "Sesame Oil", quantity: "500 ml", frequency: "Monthly", deliveryDay: "1st", nextDelivery: "1 Nov", status: "Paused" },
   { id: "SUB-11", customer: "Sample customer E", product: "Fresh Paneer", quantity: "200 g", frequency: "Weekly", deliveryDay: "Friday", nextDelivery: "Friday", status: "Active" },
   { id: "SUB-07", customer: "Sample customer F", product: "Palak", quantity: "2 bunches", frequency: "Weekly", deliveryDay: "Tuesday", nextDelivery: "—", status: "Cancelled" },
 ];
@@ -42,11 +42,11 @@ export const adminCoupons: AdminCoupon[] = [
 ];
 
 export const adminInventorySeed: AdminProduct[] = [
-  { id: "p-milk", name: "Farm Fresh Milk", category: "Dairy", price: 68, unit: "1 L", stock: 86, status: "In stock" },
-  { id: "p-paneer", name: "Fresh Paneer", category: "Dairy", price: 120, unit: "200 g", stock: 24, status: "In stock" },
-  { id: "p-eggs", name: "Farm Eggs", category: "Farm Essentials", price: 84, unit: "6 pcs", stock: 40, status: "In stock" },
-  { id: "p-curd", name: "Set Curd", category: "Dairy", price: 48, unit: "400 g", stock: 18, status: "Low" },
-  { id: "p-butter", name: "White Butter", category: "Dairy", price: 160, unit: "200 g", stock: 12, status: "Low" },
+  { id: "p-ghee-500", name: "Jar of Ghee", category: "Ghee", price: 640, unit: "500 g", stock: 48, status: "In stock" },
+  { id: "p-ghee-1kg", name: "Tin of Ghee", category: "Ghee", price: 1180, unit: "1 kg", stock: 22, status: "In stock" },
+  { id: "p-ghee-200", name: "Small Tin of Ghee", category: "Ghee", price: 280, unit: "200 g", stock: 16, status: "Low" },
+  { id: "p-mustard", name: "Mustard Oil", category: "Oils", price: 210, unit: "1 L", stock: 36, status: "In stock" },
+  { id: "p-sesame", name: "Sesame Oil", category: "Oils", price: 320, unit: "500 ml", stock: 18, status: "Low" },
   { id: "p-atta", name: "Chakki Atta", category: "Farm Essentials", price: 52, unit: "1 kg", stock: 60, status: "In stock" },
   { id: "p-palak", name: "Palak", category: "Vegetables", price: 20, unit: "1 bunch", stock: 30, status: "In stock" },
   { id: "p-mango", name: "Seasonal Mangoes", category: "Fruits", price: 160, unit: "1 kg", stock: 15, status: "In stock" },

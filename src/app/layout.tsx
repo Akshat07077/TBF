@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     default: "Three Brothers Farms | Fresh Farm Products Delivered",
     template: "%s · Three Brothers Farms",
   },
-  description: "Shop fresh farm products from Three Brothers Farms and get convenient delivery to your doorstep.",
+  description: "Shop ghee and cooking oils from Three Brothers Farms and get convenient delivery to your doorstep.",
   applicationName: "Three Brothers Farms",
 };
 

@@ -11,7 +11,7 @@ export function CartView() {
     return (
       <div className="py-16">
         <h1 className="display text-5xl">Your cart is empty.</h1>
-        <p className="mt-3 text-muted">Add milk, vegetables, or a morning basket.</p>
+        <p className="mt-3 text-muted">Add ghee, oil, or the pantry set.</p>
         <Button href="/shop" className="mt-6">Shop fresh</Button>
       </div>
     );

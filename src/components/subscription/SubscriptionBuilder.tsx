@@ -20,7 +20,7 @@ export function SubscriptionBuilder() {
   const requestedPlan = params.get("plan");
   const initial = subscribable.find((product) => product.slug === requested) ?? subscribable[0];
   const initialFrequency: Frequency =
-    requestedPlan === "daily" || requestedPlan === "weekly" || requestedPlan === "monthly" ? requestedPlan : "weekly";
+    requestedPlan === "daily" || requestedPlan === "weekly" || requestedPlan === "monthly" ? requestedPlan : "monthly";
 
   const [pickedProduct, setPickedProduct] = useState<{ key: string | null; id: string } | null>(null);
   const [quantity, setQuantity] = useState(1);

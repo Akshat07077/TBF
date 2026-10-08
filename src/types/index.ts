@@ -1,4 +1,4 @@
-export type CategorySlug = "vegetables" | "fruits" | "dairy" | "farm-essentials";
+export type CategorySlug = "ghee" | "oils" | "vegetables" | "fruits" | "dairy" | "farm-essentials";
 
 export type Frequency = "daily" | "weekly" | "monthly";
 

@@ -62,11 +62,6 @@ export function ProductDetails({ product }: { product: Product }) {
           <Button type="button" onClick={add} disabled={!product.available}>
             {product.available ? (added ? "Added to cart" : "Add to cart") : "Out of stock"}
           </Button>
-          {product.subscriptionAvailable && product.available ? (
-            <Button href={`/subscription?product=${product.slug}`} variant="secondary">
-              Subscribe & Save
-            </Button>
-          ) : null}
           <a
             href={whatsappHref(productWhatsappMessage(product.name, product.unit))}
             target="_blank"

@@ -90,7 +90,7 @@ export function ShopBrowser() {
         </label>
       </div>
       <div className="mt-4 flex items-center justify-between text-sm text-muted">
-        <p>{products.length} {products.length === 1 ? "product" : "products"}{query.collection === "staples" ? " · daily essentials" : ""}</p>
+        <p>{products.length} {products.length === 1 ? "product" : "products"}{query.collection === "staples" ? " · ghee and oil" : ""}</p>
         {params.toString() ? (
           <button type="button" className="underline-offset-4 hover:underline" onClick={() => router.push("/shop")}>
             Clear filters

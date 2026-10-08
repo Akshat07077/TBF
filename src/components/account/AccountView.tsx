@@ -3,14 +3,14 @@
 import { useCart } from "@/components/providers/Providers";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
-import { formatINR, frequencyLabel } from "@/lib/format";
+import { formatINR } from "@/lib/format";
 import { useState } from "react";
 
 type SampleSub = { id: string; name: string; detail: string; status: "Active" | "Paused" };
 
 const sampleSubs: SampleSub[] = [
-  { id: "milk", name: "Farm Fresh Milk", detail: "1 L · Every day", status: "Active" },
-  { id: "eggs", name: "Farm Eggs", detail: "6 pcs · Every Monday", status: "Active" },
+  { id: "ghee", name: "Jar of Ghee", detail: "500 g · Every month", status: "Active" },
+  { id: "oil", name: "Mustard Oil", detail: "1 L · Every month", status: "Active" },
 ];
 
 export function AccountView() {
@@ -42,7 +42,6 @@ export function AccountView() {
                     <p className="font-medium">{order.id}</p>
                     <Badge tone="green">Confirmed</Badge>
                   </div>
-                  <p className="mt-1 text-sm text-muted">{order.slotLabel}</p>
                   <p className="mt-2 text-sm">{order.lines.map((line) => line.name).join(", ")}</p>
                   <p className="mt-2 text-sm tabular-nums">{formatINR(order.total)}</p>
                 </li>
@@ -83,7 +82,6 @@ export function AccountView() {
               </li>
             ))}
           </ul>
-          <p className="mt-3 text-xs text-muted">A placed subscription also appears in the cart and on the order as {frequencyLabel("weekly").toLowerCase()} when you choose that plan.</p>
         </section>
       </div>
     </div>

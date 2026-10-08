@@ -58,11 +58,6 @@ export function ProductCard({ product }: { product: Product }) {
           <Plus size={14} />
           {added ? "Added" : "Add to cart"}
         </button>
-        {product.subscriptionAvailable && product.available ? (
-          <Link href={`/subscription?product=${product.slug}`} className="text-muted hover:text-ink">
-            Subscribe
-          </Link>
-        ) : null}
       </div>
     </article>
   );

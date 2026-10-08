@@ -3,8 +3,6 @@
 import { OrderSummary } from "@/components/cart/CartDrawer";
 import { useCart } from "@/components/providers/Providers";
 import { Button } from "@/components/ui/Button";
-import { deliverySlots } from "@/data/site";
-import { businessConfig } from "@/lib/businessConfig";
 import { nextOrderId } from "@/lib/format";
 import type { PaymentMethod } from "@/types";
 import { useRouter } from "next/navigation";
@@ -21,7 +19,6 @@ export function CheckoutView() {
   const router = useRouter();
   const [placing, setPlacing] = useState(false);
   const [payment, setPayment] = useState<PaymentMethod>("upi");
-  const [slot, setSlot] = useState(deliverySlots[0].id);
   const [error, setError] = useState("");
 
   if (summary.lines.length === 0 && !placing) {
@@ -50,7 +47,6 @@ export function CheckoutView() {
     if (city.length < 2) return setError("Add a city.");
     if (!/^\d{6}$/.test(pincode)) return setError("Use a 6-digit PIN code.");
 
-    const slotLabel = deliverySlots.find((item) => item.id === slot)?.label ?? deliverySlots[0].label;
     setPlacing(true);
     saveOrder({
       id: nextOrderId(),
@@ -62,16 +58,14 @@ export function CheckoutView() {
       area,
       city,
       pincode,
-      slotLabel,
+      slotLabel: "To be confirmed",
       payment,
       lines: summary.lines.map((line) => ({
         name: line.product.name,
         unit: line.product.unit,
         quantity: line.quantity,
         price: line.product.price,
-        mode: line.mode,
-        frequency: line.frequency,
-        deliveryDay: line.deliveryDay,
+        mode: "once",
       })),
       subtotal: summary.subtotal,
       delivery: summary.delivery,
@@ -126,19 +120,6 @@ export function CheckoutView() {
               <span className="mb-1 block text-[11px] uppercase tracking-[0.14em] text-muted">PIN code</span>
               <input className="field" name="pincode" inputMode="numeric" autoComplete="postal-code" required />
             </label>
-          </div>
-        </section>
-
-        <section>
-          <h2 className="font-display text-2xl">Delivery schedule</h2>
-          <p className="mt-2 text-sm text-muted">These slots are illustrative until delivery areas are confirmed. Free delivery begins at ₹{businessConfig.freeDeliveryThreshold}.</p>
-          <div className="mt-4 grid gap-2">
-            {deliverySlots.map((item) => (
-              <label key={item.id} className={`flex cursor-pointer items-center gap-3 border px-4 py-3 ${slot === item.id ? "border-ink bg-white" : "border-line"}`}>
-                <input type="radio" name="slot" checked={slot === item.id} onChange={() => setSlot(item.id)} />
-                <span className="text-sm">{item.label}</span>
-              </label>
-            ))}
           </div>
         </section>
 

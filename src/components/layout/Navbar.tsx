@@ -134,7 +134,7 @@ export function Navbar() {
                 autoFocus
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
-                placeholder="Milk, paneer, palak..."
+                placeholder="Ghee, mustard oil..."
                 className="field"
                 aria-label="Search products"
               />

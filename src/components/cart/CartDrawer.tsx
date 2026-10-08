@@ -3,7 +3,7 @@
 import { useCart } from "@/components/providers/Providers";
 import { QuantitySelector } from "@/components/ui/QuantitySelector";
 import { businessConfig } from "@/lib/businessConfig";
-import { formatINR, frequencyLabel } from "@/lib/format";
+import { formatINR } from "@/lib/format";
 import { X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -32,11 +32,7 @@ export function OrderSummary({
                 <div className="flex items-start justify-between gap-3">
                   <div>
                     <p className="font-medium leading-tight">{line.product.name}</p>
-                    <p className="mt-1 text-xs text-muted">
-                      {line.mode === "subscribe"
-                        ? `${frequencyLabel(line.frequency)}${line.deliveryDay ? ` · ${line.deliveryDay}` : ""}`
-                        : line.product.unit}
-                    </p>
+                    <p className="mt-1 text-xs text-muted">{line.product.unit}</p>
                   </div>
                   <button type="button" onClick={() => removeLine(line.id)} aria-label={`Remove ${line.product.name}`} className="text-muted hover:text-ink">
                     <X size={16} />

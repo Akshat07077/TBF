@@ -35,7 +35,7 @@ export const plans = [
   {
     id: "monthly" as const,
     name: "Monthly",
-    text: "Convenient monthly planning",
+    text: "The usual rhythm for ghee and oil",
   },
 ];
 
@@ -66,30 +66,30 @@ export const journey = [
     step: "03",
     title: "Delivery",
     text: "The basket leaves in a morning or evening slot.",
-    image: "/images/carrots.jpg",
-    imageAlt: "A bunch of carrots ready to pack",
+    image: "/images/ghee-tin.jpg",
+    imageAlt: "A tin of ghee ready to pack",
   },
   {
     step: "04",
     title: "Your home",
     text: "You receive it, and you stay in control of the next one.",
-    image: "/images/milk.jpg",
-    imageAlt: "Milk poured at the table",
+    image: "/images/ghee-jar.jpg",
+    imageAlt: "A jar of ghee at the table",
   },
 ];
 
 export const sampleNotes = [
   {
     id: "n1",
-    quote: "The milk arrives before breakfast, and I can skip a day when we are travelling.",
+    quote: "The ghee arrives before we run out, and I can skip a month when we travel.",
     name: "Sample customer",
-    detail: "Weekly milk",
+    detail: "Monthly ghee",
   },
   {
     id: "n2",
-    quote: "Paneer and vegetables on a weekly order means one less list to write on Sunday.",
+    quote: "Mustard oil on a monthly order means one less bottle to remember.",
     name: "Sample customer",
-    detail: "Weekly household basket",
+    detail: "Monthly oil",
   },
 ];
 
