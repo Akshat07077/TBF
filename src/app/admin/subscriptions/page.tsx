@@ -16,7 +16,7 @@ export default function SubscriptionsAdminPage() {
   return (
     <div>
       <h1 className="display text-4xl">Subscriptions</h1>
-      <p className="mt-2 max-w-2xl text-sm text-muted">Pause, edit the next delivery note, or cancel. Customers can do the same from their account once sign-in is connected.</p>
+      <p className="mt-2 max-w-2xl text-sm text-muted">Pause, edit the next delivery, or cancel.</p>
       <div className="table-wrap mt-6">
         <table className="data">
           <thead>

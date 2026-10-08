@@ -35,6 +35,7 @@ export function CategoryCard({
           <p className="text-[11px] uppercase tracking-[0.16em] text-muted">{count} products</p>
           <h3 className="mt-1 font-display text-[1.65rem] leading-none tracking-[-0.03em] group-hover:text-green">{category.name}</h3>
           <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted">{category.description}</p>
+          <p className="mt-3 text-sm">Explore →</p>
         </div>
       </Link>
     );
@@ -55,6 +56,7 @@ export function CategoryCard({
           <p className="text-[11px] uppercase tracking-[0.16em] text-cream/70">{count} products</p>
           <h3 className="mt-1 font-display text-2xl tracking-[-0.03em] sm:text-3xl">{category.name}</h3>
           <p className="mt-1 line-clamp-2 max-w-sm text-sm leading-relaxed text-cream/80">{category.description}</p>
+          <p className="mt-3 text-sm">Explore →</p>
         </div>
       </div>
     </Link>

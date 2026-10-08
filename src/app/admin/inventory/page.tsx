@@ -8,7 +8,7 @@ export default function InventoryPage() {
   return (
     <div>
       <h1 className="display text-4xl">Inventory</h1>
-      <p className="mt-2 text-sm text-muted">Adjust sample stock. Low is under 20. Zero marks the item out.</p>
+      <p className="mt-2 text-sm text-muted">Adjust stock. Low is under 20. Zero marks the item out.</p>
       <div className="table-wrap mt-6">
         <table className="data">
           <thead>

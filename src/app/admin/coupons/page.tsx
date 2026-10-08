@@ -8,7 +8,7 @@ export default function CouponsPage() {
   return (
     <div>
       <h1 className="display text-4xl">Coupons</h1>
-      <p className="mt-2 max-w-2xl text-sm text-muted">Sample codes for the demonstration. They do not discount the shop checkout yet.</p>
+      <p className="mt-2 max-w-2xl text-sm text-muted">Codes listed here are ready to connect to checkout.</p>
       <div className="table-wrap mt-6">
         <table className="data">
           <thead>

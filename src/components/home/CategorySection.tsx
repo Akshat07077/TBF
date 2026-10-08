@@ -14,7 +14,7 @@ export function CategorySection() {
     <section className="shell py-16 md:py-24">
       <SectionHeading
         eyebrow="The pantry"
-        title="Shop by what you cook with."
+        title="Shop by category"
         text="Ghee and oil first. The rest of the kitchen list sits beside them."
         href="/categories"
         linkLabel="All categories"

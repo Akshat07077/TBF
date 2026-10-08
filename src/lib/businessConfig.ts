@@ -11,7 +11,7 @@ export const businessConfig = {
   phone: "",
   email: "",
   address: "",
-  instagram: "",
+  instagram: "https://www.instagram.com/threebrothersfarmindia/",
   hours: "7:00 AM – 7:00 PM",
   hoursNote: "Shown as a placeholder. Update the hours in business settings.",
   deliveryFee: 40,

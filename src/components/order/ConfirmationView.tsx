@@ -2,7 +2,7 @@
 
 import { useCart } from "@/components/providers/Providers";
 import { Button } from "@/components/ui/Button";
-import { formatINR } from "@/lib/format";
+import { formatINR, frequencyLabel } from "@/lib/format";
 import Link from "next/link";
 
 export function ConfirmationView() {
@@ -27,10 +27,15 @@ export function ConfirmationView() {
         <h1 className="display mt-3 text-[clamp(2.8rem,6vw,5rem)]">Order confirmed.</h1>
         <p className="mt-4 max-w-md text-lg text-ink-soft">Thank you for choosing Three Brothers Farms.</p>
         <p className="mt-6 font-display text-3xl tracking-[0.04em]">{lastOrder.id}</p>
-        <div className="mt-8 max-w-sm border border-line bg-white p-4">
-          <p className="text-[11px] uppercase tracking-[0.14em] text-muted">Payment</p>
-          <p className="mt-2 font-display text-2xl">{paymentLabel}</p>
-          <p className="text-sm text-muted">Recorded for the demo. Not charged.</p>
+        <div className="mt-8 grid max-w-lg gap-3 sm:grid-cols-2">
+          <div className="border border-line bg-white p-4">
+            <p className="text-[11px] uppercase tracking-[0.14em] text-muted">Estimated delivery</p>
+            <p className="mt-2 font-display text-2xl leading-tight">{lastOrder.slotLabel}</p>
+          </div>
+          <div className="border border-line bg-white p-4">
+            <p className="text-[11px] uppercase tracking-[0.14em] text-muted">Payment</p>
+            <p className="mt-2 font-display text-2xl">{paymentLabel}</p>
+          </div>
         </div>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           <Button href="/account">Track order</Button>
@@ -46,6 +51,7 @@ export function ConfirmationView() {
                 <span className="block font-medium">{line.name}</span>
                 <span className="text-muted">
                   {line.quantity} × {formatINR(line.price)} · {line.unit}
+                  {line.mode === "subscribe" && line.frequency ? ` · ${frequencyLabel(line.frequency)}` : ""}
                 </span>
               </span>
               <span className="tabular-nums">{formatINR(line.price * line.quantity)}</span>

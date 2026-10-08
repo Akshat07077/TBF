@@ -29,7 +29,7 @@ export default function AdminHomePage() {
     <div>
       <h1 className="display text-4xl md:text-5xl">The morning desk.</h1>
       <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">
-        Orders, subscriptions, stock, and delivery areas in one place. Figures below are sample data for the demonstration, calculated from the lists in this desk.
+        Orders, subscriptions, stock, and delivery areas in one place.
       </p>
       <div className="mt-8 grid gap-px bg-line sm:grid-cols-2 xl:grid-cols-5">
         {cards.map((card) => (

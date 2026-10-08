@@ -2,22 +2,22 @@ export const trustItems = [
   {
     index: "01",
     title: "Freshly sourced",
-    text: "Carefully selected products for your home.",
+    text: "Carefully selected products.",
   },
   {
     index: "02",
-    title: "Flexible delivery",
-    text: "Choose delivery schedules that work for you.",
+    title: "Quality first",
+    text: "Products chosen with care.",
   },
   {
     index: "03",
-    title: "Easy ordering",
-    text: "Simple checkout and convenient payments.",
+    title: "Convenient delivery",
+    text: "Essentials brought to your doorstep.",
   },
   {
     index: "04",
-    title: "Subscription ready",
-    text: "Set recurring deliveries and forget the hassle.",
+    title: "Flexible subscriptions",
+    text: "Set a schedule. We repeat the order.",
   },
 ];
 
@@ -41,55 +41,82 @@ export const plans = [
 
 export const subscriptionBenefits = [
   "Automatic recurring orders",
-  "Flexible delivery schedules",
+  "Flexible schedules",
   "Pause or skip anytime",
+  "Change quantities",
   "Easy subscription management",
-  "No need to reorder every time",
+];
+
+export const brandValues = [
+  { title: "Freshness you can trust", text: "Thoughtfully selected products for everyday kitchens." },
+  { title: "From farm to doorstep", text: "A simpler journey from producer to home." },
+  { title: "Made for everyday life", text: "Easy ordering and convenient delivery." },
+  { title: "Built around quality", text: "Products selected with care." },
+];
+
+export const howItWorks = [
+  { step: "01", title: "Choose", text: "Pick what your home needs." },
+  { step: "02", title: "Order", text: "Checkout in a few simple steps." },
+  { step: "03", title: "Schedule", text: "Choose when you would like it delivered." },
+  { step: "04", title: "Receive", text: "We take care of the rest." },
+];
+
+export const baskets = [
+  {
+    id: "ghee-oil",
+    name: "Ghee & Oil Basket",
+    text: "The jar and bottles a kitchen reorders.",
+    productIds: ["p-ghee-500", "p-mustard", "p-sesame"],
+  },
+  {
+    id: "daily-kitchen",
+    name: "The Daily Kitchen",
+    text: "Milk, curd, and eggs for the morning.",
+    productIds: ["p-milk", "p-curd", "p-eggs"],
+  },
+  {
+    id: "family",
+    name: "The Family Basket",
+    text: "A jar of ghee, with atta and rice.",
+    productIds: ["p-ghee-500", "p-atta", "p-rice"],
+  },
+];
+
+export const farmFrames = [
+  { src: "/images/brand/ghee-1.jpg", alt: "Three Brothers Farm ghee jar beside khichdi" },
+  { src: "/images/brand/ghee-2.jpg", alt: "Three Brothers Farm ghee jar beside mysore pak" },
+  { src: "/images/brand/ghee-3.jpg", alt: "Three Brothers Farm A2 Gir Cow Desi Ghee jar beside besan ladoo" },
+  { src: "/images/brand/ghee-4.jpg", alt: "Three Brothers Farm ghee jar beside litti chokha" },
 ];
 
 export const journey = [
   {
     step: "01",
     title: "Farm",
-    text: "Orders are gathered from the day’s produce.",
+    text: "The order starts with what the farm has ready.",
     image: "/images/farm.jpg",
     imageAlt: "A wheat field at sunrise",
   },
   {
     step: "02",
     title: "Careful selection",
-    text: "Items are checked before they are packed.",
+    text: "Each item is checked before it is packed.",
     image: "/images/selection.jpg",
     imageAlt: "Baskets of fresh vegetables",
   },
   {
     step: "03",
     title: "Delivery",
-    text: "The basket leaves in a morning or evening slot.",
-    image: "/images/ghee-tin.jpg",
-    imageAlt: "A tin of ghee ready to pack",
+    text: "The basket leaves in a morning or evening window.",
+    image: "/images/brand/ghee-2.jpg",
+    imageAlt: "Three Brothers Farm ghee jar beside mysore pak",
   },
   {
     step: "04",
     title: "Your home",
-    text: "You receive it, and you stay in control of the next one.",
-    image: "/images/ghee-jar.jpg",
-    imageAlt: "A jar of ghee at the table",
-  },
-];
-
-export const sampleNotes = [
-  {
-    id: "n1",
-    quote: "The ghee arrives before we run out, and I can skip a month when we travel.",
-    name: "Sample customer",
-    detail: "Monthly ghee",
-  },
-  {
-    id: "n2",
-    quote: "Mustard oil on a monthly order means one less bottle to remember.",
-    name: "Sample customer",
-    detail: "Monthly oil",
+    text: "It arrives at home, and the next order stays in your hands.",
+    image: "/images/brand/ghee-3.jpg",
+    imageAlt: "Three Brothers Farm A2 Gir Cow Desi Ghee jar",
   },
 ];
 

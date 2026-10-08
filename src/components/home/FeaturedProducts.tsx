@@ -9,10 +9,10 @@ export function FeaturedProducts() {
       <div className="shell py-16 md:py-24">
         <SectionHeading
           eyebrow="This week"
-        title="Ghee and oil"
-        text="The tins and bottles this kitchen is built around. Pack sizes and prices are placeholders until the farm confirms them."
-          href="/shop"
-          linkLabel="Shop the full list"
+          title="Ghee & Oils"
+          text="Everyday essentials, carefully selected for your kitchen."
+          href="/shop?collection=staples"
+          linkLabel="Shop the collection →"
           align="split"
         />
         <div className="mt-12">

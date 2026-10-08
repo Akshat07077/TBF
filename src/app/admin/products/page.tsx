@@ -42,7 +42,7 @@ export default function ProductsAdminPage() {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="display text-4xl">Products</h1>
-          <p className="mt-2 text-sm text-muted">Search, filter, and adjust the sample catalog. The shop still reads the demonstration list until the two are connected.</p>
+          <p className="mt-2 text-sm text-muted">Search, filter, and adjust the catalog.</p>
         </div>
         <Button type="button" onClick={() => setAdding((open) => !open)}>{adding ? "Close" : "Add product"}</Button>
       </div>

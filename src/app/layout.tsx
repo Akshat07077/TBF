@@ -22,6 +22,12 @@ export const metadata: Metadata = {
   },
   description: "Shop ghee and cooking oils from Three Brothers Farms and get convenient delivery to your doorstep.",
   applicationName: "Three Brothers Farms",
+  openGraph: {
+    title: "Three Brothers Farms | Fresh Farm Products Delivered",
+    description: "Farm-fresh essentials, thoughtfully selected and delivered to your doorstep.",
+    siteName: "Three Brothers Farms",
+    type: "website",
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

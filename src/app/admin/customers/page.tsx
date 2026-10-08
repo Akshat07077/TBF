@@ -8,7 +8,7 @@ export default function CustomersPage() {
   return (
     <div>
       <h1 className="display text-4xl">Customers</h1>
-      <p className="mt-2 max-w-2xl text-sm text-muted">Sample households. Names are placeholders, not real customers, and no phone numbers are invented here.</p>
+      <p className="mt-2 max-w-2xl text-sm text-muted">Households on the list, with orders and subscriptions.</p>
       <div className="table-wrap mt-6">
         <table className="data">
           <thead>

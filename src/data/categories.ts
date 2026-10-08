@@ -4,9 +4,9 @@ export const categories: Category[] = [
   {
     slug: "ghee",
     name: "Ghee",
-    description: "Jars and tins for the daily meal. Sizes are placeholders until the farm confirms its packs.",
-    image: "/images/ghee-jar.jpg",
-    imageAlt: "A jar of ghee with a spoon",
+    description: "A2 Gir cow desi ghee, in a glass jar.",
+    image: "/images/brand/ghee-3.jpg",
+    imageAlt: "Three Brothers Farm A2 Gir Cow Desi Ghee jar",
   },
   {
     slug: "oils",

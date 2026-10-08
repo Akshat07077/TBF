@@ -5,7 +5,7 @@ import { Suspense } from "react";
 
 export const metadata: Metadata = {
   title: "Farm desk",
-  description: "Sample operations desk for Three Brothers Farms.",
+  description: "Operations desk for Three Brothers Farms.",
 };
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {

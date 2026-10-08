@@ -3,7 +3,7 @@
 import { useCart } from "@/components/providers/Providers";
 import { QuantitySelector } from "@/components/ui/QuantitySelector";
 import { businessConfig } from "@/lib/businessConfig";
-import { formatINR } from "@/lib/format";
+import { formatINR, frequencyLabel } from "@/lib/format";
 import { X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -26,13 +26,16 @@ export function OrderSummary({
           {lines.map((line) => (
             <li key={line.id} className="flex gap-3 py-4">
               <div className="relative h-16 w-14 shrink-0 overflow-hidden bg-paper-2">
-                <Image src={line.product.image} alt="" fill className="object-cover" sizes="56px" />
+                <Image src={line.product.image} alt={line.product.imageAlt} fill className="object-cover" sizes="56px" />
               </div>
               <div className="min-w-0 flex-1">
                 <div className="flex items-start justify-between gap-3">
                   <div>
                     <p className="font-medium leading-tight">{line.product.name}</p>
-                    <p className="mt-1 text-xs text-muted">{line.product.unit}</p>
+                    <p className="mt-1 text-xs text-muted">
+                      {line.product.unit}
+                      {line.mode === "subscribe" ? ` · ${frequencyLabel(line.frequency)}` : ""}
+                    </p>
                   </div>
                   <button type="button" onClick={() => removeLine(line.id)} aria-label={`Remove ${line.product.name}`} className="text-muted hover:text-ink">
                     <X size={16} />
@@ -100,11 +103,11 @@ export function CartDrawer() {
       <aside
         role="dialog"
         aria-modal="true"
-        aria-label="Your cart"
+        aria-label="Your basket"
         className="drawer-in absolute inset-y-0 right-0 flex w-full max-w-md flex-col bg-cream shadow-[-20px_0_60px_rgba(28,25,21,0.18)]"
       >
         <div className="flex items-center justify-between border-b border-line px-5 py-4">
-          <h2 className="font-display text-2xl tracking-[-0.03em]">Your cart</h2>
+          <h2 className="font-display text-2xl tracking-[-0.03em]">Your basket</h2>
           <button type="button" onClick={closeCart} aria-label="Close" className="grid h-10 w-10 place-items-center">
             <X size={18} />
           </button>

@@ -3,14 +3,15 @@
 import { OrderSummary } from "@/components/cart/CartDrawer";
 import { useCart } from "@/components/providers/Providers";
 import { Button } from "@/components/ui/Button";
+import { deliverySlots } from "@/data/site";
 import { nextOrderId } from "@/lib/format";
 import type { PaymentMethod } from "@/types";
 import { useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
 
 const payments: Array<{ id: PaymentMethod; label: string; note: string }> = [
-  { id: "upi", label: "UPI", note: "GPay, PhonePe, or any UPI app. Not charged in this demo." },
-  { id: "card", label: "Card", note: "Card payments connect to a gateway at launch. Not charged in this demo." },
+  { id: "upi", label: "UPI", note: "GPay, PhonePe, or any UPI app." },
+  { id: "card", label: "Card", note: "Debit or credit card." },
   { id: "cod", label: "Cash on delivery", note: "Pay when the basket arrives." },
 ];
 
@@ -19,6 +20,7 @@ export function CheckoutView() {
   const router = useRouter();
   const [placing, setPlacing] = useState(false);
   const [payment, setPayment] = useState<PaymentMethod>("upi");
+  const [slot, setSlot] = useState(deliverySlots[0].id);
   const [error, setError] = useState("");
 
   if (summary.lines.length === 0 && !placing) {
@@ -58,14 +60,16 @@ export function CheckoutView() {
       area,
       city,
       pincode,
-      slotLabel: "To be confirmed",
+      slotLabel: deliverySlots.find((item) => item.id === slot)?.label ?? deliverySlots[0].label,
       payment,
       lines: summary.lines.map((line) => ({
         name: line.product.name,
         unit: line.product.unit,
         quantity: line.quantity,
         price: line.product.price,
-        mode: "once",
+        mode: line.mode,
+        frequency: line.frequency,
+        deliveryDay: line.deliveryDay,
       })),
       subtotal: summary.subtotal,
       delivery: summary.delivery,
@@ -80,7 +84,6 @@ export function CheckoutView() {
         <div>
           <p className="text-[11px] uppercase tracking-[0.2em] text-gold">Checkout</p>
           <h1 className="display mt-3 text-[clamp(2.5rem,5vw,4rem)]">Place the order.</h1>
-          <p className="mt-3 text-sm text-muted">Payment is simulated. Nothing is charged.</p>
         </div>
 
         <section>
@@ -124,7 +127,21 @@ export function CheckoutView() {
         </section>
 
         <section>
-          <h2 className="font-display text-2xl">Payment method</h2>
+          <h2 className="font-display text-2xl">Delivery slot</h2>
+          <div className="mt-4 grid gap-2">
+            {deliverySlots.map((item) => (
+              <label key={item.id} className={`cursor-pointer border px-4 py-3 ${slot === item.id ? "border-ink bg-white" : "border-line"}`}>
+                <span className="flex items-center gap-3">
+                  <input type="radio" name="slot" checked={slot === item.id} onChange={() => setSlot(item.id)} />
+                  <span className="text-sm font-medium">{item.label}</span>
+                </span>
+              </label>
+            ))}
+          </div>
+        </section>
+
+        <section>
+          <h2 className="font-display text-2xl">Payment</h2>
           <div className="mt-4 grid gap-2">
             {payments.map((item) => (
               <label key={item.id} className={`cursor-pointer border px-4 py-3 ${payment === item.id ? "border-ink bg-white" : "border-line"}`}>

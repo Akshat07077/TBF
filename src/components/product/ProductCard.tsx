@@ -1,7 +1,6 @@
 "use client";
 
 import { useCart } from "@/components/providers/Providers";
-import { Stars } from "@/components/ui/Stars";
 import { formatINR } from "@/lib/format";
 import type { Product } from "@/types";
 import { Plus } from "lucide-react";
@@ -20,14 +19,14 @@ export function ProductCard({ product }: { product: Product }) {
   }
 
   return (
-    <article className="flex flex-col">
+    <article className="group flex flex-col border border-transparent p-1 transition hover:border-line hover:bg-white">
       <Link href={`/product/${product.slug}`} aria-label={product.name} className="relative block aspect-square overflow-hidden bg-paper-2">
         <Image
           src={product.image}
           alt={product.imageAlt}
           fill
           sizes="(max-width: 768px) 50vw, 25vw"
-          className="object-cover transition duration-700 ease-out group-hover:scale-[1.03] hover:scale-[1.03]"
+          className="object-cover transition duration-700 ease-out group-hover:scale-[1.04]"
         />
         {!product.available ? (
           <span className="absolute left-3 top-3 bg-ink px-2 py-1 text-[11px] uppercase tracking-[0.14em] text-cream">
@@ -44,10 +43,9 @@ export function ProductCard({ product }: { product: Product }) {
         <p className="shrink-0 text-sm tabular-nums">{formatINR(product.price)}</p>
       </div>
       <p className="mt-1 text-sm text-muted">{product.unit}</p>
-      <p className="mt-1 line-clamp-2 text-sm leading-relaxed text-muted">{product.description}</p>
-      <div className="mt-2">
-        <Stars rating={product.rating} reviews={product.reviews} />
-      </div>
+      {product.subscriptionAvailable && product.available ? (
+        <p className="mt-1 text-xs uppercase tracking-[0.14em] text-gold">Subscription available</p>
+      ) : null}
       <div className="mt-3 flex items-center gap-4 text-sm">
         <button
           type="button"

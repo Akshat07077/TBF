@@ -26,7 +26,7 @@ export function SubscriptionBand() {
               <li key={benefit}>✓ {benefit}</li>
             ))}
           </ul>
-          <Button href="/subscription" variant="light">Start your subscription</Button>
+          <Button href="#builder" variant="light">Start your subscription</Button>
         </div>
       </div>
     </section>

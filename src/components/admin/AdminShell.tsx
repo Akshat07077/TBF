@@ -63,8 +63,8 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
       <div className="min-w-0">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-5 py-4 sm:px-8">
           <div>
-            <p className="text-[11px] uppercase tracking-[0.16em] text-gold">Sample operations data</p>
-            <p className="text-sm text-muted">Edits stay in this browser session</p>
+            <p className="text-[11px] uppercase tracking-[0.16em] text-gold">Operations</p>
+            <p className="text-sm text-muted">Orders, subscriptions, and delivery</p>
           </div>
           <Link href="/" className="text-sm underline-offset-4 hover:underline lg:hidden">View the shop</Link>
         </div>
