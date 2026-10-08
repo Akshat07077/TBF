@@ -53,8 +53,8 @@ export function CategoryCard({
         />
         <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/15 to-transparent" />
         <div className="absolute inset-x-0 bottom-0 p-4 text-cream">
-          <p className="text-[11px] uppercase tracking-[0.16em] text-cream/70">{count} products</p>
-          <h3 className="mt-1 font-display text-2xl tracking-[-0.03em] sm:text-3xl">{category.name}</h3>
+          <p className="text-[11px] uppercase tracking-[0.16em] text-gold-soft">{count} products</p>
+          <h3 className="mt-1 font-display text-3xl tracking-[-0.03em] sm:text-4xl">{category.name}</h3>
           <p className="mt-1 line-clamp-2 max-w-sm text-sm leading-relaxed text-cream/80">{category.description}</p>
           <p className="mt-3 text-sm">Explore →</p>
         </div>

@@ -2,21 +2,26 @@ import { ProductGrid } from "@/components/product/ProductGrid";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { products } from "@/data/products";
 
+const signatureIds = ["p-ghee-500", "p-mustard", "p-sesame", "p-atta"];
+
 export function FeaturedProducts() {
-  const picks = products.filter((product) => product.featured).slice(0, 8);
+  const picks = signatureIds
+    .map((id) => products.find((product) => product.id === id))
+    .filter((product): product is NonNullable<typeof product> => Boolean(product));
+
   return (
-    <section className="border-y border-line bg-cream">
+    <section className="bg-cream">
       <div className="shell py-16 md:py-24">
         <SectionHeading
-          eyebrow="This week"
-          title="Ghee & Oils"
-          text="Everyday essentials, carefully selected for your kitchen."
+          eyebrow="The staples"
+          title="Our kitchen essentials."
+          text="From the oils in your tadka to the staples in your everyday meals."
           href="/shop?collection=staples"
           linkLabel="Shop the collection →"
           align="split"
         />
         <div className="mt-12">
-          <ProductGrid products={picks} />
+          <ProductGrid products={picks} className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-5" />
         </div>
       </div>
     </section>

@@ -19,8 +19,8 @@ export function ProductCard({ product }: { product: Product }) {
   }
 
   return (
-    <article className="group flex flex-col border border-transparent p-1 transition hover:border-line hover:bg-white">
-      <Link href={`/product/${product.slug}`} aria-label={product.name} className="relative block aspect-square overflow-hidden bg-paper-2">
+    <article className="group flex flex-col bg-white lift">
+      <Link href={`/product/${product.slug}`} aria-label={product.name} className="relative block aspect-[4/5] overflow-hidden bg-[#f6efe4]">
         <Image
           src={product.image}
           alt={product.imageAlt}
@@ -33,25 +33,28 @@ export function ProductCard({ product }: { product: Product }) {
             Out of stock
           </span>
         ) : null}
+        {product.subscriptionAvailable && product.available ? (
+          <span className="absolute bottom-3 left-3 bg-cream/95 px-2 py-1 text-[10px] uppercase tracking-[0.14em] text-gold">
+            Subscription
+          </span>
+        ) : null}
       </Link>
-      <div className="flex items-baseline justify-between gap-3 pt-3">
-        <h3 className="font-display text-[1.2rem] leading-tight tracking-[-0.03em]">
-          <Link href={`/product/${product.slug}`} className="hover:text-green">
-            {product.name}
-          </Link>
-        </h3>
-        <p className="shrink-0 text-sm tabular-nums">{formatINR(product.price)}</p>
-      </div>
-      <p className="mt-1 text-sm text-muted">{product.unit}</p>
-      {product.subscriptionAvailable && product.available ? (
-        <p className="mt-1 text-xs uppercase tracking-[0.14em] text-gold">Subscription available</p>
-      ) : null}
-      <div className="mt-3 flex items-center gap-4 text-sm">
+      <div className="flex flex-1 flex-col gap-0 p-3.5 sm:p-4">
+        <div className="flex items-start justify-between gap-3">
+          <h3 className="font-display text-[1.15rem] leading-tight tracking-[-0.03em] sm:text-[1.35rem]">
+            <Link href={`/product/${product.slug}`} className="hover:text-green">
+              {product.name}
+            </Link>
+          </h3>
+          <p className="shrink-0 font-display text-lg tabular-nums tracking-[-0.03em]">{formatINR(product.price)}</p>
+        </div>
+        <p className="mt-1 text-sm text-muted">{product.unit}</p>
+        <p className="mt-2 mb-4 line-clamp-2 text-sm leading-relaxed text-muted">{product.description}</p>
         <button
           type="button"
           onClick={add}
           disabled={!product.available}
-          className="inline-flex items-center gap-1.5 border-b border-ink pb-0.5 font-medium disabled:cursor-not-allowed disabled:opacity-40"
+          className="mt-auto inline-flex h-11 items-center justify-center gap-1.5 bg-green pt-0 text-sm text-cream transition hover:bg-green-2 disabled:cursor-not-allowed disabled:opacity-40"
         >
           <Plus size={14} />
           {added ? "Added" : "Add to cart"}

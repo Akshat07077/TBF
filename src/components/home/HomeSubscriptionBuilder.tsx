@@ -6,6 +6,7 @@ import { products } from "@/data/products";
 import { plans, weekDays } from "@/data/site";
 import { formatINR, frequencyLabel } from "@/lib/format";
 import type { Frequency } from "@/types";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
@@ -51,12 +52,12 @@ export function HomeSubscriptionBuilder() {
     <section id="builder" className="border-t border-line bg-cream">
       <div className="shell grid items-start gap-10 py-16 lg:grid-cols-12 md:py-24">
         <div className="lg:col-span-4">
-          <p className="text-[11px] uppercase tracking-[0.22em] text-gold">Build your recurring basket</p>
+          <p className="kicker">Build your everyday basket</p>
           <h2 className="display mt-3 text-[clamp(2rem,4vw,3.2rem)]">Choose what repeats.</h2>
-          <p className="mt-4 text-muted">Set the quantities, the rhythm, and the day. We place the next order for you.</p>
+          <p className="mt-4 text-muted">Set the quantities, the rhythm, and the day. Only products that can repeat are listed here.</p>
         </div>
         <form
-          className="border border-line bg-white p-5 sm:p-7 lg:col-span-8"
+          className="bg-white p-5 lift sm:p-7 lg:col-span-8"
           onSubmit={(event) => {
             event.preventDefault();
             start();
@@ -65,11 +66,16 @@ export function HomeSubscriptionBuilder() {
           <ul className="divide-y divide-line">
             {starters.map((product) => (
               <li key={product.id} className="flex flex-col gap-4 py-4 sm:flex-row sm:items-center sm:justify-between">
-                <div>
-                  <p className="font-medium">{product.name}</p>
-                  <p className="text-sm text-muted">
-                    {product.unit} · {formatINR(product.price)}
-                  </p>
+                <div className="flex items-center gap-3">
+                  <div className="relative h-14 w-14 shrink-0 overflow-hidden bg-paper-2">
+                    <Image src={product.image} alt="" fill className="object-cover" sizes="56px" />
+                  </div>
+                  <div>
+                    <p className="font-medium">{product.name}</p>
+                    <p className="text-sm text-muted">
+                      {product.unit} · {formatINR(product.price)}
+                    </p>
+                  </div>
                 </div>
                 <QuantitySelector
                   value={qty[product.id] ?? 0}
@@ -108,7 +114,8 @@ export function HomeSubscriptionBuilder() {
             <div>
               <p className="text-[11px] uppercase tracking-[0.16em] text-muted">Next delivery</p>
               <p className="mt-1 font-display text-2xl tracking-[-0.03em]">{dayLabel}</p>
-              <p className="mt-2 text-sm text-muted">{formatINR(total)} / delivery</p>
+              <p className="mt-2 font-display text-3xl tracking-[-0.03em]">{formatINR(total)}</p>
+              <p className="text-sm text-muted">per delivery</p>
             </div>
             <button type="submit" className="h-12 bg-green px-6 text-sm text-cream hover:bg-green-2">
               Start your subscription

@@ -11,11 +11,11 @@ export function SubscriptionBand() {
           tone="light"
           eyebrow="Recurring orders"
           title="Your essentials, delivered automatically."
-          text="Choose your products. Choose your schedule. We handle the recurring orders."
+          text="Choose what you need. Choose how often. We'll handle the recurring orders."
         />
-        <div className="mt-10 grid gap-3 md:grid-cols-3">
+        <div className="mt-10 grid gap-4 md:grid-cols-3">
           {plans.map((plan) => (
-            <div key={plan.id} className="border border-white/15 bg-white/5 text-cream [&_p]:text-cream/70">
+            <div key={plan.id} className="border border-white/15 bg-white/[0.04] text-cream transition hover:border-gold/50 [&_p]:text-cream/70">
               <SubscriptionCard plan={plan} href={`/subscription?plan=${plan.id}#builder`} />
             </div>
           ))}

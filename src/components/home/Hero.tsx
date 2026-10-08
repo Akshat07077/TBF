@@ -1,39 +1,53 @@
 import { Button } from "@/components/ui/Button";
-import { businessConfig } from "@/lib/businessConfig";
 import Image from "next/image";
+import Link from "next/link";
 
 export function Hero() {
   return (
-    <section className="border-b border-line">
-      <div className="shell flex min-h-[78vh] flex-col justify-end py-8 sm:min-h-[84vh] sm:py-12 lg:min-h-[88vh] lg:py-14">
-        <p className="text-[11px] uppercase tracking-[0.22em] text-gold">From our farm to your home</p>
-        <h1 className="display mt-4 max-w-5xl text-[clamp(3.1rem,7.4vw,6.6rem)] leading-[0.92]">
-          Freshness,
-          <br />
-          delivered naturally.
-        </h1>
-        <div className="mt-8 grid items-end gap-6 lg:mt-10 lg:grid-cols-12">
-          <div className="relative aspect-[16/10] overflow-hidden bg-paper-2 lg:col-span-8 lg:aspect-[16/9]">
-            <Image
-              src="/images/brand/ghee-1.jpg"
-              alt="Three Brothers Farm A2 Gir Cow Desi Ghee jar beside a bowl of khichdi"
-              fill
-              priority
-              sizes="(max-width: 1024px) 100vw, 66vw"
-              className="object-cover"
-            />
-          </div>
-          <div className="lg:col-span-4 lg:pb-2">
-            <p className="max-w-sm text-base leading-relaxed text-muted">
-              Farm-fresh essentials, thoughtfully selected and delivered to your doorstep.
-            </p>
-            <div className="mt-6 flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
-              <Button href="/shop">Shop Fresh</Button>
-              <Button href="/subscription" variant="secondary">Explore Subscriptions</Button>
+    <section className="relative bg-ink text-cream">
+      <div className="relative min-h-[72vh] lg:min-h-[86vh]">
+        <Image
+          src="/images/brand/ghee-1.jpg"
+          alt="Three Brothers Farm A2 Gir Cow Desi Ghee jar beside a bowl of khichdi"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/45 to-ink/15" />
+        <div className="relative flex min-h-[72vh] flex-col justify-end lg:min-h-[86vh]">
+          <div className="shell grid items-end gap-8 pb-8 pt-28 lg:grid-cols-12 lg:pb-12">
+            <div className="lg:col-span-7">
+              <p className="kicker kicker-light">From farm to kitchen</p>
+              <h1 className="display mt-4 max-w-3xl text-[clamp(3.1rem,6.8vw,6.2rem)] leading-[0.9]">
+                Good food
+                <br />
+                starts with
+                <br />
+                <span className="italic">good ingredients.</span>
+              </h1>
+              <p className="mt-5 max-w-md text-base leading-relaxed text-cream/80">
+                Thoughtfully sourced Indian kitchen essentials, rooted in tradition and made for everyday cooking.
+              </p>
+              <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+                <Button href="/shop" variant="light">Shop products</Button>
+                <Link
+                  href="/about"
+                  className="inline-flex h-12 items-center justify-center border border-cream/40 px-5 text-[15px] tracking-wide text-cream hover:bg-cream hover:text-ink"
+                >
+                  Explore our story
+                </Link>
+              </div>
             </div>
-            <p className="mt-6 text-xs uppercase tracking-[0.16em] text-muted">
-              Morning window {businessConfig.morningWindow}
-            </p>
+            <Link
+              href="/product/a2-gir-cow-desi-ghee"
+              className="bg-cream p-5 text-ink lift lg:col-span-4 lg:col-start-9"
+            >
+              <p className="text-[10px] uppercase tracking-[0.18em] text-gold">The everyday jar</p>
+              <p className="mt-2 font-display text-[1.7rem] leading-tight tracking-[-0.03em]">A2 Gir Cow Desi Ghee</p>
+              <p className="mt-2 text-sm leading-relaxed text-muted">A familiar taste for the daily meal. Bilona ghee, in a 1 L jar.</p>
+              <p className="mt-4 text-sm text-green">Shop ghee →</p>
+            </Link>
           </div>
         </div>
       </div>

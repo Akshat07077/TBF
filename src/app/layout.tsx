@@ -5,6 +5,7 @@ import "./globals.css";
 
 const fraunces = Fraunces({
   subsets: ["latin"],
+  style: ["normal", "italic"],
   variable: "--font-fraunces",
   display: "swap",
 });
@@ -20,11 +21,11 @@ export const metadata: Metadata = {
     default: "Three Brothers Farms | Fresh Farm Products Delivered",
     template: "%s · Three Brothers Farms",
   },
-  description: "Shop ghee and cooking oils from Three Brothers Farms and get convenient delivery to your doorstep.",
+  description: "Thoughtfully sourced Indian kitchen essentials from Three Brothers Farms, made for everyday cooking.",
   applicationName: "Three Brothers Farms",
   openGraph: {
     title: "Three Brothers Farms | Fresh Farm Products Delivered",
-    description: "Farm-fresh essentials, thoughtfully selected and delivered to your doorstep.",
+    description: "Thoughtfully sourced Indian kitchen essentials, rooted in tradition and made for everyday cooking.",
     siteName: "Three Brothers Farms",
     type: "website",
   },

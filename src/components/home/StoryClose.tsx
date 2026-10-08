@@ -7,7 +7,7 @@ export function StoryClose() {
     <section className="shell py-16 md:py-24">
       <div className="flex items-end justify-between gap-6">
         <div>
-          <p className="text-[11px] uppercase tracking-[0.22em] text-gold">From the farm</p>
+          <p className="kicker">From the farm</p>
           <h2 className="display mt-3 text-[clamp(2rem,4vw,3.4rem)]">Farm, then home.</h2>
         </div>
         <Link href="/about" className="hidden text-sm underline-offset-4 hover:underline sm:inline">
@@ -17,7 +17,7 @@ export function StoryClose() {
       <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {journey.map((step) => (
           <li key={step.step}>
-            <div className="relative aspect-[4/3] overflow-hidden bg-paper-2">
+            <div className="relative aspect-[4/3] overflow-hidden bg-paper-2 lift">
               <Image src={step.image} alt={step.imageAlt} fill className="object-cover" sizes="25vw" />
             </div>
             <p className="mt-3 text-[11px] uppercase tracking-[0.16em] text-gold">{step.step}</p>

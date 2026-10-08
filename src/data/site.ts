@@ -1,23 +1,23 @@
 export const trustItems = [
   {
     index: "01",
-    title: "Freshly sourced",
-    text: "Carefully selected products.",
+    title: "Farm sourced",
+    text: "Carefully selected ingredients.",
   },
   {
     index: "02",
-    title: "Quality first",
-    text: "Products chosen with care.",
+    title: "Traditionally processed",
+    text: "Time-tested methods.",
   },
   {
     index: "03",
-    title: "Convenient delivery",
-    text: "Essentials brought to your doorstep.",
+    title: "Quality first",
+    text: "Handled with care.",
   },
   {
     index: "04",
-    title: "Flexible subscriptions",
-    text: "Set a schedule. We repeat the order.",
+    title: "Delivered to your door",
+    text: "Simple online ordering.",
   },
 ];
 
@@ -48,31 +48,31 @@ export const subscriptionBenefits = [
 ];
 
 export const brandValues = [
-  { title: "Freshness you can trust", text: "Thoughtfully selected products for everyday kitchens." },
-  { title: "From farm to doorstep", text: "A simpler journey from producer to home." },
-  { title: "Made for everyday life", text: "Easy ordering and convenient delivery." },
-  { title: "Built around quality", text: "Products selected with care." },
+  { title: "Farm-first sourcing", text: "The kitchen list starts with what the farm has ready." },
+  { title: "Traditional methods", text: "Prepared the way each product is made." },
+  { title: "Careful processing", text: "Checked before it is packed for an order." },
+  { title: "Honest everyday food", text: "Ingredients for the meals you already cook." },
 ];
 
 export const howItWorks = [
-  { step: "01", title: "Choose", text: "Pick what your home needs." },
-  { step: "02", title: "Order", text: "Checkout in a few simple steps." },
-  { step: "03", title: "Schedule", text: "Choose when you would like it delivered." },
-  { step: "04", title: "Receive", text: "We take care of the rest." },
+  { step: "01", title: "Choose", text: "Choose your essentials." },
+  { step: "02", title: "Order", text: "Add them to your basket." },
+  { step: "03", title: "Schedule", text: "Select a delivery window." },
+  { step: "04", title: "Receive", text: "It arrives at your doorstep." },
 ];
 
 export const baskets = [
   {
     id: "ghee-oil",
-    name: "Ghee & Oil Basket",
-    text: "The jar and bottles a kitchen reorders.",
+    name: "The Ghee & Oil Set",
+    text: "The jar and the bottles a kitchen reorders.",
     productIds: ["p-ghee-500", "p-mustard", "p-sesame"],
   },
   {
-    id: "daily-kitchen",
-    name: "The Daily Kitchen",
-    text: "Milk, curd, and eggs for the morning.",
-    productIds: ["p-milk", "p-curd", "p-eggs"],
+    id: "everyday",
+    name: "Everyday Essentials",
+    text: "Atta, rice, and mustard oil for the daily meal.",
+    productIds: ["p-atta", "p-rice", "p-mustard"],
   },
   {
     id: "family",
@@ -92,32 +92,39 @@ export const farmFrames = [
 export const journey = [
   {
     step: "01",
-    title: "Farm",
+    title: "Source",
     text: "The order starts with what the farm has ready.",
     image: "/images/farm.jpg",
     imageAlt: "A wheat field at sunrise",
   },
   {
     step: "02",
-    title: "Careful selection",
-    text: "Each item is checked before it is packed.",
-    image: "/images/selection.jpg",
-    imageAlt: "Baskets of fresh vegetables",
-  },
-  {
-    step: "03",
-    title: "Delivery",
-    text: "The basket leaves in a morning or evening window.",
+    title: "Process",
+    text: "Each product is prepared for the kitchen, then checked.",
     image: "/images/brand/ghee-2.jpg",
     imageAlt: "Three Brothers Farm ghee jar beside mysore pak",
   },
   {
+    step: "03",
+    title: "Pack",
+    text: "The basket is packed for the delivery window you choose.",
+    image: "/images/selection.jpg",
+    imageAlt: "Baskets of fresh vegetables",
+  },
+  {
     step: "04",
-    title: "Your home",
-    text: "It arrives at home, and the next order stays in your hands.",
+    title: "Kitchen",
+    text: "It arrives for the daily meal, and the next order stays in your hands.",
     image: "/images/brand/ghee-3.jpg",
     imageAlt: "Three Brothers Farm A2 Gir Cow Desi Ghee jar",
   },
+];
+
+export const processSteps = [
+  { step: "01", title: "Carefully selected", text: "Ingredients chosen for everyday cooking." },
+  { step: "02", title: "Traditional methods", text: "Prepared the way each product is made." },
+  { step: "03", title: "Quality checked", text: "Looked over before it leaves the farm." },
+  { step: "04", title: "Packed for your kitchen", text: "Ready for the meal you are cooking." },
 ];
 
 export const deliverySlots = [

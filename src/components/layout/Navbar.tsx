@@ -50,7 +50,7 @@ export function Navbar() {
   }
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-paper/90 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-line/80 bg-paper/85 shadow-[0_10px_30px_-24px_rgba(28,25,21,0.8)] backdrop-blur-md">
       <div className="shell flex h-[72px] items-center justify-between gap-3">
         <Logo />
         <nav className="hidden items-center gap-6 lg:flex" aria-label="Primary">
@@ -58,7 +58,10 @@ export function Navbar() {
             <Link
               key={link.href}
               href={link.href}
-              className={cn("text-sm", active(link.href) ? "text-ink" : "text-muted hover:text-ink")}
+              className={cn(
+                "relative text-sm transition-colors",
+                active(link.href) ? "text-ink after:absolute after:-bottom-2 after:left-0 after:h-px after:w-full after:bg-gold" : "text-muted hover:text-ink",
+              )}
               aria-current={active(link.href) ? "page" : undefined}
             >
               {link.label}
@@ -75,13 +78,13 @@ export function Navbar() {
           <button type="button" className="relative grid h-10 w-10 place-items-center" aria-label={`Open cart, ${count} ${count === 1 ? "item" : "items"}`} onClick={openCart}>
             <ShoppingBag size={18} />
             {count > 0 ? (
-              <span className="absolute right-1 top-1 grid h-4 min-w-4 place-items-center bg-green px-1 text-[10px] text-cream">
+              <span className="absolute right-0.5 top-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-green px-1 text-[10px] text-cream">
                 {count}
               </span>
             ) : null}
           </button>
-          <Link href="/subscription" className="ml-1 hidden h-10 items-center bg-green px-4 text-sm text-cream hover:bg-green-2 lg:inline-flex">
-            Subscribe
+          <Link href="/shop" className="ml-1 hidden h-10 items-center bg-green px-4 text-sm text-cream hover:bg-green-2 lg:inline-flex">
+            Shop now
           </Link>
           <button type="button" className="grid h-10 w-10 place-items-center lg:hidden" aria-label={menuOpen ? "Close menu" : "Open menu"} onClick={() => setMenuOpen((open) => !open)}>
             {menuOpen ? <X size={18} /> : <Menu size={18} />}
@@ -106,8 +109,8 @@ export function Navbar() {
             <Link href="/account" onClick={closeOverlays} className="pt-4 text-sm text-muted">
               Account
             </Link>
-            <Link href="/subscription" onClick={closeOverlays} className="mt-4 inline-flex h-12 items-center justify-center bg-green text-cream">
-              Subscribe
+            <Link href="/shop" onClick={closeOverlays} className="mt-4 inline-flex h-12 items-center justify-center bg-green text-cream">
+              Shop now
             </Link>
           </nav>
         </div>

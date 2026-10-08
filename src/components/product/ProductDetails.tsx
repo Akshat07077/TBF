@@ -25,8 +25,9 @@ export function ProductDetails({ product }: { product: Product }) {
 
   return (
     <div className="grid items-start gap-10 lg:grid-cols-12">
-      <div className="lg:col-span-6">
-        <div className="relative aspect-[4/3] overflow-hidden bg-paper-2">
+      <div className="relative lg:col-span-6">
+        <div className="absolute -left-3 -top-3 hidden h-full w-full border border-gold/70 sm:block" aria-hidden />
+        <div className="relative aspect-square overflow-hidden bg-paper-2 lift">
           <Image
             src={product.image}
             alt={product.imageAlt}

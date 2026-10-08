@@ -17,7 +17,7 @@ const sizes: Record<Size, string> = {
 };
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-40";
+  "inline-flex items-center justify-center gap-2 font-medium tracking-wide transition-colors disabled:cursor-not-allowed disabled:opacity-40";
 
 export function Button({
   variant = "primary",
