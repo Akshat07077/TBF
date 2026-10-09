@@ -40,18 +40,18 @@ export function ProductDetails({ product }: { product: Product }) {
       </nav>
 
       <div className="grid items-start gap-10 lg:grid-cols-12">
-        <div className="lg:col-span-7">
-          <div className="relative aspect-square overflow-hidden bg-paper-2 lift">
+        <div className="relative z-0 min-w-0 lg:col-span-7">
+          <div className="relative isolate aspect-square w-full overflow-hidden border border-line bg-[#f3ebe0]">
             <Image
               src={gallery[active] ?? product.image}
               alt={product.imageAlt}
               fill
               priority
               sizes="(max-width: 1024px) 100vw, 58vw"
-              className="object-cover"
+              className="object-contain object-center p-5 sm:p-8"
             />
             {product.subscriptionAvailable && product.available ? (
-              <span className="absolute left-4 top-4 bg-cream/95 px-2.5 py-1 text-[10px] uppercase tracking-[0.14em] text-gold">
+              <span className="absolute left-4 top-4 z-10 bg-cream/95 px-2.5 py-1 text-[10px] uppercase tracking-[0.14em] text-gold">
                 Subscription available
               </span>
             ) : null}
@@ -59,15 +59,15 @@ export function ProductDetails({ product }: { product: Product }) {
           {gallery.length > 1 ? (
             <ul className="mt-3 grid grid-cols-4 gap-2">
               {gallery.map((src, index) => (
-                <li key={src}>
+                <li key={src} className="min-w-0">
                   <button
                     type="button"
                     aria-label={`View image ${index + 1}`}
                     aria-pressed={active === index}
                     onClick={() => setActive(index)}
-                    className={`relative aspect-square w-full overflow-hidden bg-paper-2 ${active === index ? "ring-2 ring-gold" : "ring-1 ring-line"}`}
+                    className={`relative aspect-square w-full overflow-hidden bg-[#f3ebe0] ${active === index ? "ring-2 ring-gold" : "ring-1 ring-line"}`}
                   >
-                    <Image src={src} alt="" fill className="object-cover" sizes="120px" />
+                    <Image src={src} alt="" fill className="object-contain object-center p-1.5" sizes="120px" />
                   </button>
                 </li>
               ))}
