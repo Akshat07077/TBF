@@ -65,9 +65,11 @@ export function ProductDetails({ product }: { product: Product }) {
                     aria-label={`View image ${index + 1}`}
                     aria-pressed={active === index}
                     onClick={() => setActive(index)}
-                    className={`relative aspect-square w-full overflow-hidden bg-[#f3ebe0] ${active === index ? "ring-2 ring-gold" : "ring-1 ring-line"}`}
+                    className={`relative aspect-square w-full overflow-hidden border bg-[#f3ebe0] ${
+                      active === index ? "border-gold ring-1 ring-gold" : "border-line"
+                    }`}
                   >
-                    <Image src={src} alt="" fill className="object-contain object-center p-1.5" sizes="120px" />
+                    <Image src={src} alt="" fill className="object-contain object-center p-2" sizes="120px" />
                   </button>
                 </li>
               ))}
@@ -75,9 +77,9 @@ export function ProductDetails({ product }: { product: Product }) {
           ) : null}
         </div>
 
-        <div className="lg:sticky lg:top-24 lg:col-span-5 lg:self-start">
+        <div className="border border-line/80 bg-cream px-5 py-6 sm:px-6 sm:py-7 lg:sticky lg:top-24 lg:col-span-5 lg:self-start lg:border-0 lg:bg-transparent lg:px-0 lg:py-0">
           <p className="text-[11px] uppercase tracking-[0.2em] text-gold">{product.category.replace("-", " ")}</p>
-          <h1 className="display mt-3 text-[clamp(2.4rem,4.5vw,3.8rem)]">{product.name}</h1>
+          <h1 className="display mt-3 text-[clamp(2.2rem,4.5vw,3.6rem)] text-ink">{product.name}</h1>
           <p className="mt-4 max-w-md text-base leading-relaxed text-ink-soft">
             {product.summary ?? product.description}
           </p>

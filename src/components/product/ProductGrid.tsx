@@ -11,17 +11,16 @@ export function ProductGrid({ products, className }: { products: Product[]; clas
     );
   }
 
+  const layout =
+    className ??
+    (products.length === 1
+      ? "mx-auto grid max-w-sm grid-cols-1 gap-5"
+      : products.length === 2
+        ? "mx-auto grid max-w-3xl grid-cols-2 gap-3 md:gap-5"
+        : "grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5 xl:grid-cols-4");
+
   return (
-    <div
-      className={
-        className ??
-        (products.length === 1
-          ? "mx-auto grid max-w-sm grid-cols-1 gap-5"
-          : products.length === 2
-            ? "mx-auto grid max-w-3xl grid-cols-2 gap-3 md:gap-5"
-            : "grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5 xl:grid-cols-4")
-      }
-    >
+    <div className={`items-stretch ${layout}`}>
       {products.map((product) => (
         <ProductCard key={product.id} product={product} />
       ))}

@@ -3,14 +3,13 @@ import type { Product } from "@/types";
 const girGallery = [
   "/images/brand/gir-ghee-kitchen.jpg",
   "/images/brand/gir-ghee-new-look.jpg",
-  "/images/brand/ghee-3.jpg",
-  "/images/brand/ghee-1.jpg",
+  "/images/brand/murrah-buffalo-ghee.jpg",
 ];
 
 const murrahGallery = [
   "/images/brand/murrah-buffalo-ghee.jpg",
   "/images/brand/gir-ghee-kitchen.jpg",
-  "/images/brand/ghee-2.jpg",
+  "/images/brand/gir-ghee-new-look.jpg",
 ];
 
 const oilGallery = [

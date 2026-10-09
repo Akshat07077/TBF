@@ -43,10 +43,10 @@
 html { scroll-behavior: smooth; }
 
 body {
-  background:
-    radial-gradient(900px 420px at 0% -10%, #f6e4c4 0%, transparent 60%),
-    radial-gradient(700px 380px at 100% 0%, #efe4d2 0%, transparent 55%),
-    var(--paper);
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(ellipse 65% 38% at 0% 0%, rgb(246 228 196 / 0.28), transparent 70%),
+    radial-gradient(ellipse 50% 32% at 100% 0%, rgb(239 228 210 / 0.22), transparent 65%);
   color: var(--ink);
   font-family: var(--font-sans);
   text-rendering: optimizeLegibility;

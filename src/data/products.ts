@@ -7,7 +7,7 @@ export const products: Product[] = [
     name: "A2 Gir Cow Desi Ghee",
     slug: "a2-gir-cow-desi-ghee",
     category: "ghee",
-    description: "Bilona ghee from Gir cow milk, in a 1 L glass jar.",
+    description: "Bilona ghee from Gir cow milk, glass jar.",
     summary:
       "Historically prepared from whole milk of pure Gir cows, hand-churned in earthen pots using the Vedic bilona method.",
     about:
@@ -28,7 +28,7 @@ export const products: Product[] = [
     name: "A2 Desi Murrah Buffalo Ghee",
     slug: "a2-desi-murrah-buffalo-ghee",
     category: "ghee",
-    description: "Bilona ghee from Murrah buffalo milk, in a 1 L jar.",
+    description: "Bilona ghee from Murrah buffalo milk, glass jar.",
     summary:
       "Traditionally prepared from whole milk of pure Murrah buffaloes, hand-churned in earthen pots using the Vedic bilona method.",
     about:
@@ -49,7 +49,7 @@ export const products: Product[] = [
     name: "Cold-Pressed Yellow Mustard Oil",
     slug: "mustard-oil",
     category: "oils",
-    description: "Cold-pressed yellow mustard oil, traditionally extracted.",
+    description: "Cold-pressed yellow mustard oil, unrefined.",
     summary:
       "Made from pure yellow mustard seeds. Traditionally extracted and unrefined, with no added chemicals.",
     about:
@@ -70,7 +70,7 @@ export const products: Product[] = [
     name: "Cold-Pressed Groundnut Oil",
     slug: "groundnut-oil",
     category: "oils",
-    description: "Cold-pressed groundnut oil, traditionally extracted.",
+    description: "Cold-pressed groundnut oil, unrefined.",
     summary:
       "Pure groundnuts, traditionally extracted, with no added chemicals — for everyday frying and cooking.",
     about:
@@ -91,7 +91,7 @@ export const products: Product[] = [
     name: "Cold-Pressed Sesame Oil",
     slug: "sesame-oil",
     category: "oils",
-    description: "Cold-pressed sesame oil, traditionally extracted.",
+    description: "Cold-pressed sesame oil, unrefined.",
     summary:
       "Made from pure sesame seeds. Traditionally extracted and unrefined, with no added chemicals.",
     about:
