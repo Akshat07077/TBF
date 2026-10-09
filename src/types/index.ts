@@ -10,6 +10,10 @@ export type Product = {
   slug: string;
   category: CategorySlug;
   description: string;
+  /** Short paragraph under the title on the product page. */
+  summary?: string;
+  /** Longer description for the About / Description section. */
+  about?: string;
   details: string[];
   price: number;
   unit: string;

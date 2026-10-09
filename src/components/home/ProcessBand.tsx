@@ -7,8 +7,8 @@ export function ProcessBand() {
       <div className="shell grid items-center gap-10 py-16 lg:grid-cols-12 lg:py-24">
         <div className="relative aspect-[4/5] overflow-hidden bg-paper-2 lift lg:col-span-5">
           <Image
-            src="/images/brand/ghee-4.jpg"
-            alt="Three Brothers Farm ghee jar beside a plate of litti chokha"
+            src="/images/brand/murrah-buffalo-ghee.jpg"
+            alt="Three Brothers Farm A2 Desi Murrah Buffalo Ghee jar"
             fill
             className="object-cover"
             sizes="(max-width: 1024px) 100vw, 40vw"

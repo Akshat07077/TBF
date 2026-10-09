@@ -4,16 +4,16 @@ export const categories: Category[] = [
   {
     slug: "ghee",
     name: "Ghee",
-    description: "A2 Gir cow desi ghee, in a glass jar.",
-    image: "/images/brand/ghee-3.jpg",
+    description: "A2 Gir cow and Murrah buffalo desi ghee.",
+    image: "/images/brand/gir-ghee-kitchen.jpg",
     imageAlt: "Three Brothers Farm A2 Gir Cow Desi Ghee jar",
   },
   {
     slug: "oils",
     name: "Oils",
-    description: "Mustard oil and sesame oil for everyday cooking.",
-    image: "/images/mustard-oil.jpg",
-    imageAlt: "A jar of mustard oil beside mustard seeds",
+    description: "Cold-pressed mustard, groundnut, and sesame oils.",
+    image: "/images/brand/mustard-oil-bottle.jpg",
+    imageAlt: "Three Brothers Farm cold-pressed yellow mustard oil",
   },
   {
     slug: "dairy",

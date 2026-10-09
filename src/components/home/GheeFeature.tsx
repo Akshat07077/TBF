@@ -3,6 +3,7 @@
 import { useCart } from "@/components/providers/Providers";
 import { products } from "@/data/products";
 import { formatINR } from "@/lib/format";
+import { Check } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
@@ -24,7 +25,7 @@ export function GheeFeature() {
       <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
         <div className="relative aspect-square overflow-hidden bg-paper-2 lift lg:col-span-7">
           <Image
-            src="/images/brand/ghee-3.jpg"
+            src="/images/brand/gir-ghee-kitchen.jpg"
             alt={product.imageAlt}
             fill
             className="object-cover"
@@ -41,7 +42,14 @@ export function GheeFeature() {
             <span className="ml-2 font-sans text-base text-muted">/ {product.unit}</span>
           </p>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-            <button type="button" onClick={add} className="inline-flex h-12 items-center justify-center bg-green px-5 text-sm tracking-wide text-cream hover:bg-green-2">
+            <button
+              type="button"
+              onClick={add}
+              className={`inline-flex h-12 items-center justify-center gap-2 px-5 text-sm tracking-wide text-cream ${
+                added ? "bg-ink" : "bg-green hover:bg-green-2"
+              }`}
+            >
+              {added ? <Check size={16} strokeWidth={2.5} /> : null}
               {added ? "Added" : "Add to cart"}
             </button>
             <Link href={`/product/${product.slug}`} className="inline-flex h-12 items-center justify-center border border-ink/15 px-5 text-sm hover:bg-white">

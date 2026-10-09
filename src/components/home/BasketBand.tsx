@@ -4,6 +4,7 @@ import { useCart } from "@/components/providers/Providers";
 import { baskets } from "@/data/site";
 import { products } from "@/data/products";
 import { formatINR } from "@/lib/format";
+import { playAddSound } from "@/lib/sound";
 import Image from "next/image";
 
 export function BasketBand() {
@@ -11,6 +12,7 @@ export function BasketBand() {
 
   function addBasket(ids: string[], name: string) {
     ids.forEach((id) => addItem({ productId: id, quantity: 1, mode: "once", silent: true }));
+    playAddSound();
     toast(`${name} added`, { href: "/cart", label: "View cart" });
   }
 

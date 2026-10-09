@@ -35,10 +35,31 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       <div className="shell py-8 md:py-12">
         <ProductDetails product={product} />
 
+        <section id="description" className="scroll-mt-28 mt-16 border-t border-line pt-12">
+          <div className="grid gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-4">
+              <p className="kicker">Description</p>
+              <h2 className="display mt-3 text-[clamp(2rem,4vw,3rem)]">About this product.</h2>
+            </div>
+            <div className="max-w-2xl lg:col-span-8">
+              <p className="text-lg leading-relaxed text-ink-soft">
+                {product.about ?? product.summary ?? product.description}
+              </p>
+              <ul className="mt-8 grid gap-3 sm:grid-cols-2">
+                {product.details.map((detail) => (
+                  <li key={detail} className="border border-line bg-white px-4 py-3 text-sm text-ink-soft">
+                    {detail}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+
         <section className="mt-16 grid gap-6 border-t border-line pt-12 md:grid-cols-3">
           {[
-            { title: "In the kitchen", text: product.description },
-            { title: "How it arrives", text: "Packed for the delivery window you choose at checkout. Morning and evening slots are available." },
+            { title: "In the kitchen", text: product.summary ?? product.description },
+            { title: "How it arrives", text: "Packed carefully for delivery to your address after you place the order." },
             {
               title: "Repeat when you need",
               text: product.subscriptionAvailable

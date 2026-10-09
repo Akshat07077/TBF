@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   description: "Shop ghee, mustard oil, sesame oil, and everyday kitchen staples from Three Brothers Farms.",
 };
 
-const railIds = ["p-ghee-500", "p-mustard", "p-sesame", "p-atta", "p-honey", "p-rice"];
+const railIds = ["p-ghee-500", "p-ghee-murrah", "p-mustard", "p-groundnut", "p-sesame"];
 
 export default function CategoriesPage() {
   const railProducts = railIds

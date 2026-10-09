@@ -9,6 +9,7 @@ import { productWhatsappMessage, whatsappHref } from "@/lib/businessConfig";
 import { formatINR } from "@/lib/format";
 import { productGallery } from "@/lib/gallery";
 import type { Product } from "@/types";
+import { Check } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
@@ -77,6 +78,9 @@ export function ProductDetails({ product }: { product: Product }) {
         <div className="lg:sticky lg:top-24 lg:col-span-5 lg:self-start">
           <p className="text-[11px] uppercase tracking-[0.2em] text-gold">{product.category.replace("-", " ")}</p>
           <h1 className="display mt-3 text-[clamp(2.4rem,4.5vw,3.8rem)]">{product.name}</h1>
+          <p className="mt-4 max-w-md text-base leading-relaxed text-ink-soft">
+            {product.summary ?? product.description}
+          </p>
           <div className="mt-4 flex flex-wrap items-center gap-3">
             <Stars rating={product.rating} reviews={product.reviews} />
             <a href="#reviews" className="text-sm text-muted underline-offset-4 hover:text-ink hover:underline">
@@ -87,7 +91,9 @@ export function ProductDetails({ product }: { product: Product }) {
             {formatINR(product.price)}
             <span className="ml-2 font-sans text-base text-muted">/ {product.unit}</span>
           </p>
-          <p className="mt-4 text-base leading-relaxed text-muted">{product.description}</p>
+          <a href="#description" className="mt-3 inline-block text-sm text-muted underline-offset-4 hover:text-ink hover:underline">
+            Read full description
+          </a>
 
           <div className="mt-6">
             <p className="mb-2 text-[11px] uppercase tracking-[0.16em] text-muted">Quantity</p>
@@ -99,8 +105,19 @@ export function ProductDetails({ product }: { product: Product }) {
           </div>
 
           <div className="mt-6 flex flex-col gap-3">
-            <Button type="button" onClick={add} disabled={!product.available} className="w-full">
-              {product.available ? (added ? "Added to cart" : "Add to cart") : "Out of stock"}
+            <Button type="button" onClick={add} disabled={!product.available} className={`w-full ${added ? "bg-ink hover:bg-ink" : ""}`}>
+              {product.available ? (
+                added ? (
+                  <span className="inline-flex items-center gap-2">
+                    <Check size={16} strokeWidth={2.5} />
+                    Added
+                  </span>
+                ) : (
+                  "Add to cart"
+                )
+              ) : (
+                "Out of stock"
+              )}
             </Button>
             {product.subscriptionAvailable && product.available ? (
               <Button href="/subscription" variant="secondary" className="w-full">

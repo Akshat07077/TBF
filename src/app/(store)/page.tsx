@@ -17,7 +17,7 @@ import { ProductRail } from "@/components/product/ProductRail";
 import { MarqueeStrip } from "@/components/ui/MarqueeStrip";
 import { products } from "@/data/products";
 
-const railIds = ["p-ghee-500", "p-mustard", "p-sesame", "p-atta", "p-honey"];
+const railIds = ["p-ghee-500", "p-ghee-murrah", "p-mustard", "p-groundnut", "p-sesame"];
 
 export default function HomePage() {
   const railProducts = railIds

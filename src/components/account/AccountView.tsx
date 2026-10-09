@@ -20,7 +20,7 @@ type AccountSub = {
 
 const startingSubs: AccountSub[] = [
   { id: "ghee", name: "A2 Gir Cow Desi Ghee", unit: "1 L", frequency: "Every week", next: "Monday", qty: 1, status: "Active" },
-  { id: "oil", name: "Mustard Oil", unit: "1 L", frequency: "Every week", next: "Monday", qty: 1, status: "Active" },
+  { id: "oil", name: "Cold-Pressed Yellow Mustard Oil", unit: "1 L", frequency: "Every week", next: "Monday", qty: 1, status: "Active" },
 ];
 
 const tabs: Tab[] = ["Overview", "Orders", "Subscriptions", "Addresses", "Profile"];

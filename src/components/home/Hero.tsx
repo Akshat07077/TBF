@@ -7,8 +7,8 @@ export function Hero() {
     <section className="relative bg-ink text-cream">
       <div className="relative min-h-[72vh] lg:min-h-[86vh]">
         <Image
-          src="/images/brand/ghee-1.jpg"
-          alt="Three Brothers Farm A2 Gir Cow Desi Ghee jar beside a bowl of khichdi"
+              src="/images/brand/gir-ghee-kitchen.jpg"
+              alt="Three Brothers Farm A2 Gir Cow Desi Ghee jar"
           fill
           priority
           sizes="100vw"
@@ -45,7 +45,7 @@ export function Hero() {
             >
               <p className="text-[10px] uppercase tracking-[0.18em] text-gold">The everyday jar</p>
               <p className="mt-2 font-display text-[1.7rem] leading-tight tracking-[-0.03em]">A2 Gir Cow Desi Ghee</p>
-              <p className="mt-2 text-sm leading-relaxed text-muted">A familiar taste for the daily meal. Bilona ghee, in a 1 L jar.</p>
+              <p className="mt-2 text-sm leading-relaxed text-muted">Pure. Traditional. Family trusted. Bilona ghee in a 1 L jar.</p>
               <p className="mt-4 text-sm text-green">Shop ghee →</p>
             </Link>
           </div>

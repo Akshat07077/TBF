@@ -10,7 +10,7 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
-const starters = ["p-ghee-500", "p-mustard", "p-sesame"]
+const starters = ["p-ghee-500", "p-mustard", "p-groundnut", "p-sesame"]
   .map((id) => products.find((product) => product.id === id))
   .filter((product): product is NonNullable<typeof product> => Boolean(product));
 
@@ -20,6 +20,7 @@ export function HomeSubscriptionBuilder() {
   const [qty, setQty] = useState<Record<string, number>>({
     "p-ghee-500": 1,
     "p-mustard": 1,
+    "p-groundnut": 1,
     "p-sesame": 1,
   });
   const [frequency, setFrequency] = useState<Frequency>("weekly");

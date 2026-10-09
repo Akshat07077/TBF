@@ -26,11 +26,11 @@ export default function AboutPage() {
             Three Brothers Farms is for the ingredients that make everyday Indian food taste like home.
           </p>
           <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted">
-            The shop leads with ghee and cooking oils, then atta, rice, and the rest of the kitchen list. Order once, or set the same basket to repeat.
+            The shop leads with A2 Gir cow ghee, Murrah buffalo ghee, and cold-pressed mustard, groundnut, and sesame oils. Order once, or set the same basket to repeat.
           </p>
         </div>
         <div className="relative aspect-[4/5] lg:col-span-5">
-          <Image src="/images/brand/ghee-3.jpg" alt="Three Brothers Farm A2 Gir Cow Desi Ghee jar" fill className="object-cover" sizes="40vw" priority />
+          <Image src="/images/brand/gir-ghee-kitchen.jpg" alt="Three Brothers Farm A2 Gir Cow Desi Ghee jar" fill className="object-cover" sizes="40vw" priority />
         </div>
       </section>
       <section className="border-y border-line bg-cream">

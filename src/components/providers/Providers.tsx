@@ -2,6 +2,7 @@
 
 import { products } from "@/data/products";
 import { cartMath, lineId } from "@/lib/format";
+import { playAddSound } from "@/lib/sound";
 import type { CartLine, Frequency, PlacedOrder, PurchaseMode } from "@/types";
 import { createContext, useCallback, useContext, useMemo, useState, useSyncExternalStore } from "react";
 
@@ -143,6 +144,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
         ];
       });
       if (!input.silent) {
+        playAddSound();
         toast(
           mode === "subscribe" ? `${product.name} added as a subscription` : `${product.name} added to cart`,
           { href: "/cart", label: "View cart" },

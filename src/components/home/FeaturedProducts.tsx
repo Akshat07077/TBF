@@ -2,7 +2,7 @@ import { ProductGrid } from "@/components/product/ProductGrid";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { products } from "@/data/products";
 
-const signatureIds = ["p-ghee-500", "p-mustard", "p-sesame", "p-atta"];
+const signatureIds = ["p-ghee-500", "p-ghee-murrah", "p-mustard", "p-groundnut", "p-sesame"];
 
 export function FeaturedProducts() {
   const picks = signatureIds
@@ -21,7 +21,7 @@ export function FeaturedProducts() {
           align="split"
         />
         <div className="mt-12">
-          <ProductGrid products={picks} className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-5" />
+          <ProductGrid products={picks} className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-5 lg:gap-4" />
         </div>
       </div>
     </section>

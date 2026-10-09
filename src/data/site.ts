@@ -65,28 +65,30 @@ export const baskets = [
   {
     id: "ghee-oil",
     name: "The Ghee & Oil Set",
-    text: "The jar and the bottles a kitchen reorders.",
+    text: "Gir cow ghee with mustard and sesame oil.",
     productIds: ["p-ghee-500", "p-mustard", "p-sesame"],
   },
   {
     id: "everyday",
     name: "Everyday Essentials",
-    text: "Atta, rice, and mustard oil for the daily meal.",
-    productIds: ["p-atta", "p-rice", "p-mustard"],
+    text: "Mustard, groundnut, and sesame oil for the stove.",
+    productIds: ["p-mustard", "p-groundnut", "p-sesame"],
   },
   {
     id: "family",
     name: "The Family Basket",
-    text: "A jar of ghee, with atta and rice.",
-    productIds: ["p-ghee-500", "p-atta", "p-rice"],
+    text: "Both ghee jars for a larger kitchen.",
+    productIds: ["p-ghee-500", "p-ghee-murrah", "p-mustard"],
   },
 ];
 
 export const farmFrames = [
-  { src: "/images/brand/ghee-1.jpg", alt: "Three Brothers Farm ghee jar beside khichdi" },
-  { src: "/images/brand/ghee-2.jpg", alt: "Three Brothers Farm ghee jar beside mysore pak" },
-  { src: "/images/brand/ghee-3.jpg", alt: "Three Brothers Farm A2 Gir Cow Desi Ghee jar beside besan ladoo" },
-  { src: "/images/brand/ghee-4.jpg", alt: "Three Brothers Farm ghee jar beside litti chokha" },
+  { src: "/images/brand/gir-ghee-kitchen.jpg", alt: "Three Brothers Farm A2 Gir Cow Desi Ghee" },
+  { src: "/images/brand/murrah-buffalo-ghee.jpg", alt: "Three Brothers Farm Murrah buffalo ghee" },
+  { src: "/images/brand/mustard-oil-bottle.jpg", alt: "Three Brothers Farm yellow mustard oil" },
+  { src: "/images/brand/groundnut-oil-bottle.jpg", alt: "Three Brothers Farm groundnut oil" },
+  { src: "/images/brand/sesame-oil-bottle.jpg", alt: "Three Brothers Farm sesame oil" },
+  { src: "/images/brand/gir-ghee-new-look.jpg", alt: "Three Brothers Farm ghee jar, new look" },
 ];
 
 export const journey = [
@@ -101,21 +103,21 @@ export const journey = [
     step: "02",
     title: "Process",
     text: "Each product is prepared for the kitchen, then checked.",
-    image: "/images/brand/ghee-2.jpg",
-    imageAlt: "Three Brothers Farm ghee jar beside mysore pak",
+    image: "/images/brand/mustard-oil-bottle.jpg",
+    imageAlt: "Three Brothers Farm cold-pressed yellow mustard oil",
   },
   {
     step: "03",
     title: "Pack",
-    text: "The basket is packed for the delivery window you choose.",
-    image: "/images/selection.jpg",
-    imageAlt: "Baskets of fresh vegetables",
+    text: "The basket is packed for delivery to your address.",
+    image: "/images/brand/groundnut-oil-bottle.jpg",
+    imageAlt: "Three Brothers Farm cold-pressed groundnut oil",
   },
   {
     step: "04",
     title: "Kitchen",
     text: "It arrives for the daily meal, and the next order stays in your hands.",
-    image: "/images/brand/ghee-3.jpg",
+    image: "/images/brand/gir-ghee-kitchen.jpg",
     imageAlt: "Three Brothers Farm A2 Gir Cow Desi Ghee jar",
   },
 ];
