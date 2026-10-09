@@ -55,7 +55,7 @@ export function ProductRail({
         className="mt-8 flex gap-4 overflow-x-auto px-[max(1.25rem,calc((100%-1200px)/2+1.25rem))] pb-2 scroll-smooth [scrollbar-width:none] sm:px-[max(2rem,calc((100%-1200px)/2+2rem))] [&::-webkit-scrollbar]:hidden"
       >
         {products.map((product) => (
-          <div key={product.id} className="w-[min(78vw,280px)] shrink-0 sm:w-[300px]">
+          <div key={product.id} className="flex w-[min(78vw,280px)] shrink-0 sm:w-[300px]">
             <ProductCard product={product} />
           </div>
         ))}
