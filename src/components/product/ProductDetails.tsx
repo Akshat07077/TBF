@@ -1,12 +1,13 @@
 "use client";
 
+import { DeliveryInfo } from "@/components/delivery/DeliveryInfo";
 import { useCart } from "@/components/providers/Providers";
 import { Button } from "@/components/ui/Button";
-import { DeliveryInfo } from "@/components/delivery/DeliveryInfo";
 import { QuantitySelector } from "@/components/ui/QuantitySelector";
 import { Stars } from "@/components/ui/Stars";
 import { productWhatsappMessage, whatsappHref } from "@/lib/businessConfig";
 import { formatINR } from "@/lib/format";
+import { productGallery } from "@/lib/gallery";
 import type { Product } from "@/types";
 import Image from "next/image";
 import Link from "next/link";
@@ -14,6 +15,8 @@ import { useState } from "react";
 
 export function ProductDetails({ product }: { product: Product }) {
   const { addItem } = useCart();
+  const gallery = productGallery(product);
+  const [active, setActive] = useState(0);
   const [quantity, setQuantity] = useState(1);
   const [added, setAdded] = useState(false);
 
@@ -24,68 +27,104 @@ export function ProductDetails({ product }: { product: Product }) {
   }
 
   return (
-    <div className="grid items-start gap-10 lg:grid-cols-12">
-      <div className="relative lg:col-span-6">
-        <div className="absolute -left-3 -top-3 hidden h-full w-full border border-gold/70 sm:block" aria-hidden />
-        <div className="relative aspect-square overflow-hidden bg-paper-2 lift">
-          <Image
-            src={product.image}
-            alt={product.imageAlt}
-            fill
-            priority
-            sizes="(max-width: 1024px) 100vw, 58vw"
-            className="object-cover"
-          />
-        </div>
-      </div>
-      <div className="lg:col-span-6 lg:pt-2">
-        <p className="text-[11px] uppercase tracking-[0.2em] text-gold">{product.category.replace("-", " ")}</p>
-        <h1 className="display mt-3 text-[clamp(2.6rem,5vw,4.4rem)]">{product.name}</h1>
-        <div className="mt-4">
-          <Stars rating={product.rating} reviews={product.reviews} />
-        </div>
-        <p className="mt-5 font-display text-3xl tracking-[-0.03em]">
-          {formatINR(product.price)}
-          <span className="ml-2 font-sans text-base text-muted">/ {product.unit}</span>
-        </p>
-        <p className="mt-4 max-w-md text-base leading-relaxed text-muted">{product.description}</p>
+    <div>
+      <nav className="mb-6 flex flex-wrap items-center gap-2 text-sm text-muted" aria-label="Breadcrumb">
+        <Link href="/shop" className="hover:text-ink">Shop</Link>
+        <span aria-hidden>/</span>
+        <Link href={`/categories/${product.category}`} className="capitalize hover:text-ink">
+          {product.category.replace("-", " ")}
+        </Link>
+        <span aria-hidden>/</span>
+        <span className="text-ink">{product.name}</span>
+      </nav>
 
-        <div className="mt-6">
-          <p className="mb-2 text-[11px] uppercase tracking-[0.16em] text-muted">Quantity</p>
-          <QuantitySelector value={quantity} onChange={setQuantity} />
-        </div>
-
-        <div className="mt-6">
-          <DeliveryInfo />
-        </div>
-
-        <div className="mt-6 flex flex-col gap-3">
-          <Button type="button" onClick={add} disabled={!product.available}>
-            {product.available ? (added ? "Added to cart" : "Add to cart") : "Out of stock"}
-          </Button>
-          <a
-            href={whatsappHref(productWhatsappMessage(product.name, product.unit))}
-            target="_blank"
-            rel="noreferrer"
-            className="text-center text-sm text-muted underline-offset-4 hover:text-ink hover:underline"
-          >
-            Order on WhatsApp
-          </a>
+      <div className="grid items-start gap-10 lg:grid-cols-12">
+        <div className="lg:col-span-7">
+          <div className="relative aspect-square overflow-hidden bg-paper-2 lift">
+            <Image
+              src={gallery[active] ?? product.image}
+              alt={product.imageAlt}
+              fill
+              priority
+              sizes="(max-width: 1024px) 100vw, 58vw"
+              className="object-cover"
+            />
+            {product.subscriptionAvailable && product.available ? (
+              <span className="absolute left-4 top-4 bg-cream/95 px-2.5 py-1 text-[10px] uppercase tracking-[0.14em] text-gold">
+                Subscription available
+              </span>
+            ) : null}
+          </div>
+          {gallery.length > 1 ? (
+            <ul className="mt-3 grid grid-cols-4 gap-2">
+              {gallery.map((src, index) => (
+                <li key={src}>
+                  <button
+                    type="button"
+                    aria-label={`View image ${index + 1}`}
+                    aria-pressed={active === index}
+                    onClick={() => setActive(index)}
+                    className={`relative aspect-square w-full overflow-hidden bg-paper-2 ${active === index ? "ring-2 ring-gold" : "ring-1 ring-line"}`}
+                  >
+                    <Image src={src} alt="" fill className="object-cover" sizes="120px" />
+                  </button>
+                </li>
+              ))}
+            </ul>
+          ) : null}
         </div>
 
-        <div className="mt-10 border-t border-line pt-6">
-          <h2 className="font-display text-2xl tracking-[-0.03em]">Why you will love it</h2>
-          <ul className="mt-4 space-y-2 text-sm text-ink-soft">
+        <div className="lg:sticky lg:top-24 lg:col-span-5 lg:self-start">
+          <p className="text-[11px] uppercase tracking-[0.2em] text-gold">{product.category.replace("-", " ")}</p>
+          <h1 className="display mt-3 text-[clamp(2.4rem,4.5vw,3.8rem)]">{product.name}</h1>
+          <div className="mt-4 flex flex-wrap items-center gap-3">
+            <Stars rating={product.rating} reviews={product.reviews} />
+            <a href="#reviews" className="text-sm text-muted underline-offset-4 hover:text-ink hover:underline">
+              Read reviews
+            </a>
+          </div>
+          <p className="mt-5 font-display text-4xl tracking-[-0.03em]">
+            {formatINR(product.price)}
+            <span className="ml-2 font-sans text-base text-muted">/ {product.unit}</span>
+          </p>
+          <p className="mt-4 text-base leading-relaxed text-muted">{product.description}</p>
+
+          <div className="mt-6">
+            <p className="mb-2 text-[11px] uppercase tracking-[0.16em] text-muted">Quantity</p>
+            <QuantitySelector value={quantity} onChange={setQuantity} />
+          </div>
+
+          <div className="mt-6">
+            <DeliveryInfo />
+          </div>
+
+          <div className="mt-6 flex flex-col gap-3">
+            <Button type="button" onClick={add} disabled={!product.available} className="w-full">
+              {product.available ? (added ? "Added to cart" : "Add to cart") : "Out of stock"}
+            </Button>
+            {product.subscriptionAvailable && product.available ? (
+              <Button href="/subscription" variant="secondary" className="w-full">
+                Set a subscription
+              </Button>
+            ) : null}
+            <a
+              href={whatsappHref(productWhatsappMessage(product.name, product.unit))}
+              target="_blank"
+              rel="noreferrer"
+              className="text-center text-sm text-muted underline-offset-4 hover:text-ink hover:underline"
+            >
+              Order on WhatsApp
+            </a>
+          </div>
+
+          <ul className="mt-8 space-y-3 border-t border-line pt-6">
             {product.details.map((detail) => (
-              <li key={detail} className="flex gap-3">
-                <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-gold" />
+              <li key={detail} className="flex gap-3 text-sm text-ink-soft">
+                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-gold" />
                 {detail}
               </li>
             ))}
           </ul>
-          <Link href="/shop" className="mt-6 inline-block text-sm underline-offset-4 hover:underline">
-            Continue browsing
-          </Link>
         </div>
       </div>
     </div>

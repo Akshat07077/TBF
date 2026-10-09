@@ -1,7 +1,9 @@
 import { CartDrawer } from "@/components/cart/CartDrawer";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
+import { ScrollTop } from "@/components/layout/ScrollTop";
 import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
+import { MarqueeStrip } from "@/components/ui/MarqueeStrip";
 import { Suspense } from "react";
 
 export default function StoreLayout({ children }: { children: React.ReactNode }) {
@@ -12,9 +14,11 @@ export default function StoreLayout({ children }: { children: React.ReactNode })
         <Navbar />
       </Suspense>
       <div id="main" className="flex-1">{children}</div>
+      <MarqueeStrip tone="ink" />
       <Footer />
       <CartDrawer />
       <WhatsAppButton />
+      <ScrollTop />
     </div>
   );
 }

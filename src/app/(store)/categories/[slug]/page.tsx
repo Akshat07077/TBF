@@ -34,7 +34,14 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
           </div>
         </div>
       </div>
-      <div className="shell py-12">
+      <div className="shell py-12 md:py-16">
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className="kicker">In this category</p>
+            <h2 className="display mt-2 text-3xl md:text-4xl">Choose what goes home.</h2>
+          </div>
+          <p className="text-sm text-muted">{items.length} {items.length === 1 ? "product" : "products"}</p>
+        </div>
         <ProductGrid products={items} />
       </div>
     </div>

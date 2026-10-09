@@ -3,7 +3,6 @@
 import { OrderSummary } from "@/components/cart/CartDrawer";
 import { useCart } from "@/components/providers/Providers";
 import { Button } from "@/components/ui/Button";
-import { deliverySlots } from "@/data/site";
 import { nextOrderId } from "@/lib/format";
 import type { PaymentMethod } from "@/types";
 import { useRouter } from "next/navigation";
@@ -20,7 +19,6 @@ export function CheckoutView() {
   const router = useRouter();
   const [placing, setPlacing] = useState(false);
   const [payment, setPayment] = useState<PaymentMethod>("upi");
-  const [slot, setSlot] = useState(deliverySlots[0].id);
   const [error, setError] = useState("");
 
   if (summary.lines.length === 0 && !placing) {
@@ -60,7 +58,7 @@ export function CheckoutView() {
       area,
       city,
       pincode,
-      slotLabel: deliverySlots.find((item) => item.id === slot)?.label ?? deliverySlots[0].label,
+      slotLabel: "Arranged after confirmation",
       payment,
       lines: summary.lines.map((line) => ({
         name: line.product.name,
@@ -123,20 +121,6 @@ export function CheckoutView() {
               <span className="mb-1 block text-[11px] uppercase tracking-[0.14em] text-muted">PIN code</span>
               <input className="field" name="pincode" inputMode="numeric" autoComplete="postal-code" required />
             </label>
-          </div>
-        </section>
-
-        <section>
-          <h2 className="font-display text-2xl">Delivery slot</h2>
-          <div className="mt-4 grid gap-2">
-            {deliverySlots.map((item) => (
-              <label key={item.id} className={`cursor-pointer border px-4 py-3 ${slot === item.id ? "border-ink bg-white" : "border-line"}`}>
-                <span className="flex items-center gap-3">
-                  <input type="radio" name="slot" checked={slot === item.id} onChange={() => setSlot(item.id)} />
-                  <span className="text-sm font-medium">{item.label}</span>
-                </span>
-              </label>
-            ))}
           </div>
         </section>
 

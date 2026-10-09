@@ -29,7 +29,7 @@ export function ConfirmationView() {
         <p className="mt-6 font-display text-3xl tracking-[0.04em]">{lastOrder.id}</p>
         <div className="mt-8 grid max-w-lg gap-3 sm:grid-cols-2">
           <div className="border border-line bg-white p-4">
-            <p className="text-[11px] uppercase tracking-[0.14em] text-muted">Estimated delivery</p>
+            <p className="text-[11px] uppercase tracking-[0.14em] text-muted">Delivery</p>
             <p className="mt-2 font-display text-2xl leading-tight">{lastOrder.slotLabel}</p>
           </div>
           <div className="border border-line bg-white p-4">
