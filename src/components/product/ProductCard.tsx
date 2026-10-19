@@ -22,9 +22,9 @@ export function ProductCard({ product }: { product: Product }) {
   }
 
   return (
-    <article className="group flex h-full w-full min-w-0 flex-col overflow-hidden bg-[#fbf7f1] transition duration-500 md:hover:-translate-y-1">
+    <article className="group flex h-full w-full min-w-0 flex-col overflow-hidden bg-cream transition duration-500 md:hover:-translate-y-1">
       <Link href={`/product/${product.slug}`} className="flex h-full min-h-0 w-full flex-col">
-        <div className="relative shrink-0 overflow-hidden border border-line/70 bg-[#f6efe4] transition group-hover:border-gold/45">
+        <div className="relative shrink-0 overflow-hidden border border-line/70 bg-paper-2 transition group-hover:border-gold/45">
           <div className="relative aspect-[4/5] w-full overflow-hidden">
             {brandShot ? (
               <div className="absolute inset-[12%] sm:inset-[14%]">

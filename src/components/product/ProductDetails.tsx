@@ -41,7 +41,7 @@ export function ProductDetails({ product }: { product: Product }) {
 
       <div className="grid items-start gap-10 lg:grid-cols-12">
         <div className="relative z-0 min-w-0 lg:col-span-7">
-          <div className="relative isolate aspect-square w-full overflow-hidden border border-line bg-[#f3ebe0]">
+          <div className="relative isolate aspect-square w-full overflow-hidden border border-line bg-paper-2">
             <Image
               src={gallery[active] ?? product.image}
               alt={product.imageAlt}
@@ -65,7 +65,7 @@ export function ProductDetails({ product }: { product: Product }) {
                     aria-label={`View image ${index + 1}`}
                     aria-pressed={active === index}
                     onClick={() => setActive(index)}
-                    className={`relative aspect-square w-full overflow-hidden border bg-[#f3ebe0] ${
+                    className={`relative aspect-square w-full overflow-hidden border bg-paper-2 ${
                       active === index ? "border-gold ring-1 ring-gold" : "border-line"
                     }`}
                   >

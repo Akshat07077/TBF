@@ -1,19 +1,22 @@
 @import "tailwindcss";
 
 :root {
-  --paper: #f4efe6;
-  --paper-2: #e9e1d4;
-  --cream: #fbf7f1;
+  /* Creamy base */
+  --paper: #f8f1e4;
+  --paper-2: #efe4cf;
+  --cream: #fbf6ec;
+  --white: #fffbf4;
   --ink: #1c1915;
   --ink-soft: #3c362f;
   --muted: #6f675e;
-  --line: #e0d6c8;
-  --green: #1b3a2f;
-  --green-2: #254a3d;
-  --gold: #a67c42;
-  --gold-soft: #efe2cc;
+  --line: #e5d9c4;
+  /* Bold green — CTAs / primary actions */
+  --green: #1e6b45;
+  --green-2: #258555;
+  /* Yellowish gold — secondary accent */
+  --gold: #c4a035;
+  --gold-soft: #f3e6c0;
   --clay: #8c4632;
-  --white: #fffdf9;
   --background: var(--paper);
   --foreground: var(--ink);
 }
@@ -45,15 +48,15 @@ html { scroll-behavior: smooth; }
 body {
   background-color: var(--paper);
   background-image:
-    radial-gradient(ellipse 65% 38% at 0% 0%, rgb(246 228 196 / 0.28), transparent 70%),
-    radial-gradient(ellipse 50% 32% at 100% 0%, rgb(239 228 210 / 0.22), transparent 65%);
+    radial-gradient(ellipse 70% 42% at 0% 0%, rgb(244 220 150 / 0.22), transparent 72%),
+    radial-gradient(ellipse 55% 36% at 100% 0%, rgb(230 210 160 / 0.18), transparent 68%);
   color: var(--ink);
   font-family: var(--font-sans);
   text-rendering: optimizeLegibility;
 }
 
 ::selection {
-  background: #ead9b8;
+  background: var(--gold-soft);
   color: var(--ink);
 }
 
@@ -156,7 +159,7 @@ table.data th {
   font-weight: 560;
   padding: 12px 14px;
   border-bottom: 1px solid var(--line);
-  background: #faf6f0;
+  background: var(--cream);
   white-space: nowrap;
 }
 
@@ -209,7 +212,7 @@ table.data tr:last-child td { border-bottom: 0; }
   width: 0.55rem;
   height: 0.55rem;
   border-radius: 999px;
-  background: radial-gradient(circle, #d8b36a 0%, transparent 70%);
+  background: radial-gradient(circle, var(--gold) 0%, transparent 70%);
   opacity: 0.55;
   pointer-events: none;
 }
