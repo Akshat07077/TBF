@@ -1,7 +1,7 @@
 "use client";
 
 import { useCart } from "@/components/providers/Providers";
-import { products } from "@/data/products";
+import { useCatalogProducts } from "@/lib/catalogStore";
 import { formatINR } from "@/lib/format";
 import { Check } from "lucide-react";
 import Image from "next/image";
@@ -9,7 +9,8 @@ import Link from "next/link";
 import { useState } from "react";
 
 export function GheeFeature() {
-  const product = products.find((item) => item.id === "p-ghee-500");
+  const catalog = useCatalogProducts();
+  const product = catalog.find((item) => item.id === "p-ghee-500") ?? catalog.find((item) => item.category === "ghee");
   const { addItem } = useCart();
   const [added, setAdded] = useState(false);
   if (!product) return null;

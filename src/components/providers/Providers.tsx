@@ -1,6 +1,7 @@
 "use client";
 
-import { products } from "@/data/products";
+import { products as seedProducts } from "@/data/products";
+import { useCatalogProducts } from "@/lib/catalogStore";
 import { cartMath, lineId } from "@/lib/format";
 import { playAddSound } from "@/lib/sound";
 import type { CartLine, Frequency, PlacedOrder, PurchaseMode } from "@/types";
@@ -74,7 +75,7 @@ type CartContextValue = {
   ready: boolean;
   count: number;
   summary: ReturnType<typeof cartMath> & {
-    lines: Array<CartLine & { product: (typeof products)[number]; lineTotal: number }>;
+    lines: Array<CartLine & { product: (typeof seedProducts)[number]; lineTotal: number }>;
   };
   isOpen: boolean;
   openCart: () => void;
@@ -94,6 +95,7 @@ type CartContextValue = {
 const CartContext = createContext<CartContextValue | null>(null);
 
 export function Providers({ children }: { children: React.ReactNode }) {
+  const products = useCatalogProducts();
   const lines = useSyncExternalStore(cartStore.subscribe, cartStore.getSnapshot, cartStore.getServerSnapshot);
   const pastOrders = useSyncExternalStore(orderStore.subscribe, orderStore.getSnapshot, orderStore.getServerSnapshot);
   const [isOpen, setIsOpen] = useState(false);
@@ -151,7 +153,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
         );
       }
     },
-    [toast],
+    [toast, products],
   );
 
   const updateQty = useCallback((id: string, quantity: number) => {
@@ -180,7 +182,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
       })
       .filter((line): line is CartLine & { product: ProductSafe; lineTotal: number } => Boolean(line));
     return { lines: resolved, ...cartMath(resolved) };
-  }, [lines]);
+  }, [lines, products]);
 
   const value: CartContextValue = {
     lines,
@@ -225,7 +227,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
   );
 }
 
-type ProductSafe = (typeof products)[number];
+type ProductSafe = (typeof seedProducts)[number];
 
 export function useCart() {
   const value = useContext(CartContext);

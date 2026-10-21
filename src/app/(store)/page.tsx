@@ -13,16 +13,10 @@ import { SubscriptionBand } from "@/components/home/SubscriptionBand";
 import { SubscriptionGlance } from "@/components/home/SubscriptionGlance";
 import { TrustStrip } from "@/components/home/TrustStrip";
 import { WhyBand } from "@/components/home/WhyBand";
-import { ProductRail } from "@/components/product/ProductRail";
+import { HomeRail } from "@/components/home/HomeRail";
 import { MarqueeStrip } from "@/components/ui/MarqueeStrip";
-import { products } from "@/data/products";
-
-const railIds = ["p-ghee-500", "p-ghee-murrah", "p-mustard", "p-groundnut", "p-sesame"];
 
 export default function HomePage() {
-  const railProducts = railIds
-    .map((id) => products.find((product) => product.id === id))
-    .filter((product): product is NonNullable<typeof product> => Boolean(product));
 
   return (
     <>
@@ -31,7 +25,7 @@ export default function HomePage() {
       <FeaturedProducts />
       <MarqueeStrip />
       <CategorySection />
-      <ProductRail products={railProducts} eyebrow="Shop the kitchen" title="A closer look at the staples." />
+      <HomeRail />
       <WhyBand />
       <StoryClose />
       <ProcessBand />

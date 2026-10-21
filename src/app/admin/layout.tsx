@@ -1,3 +1,4 @@
+import { AdminGate } from "@/components/admin/AdminGate";
 import { AdminProvider } from "@/components/admin/AdminState";
 import { AdminShell } from "@/components/admin/AdminShell";
 import type { Metadata } from "next";
@@ -11,9 +12,11 @@ export const metadata: Metadata = {
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   return (
     <AdminProvider>
-      <Suspense fallback={<div className="min-h-full bg-paper" />}>
-        <AdminShell>{children}</AdminShell>
-      </Suspense>
+      <AdminGate>
+        <Suspense fallback={<div className="min-h-full bg-paper" />}>
+          <AdminShell>{children}</AdminShell>
+        </Suspense>
+      </AdminGate>
     </AdminProvider>
   );
 }

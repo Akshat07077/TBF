@@ -3,6 +3,7 @@
 import { ProductGrid } from "@/components/product/ProductGrid";
 import { categories } from "@/data/categories";
 import { filterProducts } from "@/lib/catalog";
+import { useCatalogProducts } from "@/lib/catalogStore";
 import { useRouter, useSearchParams } from "next/navigation";
 
 const prices = [
@@ -20,6 +21,7 @@ const sorts = [
 ];
 
 export function ShopBrowser() {
+  const catalog = useCatalogProducts();
   const params = useSearchParams();
   const router = useRouter();
   const query = {
@@ -30,14 +32,17 @@ export function ShopBrowser() {
     sort: params.get("sort") ?? "featured",
     collection: params.get("collection") ?? "",
   };
-  const products = filterProducts({
-    q: query.q,
-    category: query.category,
-    price: query.price,
-    availability: query.availability,
-    sort: query.sort,
-    collection: query.collection,
-  });
+  const products = filterProducts(
+    {
+      q: query.q,
+      category: query.category,
+      price: query.price,
+      availability: query.availability,
+      sort: query.sort,
+      collection: query.collection,
+    },
+    catalog,
+  );
 
   function update(key: string, value: string) {
     const next = new URLSearchParams(params.toString());

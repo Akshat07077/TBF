@@ -1,5 +1,6 @@
 "use client";
 
+import { adminLogout } from "@/components/admin/AdminGate";
 import { Logo } from "@/components/ui/Logo";
 import { cn } from "@/lib/format";
 import {
@@ -19,7 +20,7 @@ const links = [
   { href: "/admin", label: "Overview", icon: LayoutDashboard },
   { href: "/admin/orders", label: "Orders", icon: ClipboardList },
   { href: "/admin/subscriptions", label: "Subscriptions", icon: Repeat },
-  { href: "/admin/products", label: "Products", icon: Package },
+  { href: "/admin/products", label: "CMS · Products", icon: Package },
   { href: "/admin/customers", label: "Customers", icon: Users },
   { href: "/admin/inventory", label: "Inventory", icon: Boxes },
   { href: "/admin/coupons", label: "Coupons", icon: Ticket },
@@ -56,8 +57,11 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             );
           })}
         </nav>
-        <div className="hidden px-5 py-6 lg:block">
-          <Link href="/" className="text-sm text-cream/70 hover:text-cream">View the shop</Link>
+        <div className="hidden space-y-3 px-5 py-6 lg:block">
+          <Link href="/" className="block text-sm text-cream/70 hover:text-cream">View the shop</Link>
+          <button type="button" onClick={adminLogout} className="text-sm text-cream/70 hover:text-cream">
+            Logout
+          </button>
         </div>
       </aside>
       <div className="min-w-0">
@@ -66,7 +70,10 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             <p className="text-[11px] uppercase tracking-[0.16em] text-gold">Operations</p>
             <p className="text-sm text-muted">Orders, subscriptions, and delivery</p>
           </div>
-          <Link href="/" className="text-sm underline-offset-4 hover:underline lg:hidden">View the shop</Link>
+          <span className="flex items-center gap-4 lg:hidden">
+            <Link href="/" className="text-sm underline-offset-4 hover:underline">View the shop</Link>
+            <button type="button" onClick={adminLogout} className="text-sm underline-offset-4 hover:underline">Logout</button>
+          </span>
         </div>
         <div className="px-5 py-6 sm:px-8">{children}</div>
       </div>

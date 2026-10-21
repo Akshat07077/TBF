@@ -3,16 +3,16 @@
 import { useCart } from "@/components/providers/Providers";
 import { Button } from "@/components/ui/Button";
 import { QuantitySelector } from "@/components/ui/QuantitySelector";
-import { products } from "@/data/products";
 import { plans, subscriptionBenefits, weekDays } from "@/data/site";
+import { useCatalogProducts } from "@/lib/catalogStore";
 import { formatINR, frequencyLabel } from "@/lib/format";
 import type { Frequency } from "@/types";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 
-const subscribable = products.filter((product) => product.subscriptionAvailable && product.available);
-
 export function SubscriptionBuilder() {
+  const catalog = useCatalogProducts();
+  const subscribable = catalog.filter((product) => product.subscriptionAvailable && product.available);
   const params = useSearchParams();
   const router = useRouter();
   const { addItem } = useCart();

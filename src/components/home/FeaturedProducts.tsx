@@ -1,13 +1,18 @@
+"use client";
+
 import { ProductGrid } from "@/components/product/ProductGrid";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { products } from "@/data/products";
+import { useCatalogProducts } from "@/lib/catalogStore";
 
 const signatureIds = ["p-ghee-500", "p-ghee-murrah", "p-mustard", "p-groundnut", "p-sesame"];
 
 export function FeaturedProducts() {
-  const picks = signatureIds
-    .map((id) => products.find((product) => product.id === id))
+  const catalog = useCatalogProducts();
+  const signature = signatureIds
+    .map((id) => catalog.find((product) => product.id === id))
     .filter((product): product is NonNullable<typeof product> => Boolean(product));
+  const extraFeatured = catalog.filter((product) => product.featured && !signatureIds.includes(product.id));
+  const picks = [...signature, ...extraFeatured].slice(0, 10);
 
   return (
     <section className="bg-cream">

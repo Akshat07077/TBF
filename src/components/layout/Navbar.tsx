@@ -2,7 +2,7 @@
 
 import { useCart } from "@/components/providers/Providers";
 import { Logo } from "@/components/ui/Logo";
-import { products } from "@/data/products";
+import { useCatalogProducts } from "@/lib/catalogStore";
 import { cn } from "@/lib/format";
 import { Menu, Search, ShoppingBag, User, X } from "lucide-react";
 import Link from "next/link";
@@ -18,6 +18,7 @@ const links = [
 ];
 
 export function Navbar() {
+  const products = useCatalogProducts();
   const pathname = usePathname();
   const router = useRouter();
   const { count, openCart } = useCart();
@@ -43,7 +44,7 @@ export function Navbar() {
     return products
       .filter((product) => product.name.toLowerCase().includes(needle) || product.description.toLowerCase().includes(needle))
       .slice(0, 6);
-  }, [query]);
+  }, [query, products]);
 
   function active(href: string) {
     return pathname === href || pathname.startsWith(`${href}/`);
