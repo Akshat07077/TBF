@@ -10,6 +10,20 @@ let value: Product[] = seedProducts;
 let hydrated = false;
 const listeners = new Set<() => void>();
 
+export function stockStatus(stock: number): "In stock" | "Low" | "Out" {
+  if (stock <= 0) return "Out";
+  if (stock < 20) return "Low";
+  return "In stock";
+}
+
+function normalize(list: Product[]): Product[] {
+  return list.map((item) => {
+    const seed = seedProducts.find((p) => p.id === item.id);
+    const stock = Number.isFinite(item.stock) ? Math.max(0, Math.floor(item.stock)) : (seed?.stock ?? 50);
+    return { ...item, stock, available: stock <= 0 ? false : item.available };
+  });
+}
+
 function hydrate() {
   if (hydrated || typeof window === "undefined") return;
   hydrated = true;
@@ -17,7 +31,7 @@ function hydrate() {
     const raw = localStorage.getItem(CATALOG_KEY);
     if (raw) {
       const parsed = JSON.parse(raw) as Product[];
-      if (Array.isArray(parsed)) value = parsed;
+      if (Array.isArray(parsed)) value = normalize(parsed);
     }
   } catch {
     value = seedProducts;
@@ -51,7 +65,7 @@ function getServerSnapshot() {
 
 function update(recipe: (current: Product[]) => Product[]) {
   hydrate();
-  value = recipe(value);
+  value = normalize(recipe(value));
   try {
     localStorage.setItem(CATALOG_KEY, JSON.stringify(value));
   } catch {
@@ -141,7 +155,27 @@ export function useCatalog() {
     update(() => next);
   }, []);
 
-  return { products, addProduct, updateProduct, deleteProduct, duplicateProduct, resetCatalog, replaceCatalog };
+  const adjustStock = useCallback((id: string, delta: number) => {
+    update((current) =>
+      current.map((item) => {
+        if (item.id !== id) return item;
+        const stock = Math.max(0, item.stock + delta);
+        return { ...item, stock, available: stock <= 0 ? false : item.available };
+      }),
+    );
+  }, []);
+
+  const setStock = useCallback((id: string, stock: number) => {
+    update((current) =>
+      current.map((item) => {
+        if (item.id !== id) return item;
+        const next = Math.max(0, Math.floor(stock) || 0);
+        return { ...item, stock: next, available: next <= 0 ? false : item.available };
+      }),
+    );
+  }, []);
+
+  return { products, addProduct, updateProduct, deleteProduct, duplicateProduct, resetCatalog, replaceCatalog, adjustStock, setStock };
 }
 
 /** Non-hook access for callbacks (cart, toasts). Returns last known / hydrated list. */

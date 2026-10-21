@@ -17,6 +17,7 @@ export type Product = {
   details: string[];
   price: number;
   unit: string;
+  stock: number;
   image: string;
   imageAlt: string;
   rating: number;

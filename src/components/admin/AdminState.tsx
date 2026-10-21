@@ -17,6 +17,7 @@ import type {
   OrderStatus,
   SubscriptionStatus,
 } from "@/types";
+import { useCatalogProducts } from "@/lib/catalogStore";
 import { createContext, useContext, useMemo, useState } from "react";
 
 type AdminState = {
@@ -53,6 +54,7 @@ function stockStatus(stock: number): AdminProduct["status"] {
 }
 
 export function AdminProvider({ children }: { children: React.ReactNode }) {
+  const catalog = useCatalogProducts();
   const [orders, setOrders] = useState(adminOrders);
   const [subscriptions, setSubscriptions] = useState(adminSubscriptions);
   const [customers] = useState(adminCustomers);
@@ -74,7 +76,7 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
         revenue,
         activeSubscriptions: subscriptions.filter((item) => item.status === "Active").length,
         customers: customers.length,
-        products: products.length,
+        products: catalog.length,
       },
       setOrderStatus: (id, status) => setOrders((current) => current.map((order) => (order.id === id ? { ...order, status } : order))),
       setSubscriptionStatus: (id, status) =>
@@ -106,7 +108,7 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
       deleteProduct: (id) => setProducts((current) => current.filter((item) => item.id !== id)),
       toggleArea: (id) => setAreas((current) => current.map((area) => (area.id === id ? { ...area, active: !area.active } : area))),
     };
-  }, [orders, subscriptions, customers, coupons, products, areas]);
+  }, [orders, subscriptions, customers, coupons, products, areas, catalog]);
 
   return <AdminContext.Provider value={value}>{children}</AdminContext.Provider>;
 }

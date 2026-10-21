@@ -4,7 +4,7 @@ import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { categories } from "@/data/categories";
 import { formatINR } from "@/lib/format";
-import { slugify, useCatalog } from "@/lib/catalogStore";
+import { slugify, stockStatus, useCatalog } from "@/lib/catalogStore";
 import type { CategorySlug, Product } from "@/types";
 import {
   Copy,
@@ -35,6 +35,7 @@ const emptyDraft: Draft = {
   detailsText: "",
   price: 0,
   unit: "1 L",
+  stock: 50,
   image: "/images/brand/gir-ghee-kitchen.jpg",
   imageAlt: "",
   rating: 4.8,
@@ -60,8 +61,34 @@ function fromDraft(draft: Draft): Omit<Product, "id"> {
   };
 }
 
+function processImageFile(file: File): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const img = new window.Image();
+    img.onload = () => {
+      const max = 1200;
+      const scale = Math.min(1, max / Math.max(img.width, img.height));
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.round(img.width * scale);
+      canvas.height = Math.round(img.height * scale);
+      const ctx = canvas.getContext("2d");
+      URL.revokeObjectURL(url);
+      if (!ctx) return reject(new Error("Canvas unavailable"));
+      ctx.fillStyle = "#fbf6ec";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      resolve(canvas.toDataURL("image/jpeg", 0.82));
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(url);
+      reject(new Error("Could not read that image"));
+    };
+    img.src = url;
+  });
+}
+
 export function ProductCms() {
-  const { products, addProduct, updateProduct, deleteProduct, duplicateProduct, resetCatalog, replaceCatalog } = useCatalog();
+  const { products, addProduct, updateProduct, deleteProduct, duplicateProduct, resetCatalog, replaceCatalog, adjustStock } = useCatalog();
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("all");
   const [availability, setAvailability] = useState("all");
@@ -94,11 +121,25 @@ export function ProductCms() {
     () => ({
       total: products.length,
       live: products.filter((p) => p.available).length,
-      featured: products.filter((p) => p.featured).length,
-      categories: new Set(products.map((p) => p.category)).size,
+      low: products.filter((p) => p.stock > 0 && p.stock < 20).length,
+      out: products.filter((p) => p.stock <= 0).length,
     }),
     [products],
   );
+
+  async function onUpload(file: File) {
+    if (!editing) return;
+    if (!file.type.startsWith("image/")) return setError("Choose an image file (JPG, PNG, WebP).");
+    if (file.size > 8 * 1024 * 1024) return setError("Image is too large — keep it under 8 MB.");
+    try {
+      const dataUrl = await processImageFile(file);
+      setEditing((current) => (current ? { ...current, image: dataUrl, imageAlt: current.imageAlt || current.name } : current));
+      setError("");
+      flash("Photo uploaded — Save to publish it.");
+    } catch {
+      setError("Could not read that image. Try another file.");
+    }
+  }
 
   function flash(message: string) {
     setNotice(message);
@@ -187,8 +228,8 @@ export function ProductCms() {
         {[
           { label: "Total products", value: stats.total },
           { label: "Live in shop", value: stats.live },
-          { label: "Featured", value: stats.featured },
-          { label: "Categories used", value: stats.categories },
+          { label: "Low stock (<20)", value: stats.low },
+          { label: "Out of stock", value: stats.out },
         ].map((stat) => (
           <div key={stat.label} className="border border-line bg-cream px-4 py-4">
             <p className="font-display text-3xl tabular-nums">{stat.value}</p>
@@ -243,7 +284,7 @@ export function ProductCms() {
       <div className="table-wrap mt-4">
         <table className="data min-w-[860px]">
           <thead>
-            <tr><th>Product</th><th>Category</th><th>Price</th><th>Rating</th><th>Live</th><th>Featured</th><th className="text-right">Actions</th></tr>
+            <tr><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Rating</th><th>Live</th><th>Featured</th><th className="text-right">Actions</th></tr>
           </thead>
           <tbody>
             {visible.map((product) => (
@@ -261,6 +302,14 @@ export function ProductCms() {
                 </td>
                 <td className="capitalize">{product.category.replace("-", " ")}</td>
                 <td className="tabular-nums">{formatINR(product.price)}</td>
+                <td>
+                  <span className="flex items-center gap-1.5">
+                    <button type="button" className="grid h-7 w-7 place-items-center border border-line bg-white hover:border-gold" onClick={() => adjustStock(product.id, -1)} aria-label={`Decrease stock of ${product.name}`}>−</button>
+                    <span className="min-w-8 text-center tabular-nums">{product.stock}</span>
+                    <button type="button" className="grid h-7 w-7 place-items-center border border-line bg-white hover:border-gold" onClick={() => adjustStock(product.id, 1)} aria-label={`Increase stock of ${product.name}`}>+</button>
+                  </span>
+                  <Badge tone={stockStatus(product.stock) === "In stock" ? "green" : stockStatus(product.stock) === "Low" ? "gold" : "clay"}>{stockStatus(product.stock)}</Badge>
+                </td>
                 <td className="tabular-nums">★ {product.rating.toFixed(1)} <span className="text-muted">({product.reviews})</span></td>
                 <td>
                   <button type="button" onClick={() => { updateProduct(product.id, { available: !product.available }); flash(product.available ? `“${product.name}” hidden from shop.` : `“${product.name}” is now live.`); }} aria-pressed={product.available}>
@@ -283,7 +332,7 @@ export function ProductCms() {
               </tr>
             ))}
             {visible.length === 0 ? (
-              <tr><td colSpan={7} className="py-12 text-center text-muted">No products match. Clear filters or add a new product.</td></tr>
+              <tr><td colSpan={8} className="py-12 text-center text-muted">No products match. Clear filters or add a new product.</td></tr>
             ) : null}
           </tbody>
         </table>
@@ -302,7 +351,19 @@ export function ProductCms() {
 
             <div className="flex-1 overflow-y-auto px-5 py-5">
               <div className="relative aspect-[16/8] overflow-hidden border border-line bg-paper-2">
-                {editing.image ? <Image src={editing.image} alt="" fill className="object-contain p-4" sizes="620px" /> : <span className="grid h-full place-items-center text-muted"><ImageIcon /></span>}
+                {editing.image ? <Image src={editing.image} alt="" fill className="object-contain p-4" sizes="620px" unoptimized={editing.image.startsWith("data:")} /> : <span className="grid h-full place-items-center text-muted"><ImageIcon /></span>}
+              </div>
+              <div className="mt-3 flex flex-wrap items-center gap-3">
+                <label className="inline-flex h-11 cursor-pointer items-center gap-2 bg-green px-4 text-sm text-cream transition hover:bg-green-2">
+                  <Upload size={15} /> Upload photo
+                  <input type="file" accept="image/*" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) void onUpload(f); e.target.value = ""; }} />
+                </label>
+                {editing.image.startsWith("data:") ? (
+                  <button type="button" className="text-sm text-clay underline-offset-4 hover:underline" onClick={() => setEditing({ ...editing, image: "/images/brand/gir-ghee-kitchen.jpg" })}>
+                    Remove upload
+                  </button>
+                ) : null}
+                <span className="text-xs leading-relaxed text-muted">JPG/PNG/WebP up to 8 MB — auto-resized &amp; saved with the product.</span>
               </div>
 
               <div className="mt-5 grid gap-4 sm:grid-cols-2">
@@ -311,11 +372,13 @@ export function ProductCms() {
                 <label><span className="mb-1 block text-[11px] uppercase tracking-[0.14em] text-muted">Category *</span><select className="field" value={editing.category} onChange={(e) => setEditing({ ...editing, category: e.target.value as CategorySlug })}>{categories.map((c) => <option key={c.slug} value={c.slug}>{c.name}</option>)}</select></label>
                 <label><span className="mb-1 block text-[11px] uppercase tracking-[0.14em] text-muted">Price (₹) *</span><input className="field" type="number" min="1" value={editing.price || ""} onChange={(e) => setEditing({ ...editing, price: Number(e.target.value) })} /></label>
                 <label><span className="mb-1 block text-[11px] uppercase tracking-[0.14em] text-muted">Unit *</span><input className="field" value={editing.unit} onChange={(e) => setEditing({ ...editing, unit: e.target.value })} placeholder="1 L / 1 kg / 500 g" /></label>
+                <label><span className="mb-1 block text-[11px] uppercase tracking-[0.14em] text-muted">Stock (units on hand)</span><input className="field" type="number" min="0" value={editing.stock} onChange={(e) => setEditing({ ...editing, stock: Number(e.target.value), available: Number(e.target.value) <= 0 ? false : editing.available })} /><span className="mt-1 block text-xs text-muted">0 = out of stock &amp; hidden from buying. Under 20 = Low.</span></label>
+                <label><span className="mb-1 block text-[11px] uppercase tracking-[0.14em] text-muted">Stock status</span><p className="flex h-12 items-center"><Badge tone={stockStatus(editing.stock) === "In stock" ? "green" : stockStatus(editing.stock) === "Low" ? "gold" : "clay"}>{stockStatus(editing.stock)}</Badge></p></label>
                 <label className="sm:col-span-2"><span className="mb-1 block text-[11px] uppercase tracking-[0.14em] text-muted">Short description (card) *</span><input className="field" value={editing.description} onChange={(e) => setEditing({ ...editing, description: e.target.value })} /></label>
                 <label className="sm:col-span-2"><span className="mb-1 block text-[11px] uppercase tracking-[0.14em] text-muted">Summary (under title on PDP)</span><textarea className="field min-h-20" value={editing.summary ?? ""} onChange={(e) => setEditing({ ...editing, summary: e.target.value })} /></label>
                 <label className="sm:col-span-2"><span className="mb-1 block text-[11px] uppercase tracking-[0.14em] text-muted">Full description / About</span><textarea className="field min-h-28" value={editing.about ?? ""} onChange={(e) => setEditing({ ...editing, about: e.target.value })} /></label>
                 <label className="sm:col-span-2"><span className="mb-1 block text-[11px] uppercase tracking-[0.14em] text-muted">Details (one per line)</span><textarea className="field min-h-24" value={editing.detailsText} onChange={(e) => setEditing({ ...editing, detailsText: e.target.value })} placeholder={"Method: Bilona\nContents: 1 L"} /></label>
-                <label className="sm:col-span-2"><span className="mb-1 block text-[11px] uppercase tracking-[0.14em] text-muted">Image path / URL *</span><input className="field" value={editing.image} onChange={(e) => setEditing({ ...editing, image: e.target.value })} placeholder="/images/brand/gir-ghee-kitchen.jpg" /><span className="mt-1 block text-xs text-muted">Tip: use /images/brand/gir-ghee-kitchen.jpg, murrah-buffalo-ghee.jpg, mustard-oil-bottle.jpg, groundnut-oil-bottle.jpg, sesame-oil-bottle.jpg</span></label>
+                <label className="sm:col-span-2"><span className="mb-1 block text-[11px] uppercase tracking-[0.14em] text-muted">Image path / URL *</span><input className="field" value={editing.image.startsWith("data:") ? "" : editing.image} onChange={(e) => setEditing({ ...editing, image: e.target.value })} placeholder={editing.image.startsWith("data:") ? "Uploaded photo (saved with product)" : "/images/brand/gir-ghee-kitchen.jpg or https://…"} /><span className="mt-1 block text-xs text-muted">Upload a photo above, or paste a path/URL. Built-ins: /images/brand/gir-ghee-kitchen.jpg · murrah-buffalo-ghee.jpg · mustard-oil-bottle.jpg · groundnut-oil-bottle.jpg · sesame-oil-bottle.jpg</span></label>
                 <label className="sm:col-span-2"><span className="mb-1 block text-[11px] uppercase tracking-[0.14em] text-muted">Image alt text</span><input className="field" value={editing.imageAlt} onChange={(e) => setEditing({ ...editing, imageAlt: e.target.value })} /></label>
                 <label><span className="mb-1 block text-[11px] uppercase tracking-[0.14em] text-muted">Rating</span><input className="field" type="number" min="0" max="5" step="0.1" value={editing.rating} onChange={(e) => setEditing({ ...editing, rating: Number(e.target.value) })} /></label>
                 <label><span className="mb-1 block text-[11px] uppercase tracking-[0.14em] text-muted">Review count</span><input className="field" type="number" min="0" value={editing.reviews} onChange={(e) => setEditing({ ...editing, reviews: Number(e.target.value) })} /></label>
