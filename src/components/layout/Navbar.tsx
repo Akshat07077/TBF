@@ -4,7 +4,8 @@ import { useCart } from "@/components/providers/Providers";
 import { Logo } from "@/components/ui/Logo";
 import { useCatalogProducts } from "@/lib/catalogStore";
 import { cn } from "@/lib/format";
-import { Menu, Search, ShoppingBag, User, X } from "lucide-react";
+import { useWishlist } from "@/lib/wishlistStore";
+import { Heart, Menu, Search, ShoppingBag, User, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
@@ -17,11 +18,17 @@ const links = [
   { href: "/contact", label: "Contact" },
 ];
 
+const mobileLinks = [
+  { href: "/", label: "Home" },
+  ...links,
+];
+
 export function Navbar() {
   const products = useCatalogProducts();
   const pathname = usePathname();
   const router = useRouter();
   const { count, openCart } = useCart();
+  const { count: wishCount } = useWishlist();
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -74,6 +81,14 @@ export function Navbar() {
             <button type="button" className="grid h-10 w-10 place-items-center" aria-label="Search products" onClick={() => setSearchOpen(true)}>
               <Search size={18} />
             </button>
+            <Link href="/wishlist" className="relative grid h-10 w-10 place-items-center" aria-label={`Wishlist, ${wishCount} ${wishCount === 1 ? "item" : "items"}`}>
+              <Heart size={18} className={wishCount > 0 ? "fill-clay text-clay" : undefined} />
+              {wishCount > 0 ? (
+                <span className="absolute right-0.5 top-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-clay px-1 text-[10px] text-cream">
+                  {wishCount}
+                </span>
+              ) : null}
+            </Link>
             <Link href="/account" className="hidden h-10 w-10 place-items-center sm:grid" aria-label="Account">
               <User size={18} />
             </Link>
@@ -97,22 +112,55 @@ export function Navbar() {
 
       {menuOpen ? (
         <div className="fixed inset-0 z-[100] overflow-y-auto bg-paper lg:hidden" role="dialog" aria-modal="true" aria-label="Menu">
-          <div className="shell flex h-[72px] items-center justify-between">
-            <Logo />
+          <div className="shell flex h-[64px] items-center justify-between">
+            <Logo compact />
             <button type="button" aria-label="Close menu" onClick={() => setMenuOpen(false)} className="grid h-10 w-10 place-items-center">
               <X size={18} />
             </button>
           </div>
-          <nav className="shell flex flex-col gap-4 pb-10 pt-6" aria-label="Mobile">
-            {links.map((link) => (
-              <Link key={link.href} href={link.href} onClick={closeOverlays} className="font-display text-4xl tracking-[-0.03em]">
-                {link.label}
+          <nav className="shell flex flex-col pb-8 pt-2" aria-label="Mobile">
+            <div className="divide-y divide-line/80 rounded-2xl border border-line bg-white">
+              {mobileLinks.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onClick={closeOverlays}
+                  className={cn(
+                    "flex items-center justify-between px-4 py-3.5 text-[15px] transition hover:bg-cream",
+                    active(link.href) || (link.href === "/" && pathname === "/") ? "font-medium text-green" : "text-ink",
+                  )}
+                  aria-current={active(link.href) || (link.href === "/" && pathname === "/") ? "page" : undefined}
+                >
+                  {link.label}
+                  <span className="text-muted" aria-hidden>
+                    →
+                  </span>
+                </Link>
+              ))}
+            </div>
+
+            <div className="mt-4 grid grid-cols-2 gap-2">
+              <Link
+                href="/wishlist"
+                onClick={closeOverlays}
+                className="inline-flex h-11 items-center justify-center rounded-full border border-line bg-white text-sm text-ink"
+              >
+                Wishlist{wishCount > 0 ? ` · ${wishCount}` : ""}
               </Link>
-            ))}
-            <Link href="/account" onClick={closeOverlays} className="pt-4 text-sm text-muted">
-              Account
-            </Link>
-            <Link href="/shop" onClick={closeOverlays} className="mt-4 inline-flex h-12 items-center justify-center rounded-full bg-green text-cream">
+              <Link
+                href="/account"
+                onClick={closeOverlays}
+                className="inline-flex h-11 items-center justify-center rounded-full border border-line bg-white text-sm text-ink"
+              >
+                Account
+              </Link>
+            </div>
+
+            <Link
+              href="/shop"
+              onClick={closeOverlays}
+              className="mt-4 inline-flex h-11 items-center justify-center rounded-full bg-green text-sm text-cream hover:bg-green-2"
+            >
               Shop now
             </Link>
           </nav>
