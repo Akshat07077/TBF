@@ -5,11 +5,13 @@ import { HomeFaq } from "@/components/home/HomeFaq";
 import { HomeReviews } from "@/components/home/HomeReviews";
 import { SubscriptionBand } from "@/components/home/SubscriptionBand";
 import { TrustStrip } from "@/components/home/TrustStrip";
+import { MarqueeStrip } from "@/components/ui/MarqueeStrip";
 
 export default function HomePage() {
   return (
     <>
       <Hero />
+      <MarqueeStrip tone="ink" />
       <TrustStrip />
       <FeaturedProducts />
       <FarmStory />
