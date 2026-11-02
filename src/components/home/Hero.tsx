@@ -49,84 +49,78 @@ export function Hero() {
 
   return (
     <section
-      className="relative overflow-hidden bg-[#1a2a1c] text-cream"
+      className="bg-paper pt-4 pb-2 sm:pt-5"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       aria-roledescription="carousel"
       aria-label="Featured farm products"
     >
-      <div className="relative min-h-[62vh] sm:min-h-[68vh] lg:min-h-[80vh]">
-        {slides.map((item, i) => (
-          <div
-            key={item.src}
-            className={`absolute inset-0 transition-opacity duration-700 ease-out ${
-              i === index ? "opacity-100" : "opacity-0"
-            }`}
-            aria-hidden={i !== index}
-          >
-            <Image
-              src={item.src}
-              alt={item.alt}
-              fill
-              priority={i === 0}
-              sizes="100vw"
-              className="object-cover object-[center_40%] opacity-[0.72] sm:object-center"
-            />
-          </div>
-        ))}
-
-        {/* Soft wash so baked-in banner text fades and real UI leads */}
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#142018]/72 via-[#142018]/35 to-[#142018]/15" />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#142018]/55 via-transparent to-[#142018]/20" />
-
-        <div className="relative z-10 flex min-h-[62vh] flex-col justify-end sm:min-h-[68vh] lg:min-h-[80vh]">
-          <div className="shell pb-20 pt-28 sm:pb-24 lg:pb-28">
-            <p className="text-[11px] uppercase tracking-[0.2em] text-gold-soft">{slide.eyebrow}</p>
-            <h1 className="display mt-3 max-w-xl text-[clamp(2.2rem,4.8vw,4rem)] leading-[1.02] text-cream">
-              {slide.title}
-            </h1>
-
-            <div className="mt-7 flex flex-wrap items-center gap-3">
-              <Link
-                href={slide.primary.href}
-                className="inline-flex h-12 items-center justify-center rounded-full bg-green px-6 text-sm text-cream shadow-[0_12px_28px_-12px_rgba(0,0,0,0.55)] transition hover:bg-green-2"
+      <div className="shell">
+        <div className="relative overflow-hidden rounded-[1.75rem] bg-ink shadow-[0_18px_40px_-24px_rgba(28,25,21,0.55)] sm:rounded-[2rem]">
+          <div className="relative aspect-[4/5] sm:aspect-[16/10] lg:aspect-[21/9]">
+            {slides.map((item, i) => (
+              <div
+                key={item.src}
+                className={`absolute inset-0 transition-opacity duration-700 ease-out ${
+                  i === index ? "opacity-100" : "opacity-0"
+                }`}
+                aria-hidden={i !== index}
               >
-                {slide.primary.label} →
-              </Link>
-              <Link
-                href={slide.secondary.href}
-                className="inline-flex h-12 items-center justify-center rounded-full border border-cream/35 bg-cream/10 px-6 text-sm text-cream backdrop-blur-sm transition hover:border-cream/55 hover:bg-cream/18"
-              >
-                {slide.secondary.label}
-              </Link>
-              <Link
-                href="/about"
-                className="inline-flex h-12 items-center justify-center rounded-full px-4 text-sm text-cream/80 underline-offset-4 transition hover:text-cream hover:underline"
-              >
-                Our farm story
-              </Link>
+                <Image
+                  src={item.src}
+                  alt={item.alt}
+                  fill
+                  priority={i === 0}
+                  sizes="(max-width: 1200px) 100vw, 1200px"
+                  className="object-cover object-[center_38%] opacity-[0.88] sm:object-center"
+                />
+              </div>
+            ))}
+
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#142018]/55 via-[#142018]/20 to-transparent" />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#142018]/35 via-transparent to-[#142018]/10" />
+
+            <div className="absolute inset-0 z-10 flex flex-col justify-start p-5 sm:p-8 lg:p-10">
+              <p className="text-[10px] uppercase tracking-[0.2em] text-gold-soft sm:text-[11px]">{slide.eyebrow}</p>
+              <h1 className="display mt-2 max-w-[16rem] text-[clamp(1.7rem,4.2vw,3.1rem)] leading-[1.05] text-cream sm:max-w-md">
+                {slide.title}
+              </h1>
+              <div className="mt-5 flex flex-wrap items-center gap-2.5">
+                <Link
+                  href={slide.primary.href}
+                  className="inline-flex h-10 items-center justify-center rounded-full bg-green px-5 text-sm text-cream transition hover:bg-green-2 sm:h-11 sm:px-6"
+                >
+                  {slide.primary.label} →
+                </Link>
+                <Link
+                  href={slide.secondary.href}
+                  className="inline-flex h-10 items-center justify-center rounded-full border border-cream/40 bg-cream/10 px-4 text-sm text-cream backdrop-blur-sm transition hover:bg-cream/20 sm:h-11 sm:px-5"
+                >
+                  {slide.secondary.label}
+                </Link>
+              </div>
             </div>
+
+            <button
+              type="button"
+              onClick={() => go(-1)}
+              className="absolute left-2 top-1/2 z-20 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full bg-cream/85 text-ink shadow-sm backdrop-blur-sm transition hover:bg-cream sm:left-3 sm:h-10 sm:w-10"
+              aria-label="Previous slide"
+            >
+              <ChevronLeft size={17} />
+            </button>
+            <button
+              type="button"
+              onClick={() => go(1)}
+              className="absolute right-2 top-1/2 z-20 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full bg-cream/85 text-ink shadow-sm backdrop-blur-sm transition hover:bg-cream sm:right-3 sm:h-10 sm:w-10"
+              aria-label="Next slide"
+            >
+              <ChevronRight size={17} />
+            </button>
           </div>
         </div>
 
-        <button
-          type="button"
-          onClick={() => go(-1)}
-          className="absolute left-3 top-1/2 z-20 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-cream/20 bg-ink/25 text-cream/80 backdrop-blur-md transition hover:bg-ink/45 hover:text-cream sm:left-5"
-          aria-label="Previous slide"
-        >
-          <ChevronLeft size={18} />
-        </button>
-        <button
-          type="button"
-          onClick={() => go(1)}
-          className="absolute right-3 top-1/2 z-20 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-cream/20 bg-ink/25 text-cream/80 backdrop-blur-md transition hover:bg-ink/45 hover:text-cream sm:right-5"
-          aria-label="Next slide"
-        >
-          <ChevronRight size={18} />
-        </button>
-
-        <div className="absolute inset-x-0 bottom-6 z-20 flex justify-center gap-2" role="tablist" aria-label="Slides">
+        <div className="mt-4 flex justify-center gap-2" role="tablist" aria-label="Slides">
           {slides.map((item, i) => (
             <button
               key={item.src}
@@ -135,8 +129,10 @@ export function Hero() {
               aria-selected={i === index}
               aria-label={`Show slide ${i + 1}`}
               onClick={() => setIndex(i)}
-              className={`h-2 rounded-full transition-all ${
-                i === index ? "w-8 bg-cream" : "w-2 bg-cream/35 hover:bg-cream/55"
+              className={`h-2.5 rounded-full border transition-all ${
+                i === index
+                  ? "w-2.5 border-ink bg-transparent"
+                  : "w-2.5 border-transparent bg-ink/25 hover:bg-ink/40"
               }`}
             />
           ))}
