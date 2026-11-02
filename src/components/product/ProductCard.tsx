@@ -1,24 +1,15 @@
 "use client";
 
 import { useCart } from "@/components/providers/Providers";
-import { formatINR } from "@/lib/format";
+import { cn, formatINR } from "@/lib/format";
 import { cardBadge, cardCompareAt, cardHighlights, savePercent } from "@/lib/productCard";
+import { defaultSizeVariant, productSizeVariants, variantPrice } from "@/lib/productVariants";
 import { useWishlist } from "@/lib/wishlistStore";
 import type { Product } from "@/types";
-import {
-  Check,
-  Crown,
-  Heart,
-  Leaf,
-  Minus,
-  Plus,
-  ShoppingCart,
-  Sparkles,
-  Star,
-} from "lucide-react";
+import { Check, Crown, Heart, Leaf, ShoppingCart, Sparkles, Star } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { useState, type MouseEvent } from "react";
+import { useMemo, useState, type MouseEvent } from "react";
 
 function HighlightIcon({ index }: { index: number }) {
   if (index === 0) return <Leaf size={14} className="text-green" aria-hidden />;
@@ -29,25 +20,29 @@ function HighlightIcon({ index }: { index: number }) {
 export function ProductCard({ product }: { product: Product }) {
   const { addItem } = useCart();
   const { has, toggle } = useWishlist();
-  const [qty, setQty] = useState(1);
+  const variants = useMemo(() => productSizeVariants(product), [product]);
+  const [sizeId, setSizeId] = useState(defaultSizeVariant(product).id);
   const [added, setAdded] = useState(false);
   const wish = has(product.id);
   const badge = cardBadge(product);
   const highlights = cardHighlights(product);
-  const compareAt = cardCompareAt(product);
-  const save = compareAt ? savePercent(product.price, compareAt) : 0;
+  const selected = variants.find((item) => item.id === sizeId) ?? variants[0]!;
+  const price = variantPrice(product.price, selected);
+  const compareAtBase = cardCompareAt(product);
+  const compareAt = compareAtBase ? variantPrice(compareAtBase, selected) : undefined;
+  const save = compareAt ? savePercent(price, compareAt) : 0;
 
-  function bump(delta: number, event: MouseEvent) {
+  function pickSize(id: typeof sizeId, event: MouseEvent) {
     event.preventDefault();
     event.stopPropagation();
-    setQty((current) => Math.max(1, Math.min(99, current + delta)));
+    setSizeId(id);
   }
 
   function add(event: MouseEvent<HTMLButtonElement>) {
     event.preventDefault();
     event.stopPropagation();
     if (!product.available) return;
-    addItem({ productId: product.id, quantity: qty, mode: "once" });
+    addItem({ productId: product.id, quantity: 1, mode: "once" });
     setAdded(true);
     window.setTimeout(() => setAdded(false), 1400);
   }
@@ -128,7 +123,7 @@ export function ProductCard({ product }: { product: Product }) {
 
         <div className="mt-2 flex flex-wrap items-baseline gap-1.5 sm:mt-2.5 sm:gap-2">
           <p className="font-display text-[1.2rem] leading-none tracking-[-0.03em] tabular-nums text-ink sm:text-[1.7rem]">
-            {formatINR(product.price)}
+            {formatINR(price)}
           </p>
           {compareAt ? (
             <>
@@ -139,47 +134,46 @@ export function ProductCard({ product }: { product: Product }) {
                 </span>
               ) : null}
             </>
-          ) : (
-            <span className="text-[10px] text-muted sm:text-xs">/ {product.unit}</span>
-          )}
+          ) : null}
+          <span className="text-[10px] text-muted sm:text-xs">/ {selected.label}</span>
         </div>
 
-        <div className="mt-auto flex flex-col gap-2 pt-3 sm:flex-row sm:items-center sm:gap-2.5 sm:pt-3.5">
-          <div className="inline-flex h-10 w-full items-center justify-between rounded-full border border-line bg-[#f4efe6] px-1 sm:h-11 sm:w-auto sm:shrink-0 sm:justify-start sm:px-1">
-            <button
-              type="button"
-              className="grid h-8 w-8 place-items-center rounded-full text-ink transition hover:bg-white disabled:opacity-40"
-              onClick={(e) => bump(-1, e)}
-              disabled={qty <= 1}
-              aria-label="Decrease quantity"
-            >
-              <Minus size={13} />
-            </button>
-            <span className="min-w-6 text-center text-[13px] font-medium tabular-nums sm:text-sm" aria-live="polite">
-              {qty}
-            </span>
-            <button
-              type="button"
-              className="grid h-8 w-8 place-items-center rounded-full text-ink transition hover:bg-white"
-              onClick={(e) => bump(1, e)}
-              aria-label="Increase quantity"
-            >
-              <Plus size={13} />
-            </button>
+        <div className="mt-auto flex flex-col gap-2 pt-3">
+          <div className="grid grid-cols-3 gap-1.5" role="radiogroup" aria-label={`${product.name} size`}>
+            {variants.map((variant) => {
+              const selectedSize = variant.id === selected.id;
+              return (
+                <button
+                  key={variant.id}
+                  type="button"
+                  role="radio"
+                  aria-checked={selectedSize}
+                  onClick={(event) => pickSize(variant.id, event)}
+                  className={cn(
+                    "rounded-lg border px-1 py-2 text-center transition",
+                    selectedSize
+                      ? "border-green bg-green/5 ring-1 ring-green"
+                      : "border-line bg-[#f4efe6] hover:border-gold/45",
+                  )}
+                >
+                  <span className="block text-[11px] font-medium leading-none text-ink sm:text-xs">{variant.label}</span>
+                </button>
+              );
+            })}
           </div>
 
           <button
             type="button"
             onClick={add}
             disabled={!product.available || added}
-            className={`inline-flex h-10 w-full min-w-0 flex-1 items-center justify-center gap-1.5 rounded-full px-3 text-[13px] font-medium tracking-wide transition disabled:cursor-not-allowed sm:h-11 sm:gap-2 sm:text-sm ${
+            className={`inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-full px-3 text-[13px] font-medium tracking-wide transition disabled:cursor-not-allowed sm:h-11 sm:text-sm ${
               added
                 ? "bg-ink text-cream"
                 : "bg-green text-cream hover:bg-green-2 disabled:opacity-40"
             }`}
           >
             {added ? <Check size={15} strokeWidth={2.5} /> : <ShoppingCart size={15} />}
-            <span className="truncate">{added ? "Added" : "Add to Cart"}</span>
+            <span className="truncate">{added ? `Added · ${selected.label}` : "Add to Cart"}</span>
           </button>
         </div>
       </div>
