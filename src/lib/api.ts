@@ -59,6 +59,7 @@ export function mapCouponDb(status: string) {
 export function mapPaymentLabel(payment: string) {
   if (payment === "UPI") return "UPI";
   if (payment === "CARD") return "Card";
+  if (payment === "ONLINE") return "Online (Cashfree)";
   return "Cash on Delivery";
 }
 

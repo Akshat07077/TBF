@@ -51,7 +51,7 @@ export type CartLine = {
   startDate?: string;
 };
 
-export type PaymentMethod = "upi" | "card" | "cod";
+export type PaymentMethod = "upi" | "card" | "cod" | "online";
 
 export type PlacedOrder = {
   id: string;

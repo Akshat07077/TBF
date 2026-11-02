@@ -42,6 +42,13 @@ enum PaymentMethod {
   UPI
   CARD
   COD
+  ONLINE
+}
+
+enum PaymentStatus {
+  UNPAID
+  PAID
+  FAILED
 }
 
 enum CouponStatus {
@@ -150,28 +157,31 @@ model CartItem {
 }
 
 model Order {
-  id           String        @id
-  userId       String?
-  user         User?         @relation(fields: [userId], references: [id], onDelete: SetNull)
-  customerName String
-  phone        String
-  email        String
-  addressLine  String
-  area         String
-  city         String
-  pincode      String
-  slotLabel    String
-  payment      PaymentMethod
-  status       OrderStatus   @default(PENDING)
-  subtotal     Int
-  deliveryFee  Int
-  total        Int
-  createdAt    DateTime      @default(now())
-  updatedAt    DateTime      @updatedAt
-  items        OrderItem[]
+  id              String         @id
+  userId          String?
+  user            User?          @relation(fields: [userId], references: [id], onDelete: SetNull)
+  customerName    String
+  phone           String
+  email           String
+  addressLine     String
+  area            String
+  city            String
+  pincode         String
+  slotLabel       String
+  payment         PaymentMethod
+  paymentStatus   PaymentStatus  @default(UNPAID)
+  cashfreeOrderId String?
+  status          OrderStatus    @default(PENDING)
+  subtotal        Int
+  deliveryFee     Int
+  total           Int
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+  items           OrderItem[]
 
   @@index([status])
   @@index([createdAt])
+  @@index([cashfreeOrderId])
 }
 
 model OrderItem {

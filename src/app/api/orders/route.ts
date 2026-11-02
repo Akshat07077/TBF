@@ -20,12 +20,15 @@ const bodySchema = z.object({
   area: z.string().optional(),
   city: z.string().min(2),
   pincode: z.string().regex(/^\d{6}$/),
-  payment: z.enum(["upi", "card", "cod"]),
+  payment: z.enum(["upi", "card", "cod", "online"]),
 });
 
 export async function POST(request: Request) {
   try {
     const body = bodySchema.parse(await request.json());
+    if (body.payment === "online") {
+      return fail("Use Cashfree checkout for online payments", 400);
+    }
     const order = await placeOrder({
       customerName: body.customerName,
       phone: body.phone,

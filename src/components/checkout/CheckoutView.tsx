@@ -3,21 +3,25 @@
 import { OrderSummary } from "@/components/cart/CartDrawer";
 import { useCart } from "@/components/providers/Providers";
 import { Button } from "@/components/ui/Button";
-import type { PaymentMethod } from "@/types";
+import type { PaymentMethod, PlacedOrder } from "@/types";
+import { load } from "@cashfreepayments/cashfree-js";
 import { useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
 
 const payments: Array<{ id: PaymentMethod; label: string; note: string }> = [
-  { id: "upi", label: "UPI", note: "GPay, PhonePe, or any UPI app." },
-  { id: "card", label: "Card", note: "Debit or credit card." },
+  {
+    id: "online",
+    label: "Pay online",
+    note: "UPI, cards, and netbanking via Cashfree.",
+  },
   { id: "cod", label: "Cash on delivery", note: "Pay when the basket arrives." },
 ];
 
 export function CheckoutView() {
-  const { summary, placeOrderRemote } = useCart();
+  const { summary, placeOrderRemote, saveOrder } = useCart();
   const router = useRouter();
   const [placing, setPlacing] = useState(false);
-  const [payment, setPayment] = useState<PaymentMethod>("upi");
+  const [payment, setPayment] = useState<PaymentMethod>("online");
   const [error, setError] = useState("");
 
   if (summary.lines.length === 0 && !placing) {
@@ -48,18 +52,54 @@ export function CheckoutView() {
 
     setPlacing(true);
     setError("");
+
+    const payload = {
+      customerName: name,
+      phone,
+      email: email || undefined,
+      addressLine,
+      area,
+      city,
+      pincode,
+    };
+
     try {
-      await placeOrderRemote({
-        customerName: name,
-        phone,
-        email: email || undefined,
-        addressLine,
-        area,
-        city,
-        pincode,
-        payment,
+      if (payment === "cod") {
+        await placeOrderRemote({ ...payload, payment: "cod" });
+        router.push("/order-confirmation");
+        return;
+      }
+
+      const res = await fetch("/api/payments/cashfree/create", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
       });
-      router.push("/order-confirmation");
+      const json = (await res.json()) as {
+        paymentSessionId?: string;
+        order?: PlacedOrder;
+        error?: string;
+      };
+      if (!res.ok || !json.paymentSessionId) {
+        throw new Error(json.error || "Could not start Cashfree payment.");
+      }
+
+      if (json.order) saveOrder(json.order);
+
+      const mode =
+        (process.env.NEXT_PUBLIC_CASHFREE_ENV || "sandbox").toLowerCase() ===
+        "production"
+          ? "production"
+          : "sandbox";
+      const cashfree = await load({ mode });
+      const result = await cashfree.checkout({
+        paymentSessionId: json.paymentSessionId,
+        redirectTarget: "_self",
+      });
+
+      if (result?.error) {
+        throw new Error(result.error.message || "Checkout could not open.");
+      }
     } catch (err) {
       setPlacing(false);
       setError(err instanceof Error ? err.message : "Could not place order.");
@@ -118,9 +158,17 @@ export function CheckoutView() {
           <h2 className="font-display text-2xl">Payment</h2>
           <div className="mt-4 grid gap-2">
             {payments.map((item) => (
-              <label key={item.id} className={`cursor-pointer border px-4 py-3 ${payment === item.id ? "border-ink bg-white" : "border-line"}`}>
+              <label
+                key={item.id}
+                className={`cursor-pointer border px-4 py-3 ${payment === item.id ? "border-ink bg-white" : "border-line"}`}
+              >
                 <span className="flex items-center gap-3">
-                  <input type="radio" name="payment" checked={payment === item.id} onChange={() => setPayment(item.id)} />
+                  <input
+                    type="radio"
+                    name="payment"
+                    checked={payment === item.id}
+                    onChange={() => setPayment(item.id)}
+                  />
                   <span className="text-sm font-medium">{item.label}</span>
                 </span>
                 <span className="mt-1 block pl-7 text-sm text-muted">{item.note}</span>
@@ -130,7 +178,15 @@ export function CheckoutView() {
         </section>
 
         {error ? <p className="text-sm text-clay">{error}</p> : null}
-        <Button type="submit">Place order</Button>
+        <Button type="submit" disabled={placing}>
+          {placing
+            ? payment === "online"
+              ? "Opening Cashfree…"
+              : "Placing order…"
+            : payment === "online"
+              ? "Pay with Cashfree"
+              : "Place order"}
+        </Button>
       </div>
 
       <aside className="border border-line bg-white p-5 lg:sticky lg:top-24">
