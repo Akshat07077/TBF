@@ -84,7 +84,7 @@ export function Navbar() {
               </span>
             ) : null}
           </button>
-          <Link href="/shop" className="ml-1 hidden h-10 items-center bg-green px-4 text-sm text-cream hover:bg-green-2 lg:inline-flex">
+          <Link href="/shop" className="ml-1 hidden h-10 items-center rounded-full bg-green px-4 text-sm text-cream hover:bg-green-2 lg:inline-flex">
             Shop now
           </Link>
           <button type="button" className="grid h-10 w-10 place-items-center lg:hidden" aria-label={menuOpen ? "Close menu" : "Open menu"} onClick={() => setMenuOpen((open) => !open)}>
@@ -110,7 +110,7 @@ export function Navbar() {
             <Link href="/account" onClick={closeOverlays} className="pt-4 text-sm text-muted">
               Account
             </Link>
-            <Link href="/shop" onClick={closeOverlays} className="mt-4 inline-flex h-12 items-center justify-center bg-green text-cream">
+            <Link href="/shop" onClick={closeOverlays} className="mt-4 inline-flex h-12 items-center justify-center rounded-full bg-green text-cream">
               Shop now
             </Link>
           </nav>
