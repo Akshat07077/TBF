@@ -1,7 +1,6 @@
 "use client";
 
 import { Logo } from "@/components/ui/Logo";
-import { ADMIN_ID, ADMIN_PASSWORD, ADMIN_SESSION_KEY } from "@/lib/adminAuth";
 import { Eye, EyeOff, LockKeyhole } from "lucide-react";
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 
@@ -12,28 +11,46 @@ export function AdminGate({ children }: { children: ReactNode }) {
   const [password, setPassword] = useState("");
   const [show, setShow] = useState(false);
   const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
 
   useEffect(() => {
-    try {
-      setAuthed(sessionStorage.getItem(ADMIN_SESSION_KEY) === "1");
-    } catch {
-      setAuthed(false);
-    }
-    setReady(true);
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await fetch("/api/auth/me", { cache: "no-store" });
+        const data = (await res.json()) as { user?: { role?: string } | null };
+        if (!cancelled) setAuthed(data.user?.role === "ADMIN");
+      } catch {
+        if (!cancelled) setAuthed(false);
+      } finally {
+        if (!cancelled) setReady(true);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
-  function login(event: FormEvent) {
+  async function login(event: FormEvent) {
     event.preventDefault();
-    if (id.trim() === ADMIN_ID && password === ADMIN_PASSWORD) {
-      try {
-        sessionStorage.setItem(ADMIN_SESSION_KEY, "1");
-      } catch {
-        // Private mode — keep in-memory auth for this view.
+    setBusy(true);
+    setError("");
+    try {
+      const res = await fetch("/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: id.trim(), password }),
+      });
+      const data = (await res.json()) as { user?: { role?: string }; error?: string };
+      if (!res.ok || data.user?.role !== "ADMIN") {
+        setError(data.error || "Wrong ID or password. Try again.");
+        return;
       }
       setAuthed(true);
-      setError("");
-    } else {
-      setError("Wrong ID or password. Try again.");
+    } catch {
+      setError("Could not reach the server. Try again.");
+    } finally {
+      setBusy(false);
     }
   }
 
@@ -52,7 +69,7 @@ export function AdminGate({ children }: { children: ReactNode }) {
 
           <form onSubmit={login} className="mt-6 space-y-4">
             <label className="block">
-              <span className="mb-1 block text-[11px] uppercase tracking-[0.14em] text-muted">Admin ID</span>
+              <span className="mb-1 block text-[11px] uppercase tracking-[0.14em] text-muted">Admin ID or email</span>
               <input className="field" value={id} onChange={(e) => setId(e.target.value)} placeholder="admin" autoComplete="username" autoFocus required />
             </label>
             <label className="block">
@@ -67,11 +84,11 @@ export function AdminGate({ children }: { children: ReactNode }) {
             {error ? (
               <p className="border border-clay/30 bg-clay/10 px-3 py-2.5 text-sm text-clay" role="alert">{error}</p>
             ) : null}
-            <button type="submit" className="h-12 w-full bg-green text-sm tracking-wide text-cream transition hover:bg-green-2">
-              Login to admin →
+            <button type="submit" disabled={busy} className="h-12 w-full bg-green text-sm tracking-wide text-cream transition hover:bg-green-2 disabled:opacity-60">
+              {busy ? "Signing in…" : "Login to admin →"}
             </button>
           </form>
-          <p className="mt-5 text-center text-xs text-muted">Demo gate for this browser session — you stay signed in until the tab closes.</p>
+          <p className="mt-5 text-center text-xs text-muted">Session is stored securely in an httpOnly cookie.</p>
         </div>
       </div>
     );
@@ -80,9 +97,9 @@ export function AdminGate({ children }: { children: ReactNode }) {
   return <>{children}</>;
 }
 
-export function adminLogout() {
+export async function adminLogout() {
   try {
-    sessionStorage.removeItem(ADMIN_SESSION_KEY);
+    await fetch("/api/auth/logout", { method: "POST" });
   } catch {
     // ignore
   }

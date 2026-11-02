@@ -161,7 +161,7 @@ export function ProductCms() {
     setError("");
   }
 
-  function save() {
+  async function save() {
     if (!editing) return;
     if (!editing.name.trim()) return setError("Product name is required.");
     if (!editing.slug.trim() && !slugify(editing.name)) return setError("Add a valid slug.");
@@ -170,14 +170,18 @@ export function ProductCms() {
     if (!editing.description.trim()) return setError("Short description is required.");
     if (!editing.image.trim()) return setError("Image path / URL is required.");
     const payload = fromDraft(editing);
-    if (isNew) {
-      addProduct(payload);
-      flash(`“${payload.name}” created and live in the shop.`);
-    } else if (editing.id) {
-      updateProduct(editing.id, payload);
-      flash(`“${payload.name}” updated.`);
+    try {
+      if (isNew) {
+        await addProduct(payload);
+        flash(`“${payload.name}” created and live in the shop.`);
+      } else if (editing.id) {
+        await updateProduct(editing.id, payload);
+        flash(`“${payload.name}” updated.`);
+      }
+      setEditing(null);
+    } catch {
+      setError("Could not save to the database. Check you are signed in as admin.");
     }
-    setEditing(null);
   }
 
   function exportJson() {
@@ -210,7 +214,7 @@ export function ProductCms() {
           <p className="text-[11px] uppercase tracking-[0.2em] text-gold">CMS · Catalog</p>
           <h1 className="display mt-2 text-4xl">Products</h1>
           <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted">
-            Create, edit and publish products. Changes save in this browser and update Shop, Home, Search and product pages instantly.
+            Create, edit and publish products. Changes save to Postgres and update Shop, Home, Search and product pages.
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -276,7 +280,7 @@ export function ProductCms() {
 
       <div className="mt-3 flex flex-wrap items-center justify-between gap-3 text-sm text-muted">
         <p>{visible.length} of {products.length} products</p>
-        <button type="button" className="inline-flex items-center gap-1.5 underline-offset-4 hover:text-clay hover:underline" onClick={() => { if (window.confirm("Reset catalog to the original demo products? Your CMS edits will be cleared.")) { resetCatalog(); flash("Catalog reset to original products."); } }}>
+        <button type="button" className="inline-flex items-center gap-1.5 underline-offset-4 hover:text-clay hover:underline" onClick={() => { void resetCatalog().then(() => flash("Catalog reloaded from the database.")); }}>
           <RotateCcw size={13} /> Reset to original catalog
         </button>
       </div>

@@ -30,7 +30,6 @@ export function ProductCard({ product }: { product: Product }) {
   const [qty, setQty] = useState(1);
   const [added, setAdded] = useState(false);
   const [wish, setWish] = useState(false);
-  const brandShot = product.image.startsWith("/images/brand/") || product.image.startsWith("data:");
   const badge = cardBadge(product);
   const highlights = cardHighlights(product);
   const compareAt = cardCompareAt(product);
@@ -61,18 +60,14 @@ export function ProductCard({ product }: { product: Product }) {
     <article className="group flex h-full w-full min-w-0 flex-col overflow-hidden rounded-2xl border border-line/60 bg-white shadow-[0_12px_32px_-18px_rgba(28,25,21,0.35)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_-16px_rgba(28,25,21,0.4)]">
       <div className="relative shrink-0 overflow-hidden bg-[#f3ebe0]">
         <Link href={`/product/${product.slug}`} className="relative block aspect-[5/4] w-full overflow-hidden sm:aspect-[4/3]">
-          <div className={brandShot ? "absolute inset-[10%] sm:inset-[12%]" : "absolute inset-0"}>
-            <Image
-              src={product.image}
-              alt={product.imageAlt}
-              fill
-              sizes="(max-width: 768px) 100vw, 33vw"
-              className={`transition duration-700 ease-out group-hover:scale-[1.03] ${
-                brandShot ? "object-contain object-center" : "object-cover"
-              }`}
-              unoptimized={product.image.startsWith("data:")}
-            />
-          </div>
+          <Image
+            src={product.image}
+            alt={product.imageAlt}
+            fill
+            sizes="(max-width: 768px) 100vw, 33vw"
+            className="object-cover object-center transition duration-700 ease-out group-hover:scale-[1.03]"
+            unoptimized={product.image.startsWith("data:")}
+          />
         </Link>
 
         {badge === "bestseller" ? (

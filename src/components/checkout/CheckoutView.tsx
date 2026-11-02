@@ -3,7 +3,6 @@
 import { OrderSummary } from "@/components/cart/CartDrawer";
 import { useCart } from "@/components/providers/Providers";
 import { Button } from "@/components/ui/Button";
-import { nextOrderId } from "@/lib/format";
 import type { PaymentMethod } from "@/types";
 import { useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
@@ -15,7 +14,7 @@ const payments: Array<{ id: PaymentMethod; label: string; note: string }> = [
 ];
 
 export function CheckoutView() {
-  const { summary, saveOrder } = useCart();
+  const { summary, placeOrderRemote } = useCart();
   const router = useRouter();
   const [placing, setPlacing] = useState(false);
   const [payment, setPayment] = useState<PaymentMethod>("upi");
@@ -30,7 +29,7 @@ export function CheckoutView() {
     );
   }
 
-  function place(event: FormEvent<HTMLFormElement>) {
+  async function place(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
     const name = String(data.get("name") ?? "").trim();
@@ -48,32 +47,23 @@ export function CheckoutView() {
     if (!/^\d{6}$/.test(pincode)) return setError("Use a 6-digit PIN code.");
 
     setPlacing(true);
-    saveOrder({
-      id: nextOrderId(),
-      createdAt: new Date().toISOString(),
-      customerName: name,
-      phone,
-      email,
-      addressLine,
-      area,
-      city,
-      pincode,
-      slotLabel: "Arranged after confirmation",
-      payment,
-      lines: summary.lines.map((line) => ({
-        name: line.product.name,
-        unit: line.product.unit,
-        quantity: line.quantity,
-        price: line.product.price,
-        mode: line.mode,
-        frequency: line.frequency,
-        deliveryDay: line.deliveryDay,
-      })),
-      subtotal: summary.subtotal,
-      delivery: summary.delivery,
-      total: summary.total,
-    });
-    window.setTimeout(() => router.push("/order-confirmation"), 0);
+    setError("");
+    try {
+      await placeOrderRemote({
+        customerName: name,
+        phone,
+        email: email || undefined,
+        addressLine,
+        area,
+        city,
+        pincode,
+        payment,
+      });
+      router.push("/order-confirmation");
+    } catch (err) {
+      setPlacing(false);
+      setError(err instanceof Error ? err.message : "Could not place order.");
+    }
   }
 
   return (

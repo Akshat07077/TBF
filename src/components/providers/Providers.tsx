@@ -4,59 +4,8 @@ import { products as seedProducts } from "@/data/products";
 import { useCatalogProducts } from "@/lib/catalogStore";
 import { cartMath, lineId } from "@/lib/format";
 import { playAddSound } from "@/lib/sound";
-import type { CartLine, Frequency, PlacedOrder, PurchaseMode } from "@/types";
-import { createContext, useCallback, useContext, useMemo, useState, useSyncExternalStore } from "react";
-
-const CART_KEY = "tbf-cart";
-const ORDER_LIST_KEY = "tbf-orders";
-const EMPTY_LINES: CartLine[] = [];
-const EMPTY_ORDERS: PlacedOrder[] = [];
-
-function storedList<T>(key: string, area: "local" | "session", empty: T[]) {
-  let value = empty;
-  let hydrated = false;
-  const listeners = new Set<() => void>();
-  const read = () => (area === "local" ? localStorage : sessionStorage);
-
-  function hydrate() {
-    if (hydrated || typeof window === "undefined") return;
-    hydrated = true;
-    try {
-      const raw = read().getItem(key);
-      if (raw) value = JSON.parse(raw) as T[];
-    } catch {
-      value = empty;
-    }
-  }
-
-  return {
-    subscribe(listener: () => void) {
-      listeners.add(listener);
-      if (!hydrated && typeof window !== "undefined") {
-        queueMicrotask(() => {
-          hydrate();
-          listeners.forEach((item) => item());
-        });
-      }
-      return () => listeners.delete(listener);
-    },
-    getSnapshot() {
-      return value;
-    },
-    getServerSnapshot() {
-      return empty;
-    },
-    update(recipe: (current: T[]) => T[]) {
-      hydrate();
-      value = recipe(value);
-      read().setItem(key, JSON.stringify(value));
-      listeners.forEach((listener) => listener());
-    },
-  };
-}
-
-const cartStore = storedList<CartLine>(CART_KEY, "local", EMPTY_LINES);
-const orderStore = storedList<PlacedOrder>(ORDER_LIST_KEY, "session", EMPTY_ORDERS);
+import type { CartLine, Frequency, PlacedOrder, Product, PurchaseMode } from "@/types";
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 
 type AddInput = {
   productId: string;
@@ -75,7 +24,7 @@ type CartContextValue = {
   ready: boolean;
   count: number;
   summary: ReturnType<typeof cartMath> & {
-    lines: Array<CartLine & { product: (typeof seedProducts)[number]; lineTotal: number }>;
+    lines: Array<CartLine & { product: Product; lineTotal: number }>;
   };
   isOpen: boolean;
   openCart: () => void;
@@ -88,6 +37,16 @@ type CartContextValue = {
   toasts: ToastItem[];
   dismissToast: (id: string) => void;
   saveOrder: (order: PlacedOrder) => void;
+  placeOrderRemote: (payload: {
+    customerName: string;
+    phone: string;
+    email?: string;
+    addressLine: string;
+    area?: string;
+    city: string;
+    pincode: string;
+    payment: PlacedOrder["payment"];
+  }) => Promise<PlacedOrder>;
   lastOrder: PlacedOrder | null;
   pastOrders: PlacedOrder[];
 };
@@ -96,11 +55,46 @@ const CartContext = createContext<CartContextValue | null>(null);
 
 export function Providers({ children }: { children: React.ReactNode }) {
   const products = useCatalogProducts();
-  const lines = useSyncExternalStore(cartStore.subscribe, cartStore.getSnapshot, cartStore.getServerSnapshot);
-  const pastOrders = useSyncExternalStore(orderStore.subscribe, orderStore.getSnapshot, orderStore.getServerSnapshot);
+  const [lines, setLines] = useState<CartLine[]>([]);
+  const [pastOrders, setPastOrders] = useState<PlacedOrder[]>([]);
+  const [ready, setReady] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
   const [toasts, setToasts] = useState<ToastItem[]>([]);
   const lastOrder = pastOrders[0] ?? null;
+
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        const [cartRes, ordersRes] = await Promise.all([
+          fetch("/api/cart", { cache: "no-store" }),
+          fetch("/api/orders", { cache: "no-store" }),
+        ]);
+        if (cartRes.ok) {
+          const data = (await cartRes.json()) as { lines: CartLine[] };
+          if (!cancelled) setLines(data.lines ?? []);
+        }
+        if (ordersRes.ok) {
+          const data = (await ordersRes.json()) as { orders: PlacedOrder[] };
+          if (!cancelled && Array.isArray(data.orders) && data.orders.length) {
+            setPastOrders(data.orders);
+          } else {
+            try {
+              const raw = sessionStorage.getItem("tbf-orders");
+              if (raw && !cancelled) setPastOrders(JSON.parse(raw) as PlacedOrder[]);
+            } catch {
+              // ignore
+            }
+          }
+        }
+      } finally {
+        if (!cancelled) setReady(true);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const toast = useCallback((message: string, link?: { href: string; label: string }) => {
     const id = `${Date.now()}-${Math.random()}`;
@@ -125,7 +119,8 @@ export function Providers({ children }: { children: React.ReactNode }) {
         deliveryDay: input.deliveryDay,
       });
       const quantity = Math.max(1, input.quantity ?? 1);
-      cartStore.update((current) => {
+
+      setLines((current) => {
         const existing = current.find((line) => line.id === id);
         if (existing) {
           return current.map((line) =>
@@ -145,6 +140,28 @@ export function Providers({ children }: { children: React.ReactNode }) {
           },
         ];
       });
+
+      void fetch("/api/cart", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          productId: input.productId,
+          quantity,
+          mode,
+          frequency: input.frequency,
+          deliveryDay: input.deliveryDay,
+          startDate: input.startDate,
+        }),
+      })
+        .then(async (res) => {
+          if (!res.ok) throw new Error("cart");
+          const data = (await res.json()) as { lines: CartLine[] };
+          setLines(data.lines);
+        })
+        .catch(() => {
+          if (!input.silent) toast("Could not sync cart. Try again.");
+        });
+
       if (!input.silent) {
         playAddSound();
         toast(
@@ -157,36 +174,119 @@ export function Providers({ children }: { children: React.ReactNode }) {
   );
 
   const updateQty = useCallback((id: string, quantity: number) => {
-    cartStore.update((current) =>
-      quantity <= 0 ? current.filter((line) => line.id !== id) : current.map((line) => (line.id === id ? { ...line, quantity } : line)),
+    const line = lines.find((item) => item.id === id);
+    if (!line) return;
+    setLines((current) =>
+      quantity <= 0 ? current.filter((row) => row.id !== id) : current.map((row) => (row.id === id ? { ...row, quantity } : row)),
     );
-  }, []);
+    if (quantity <= 0) {
+      void fetch("/api/cart/item", {
+        method: "DELETE",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          productId: line.productId,
+          mode: line.mode,
+          frequency: line.frequency,
+          deliveryDay: line.deliveryDay,
+        }),
+      }).then(async (res) => {
+        if (!res.ok) return;
+        const data = (await res.json()) as { lines: CartLine[] };
+        setLines(data.lines);
+      });
+      return;
+    }
+    void fetch("/api/cart/item", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        productId: line.productId,
+        quantity,
+        mode: line.mode,
+        frequency: line.frequency,
+        deliveryDay: line.deliveryDay,
+        startDate: line.startDate,
+      }),
+    }).then(async (res) => {
+      if (!res.ok) return;
+      const data = (await res.json()) as { lines: CartLine[] };
+      setLines(data.lines);
+    });
+  }, [lines]);
 
   const removeLine = useCallback((id: string) => {
-    cartStore.update((current) => current.filter((line) => line.id !== id));
-  }, []);
+    const line = lines.find((item) => item.id === id);
+    if (!line) return;
+    setLines((current) => current.filter((row) => row.id !== id));
+    void fetch("/api/cart/item", {
+      method: "DELETE",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        productId: line.productId,
+        mode: line.mode,
+        frequency: line.frequency,
+        deliveryDay: line.deliveryDay,
+      }),
+    }).then(async (res) => {
+      if (!res.ok) return;
+      const data = (await res.json()) as { lines: CartLine[] };
+      setLines(data.lines);
+    });
+  }, [lines]);
 
-  const clear = useCallback(() => cartStore.update(() => []), []);
+  const clear = useCallback(() => {
+    setLines([]);
+    void fetch("/api/cart", { method: "DELETE" });
+  }, []);
 
   const saveOrder = useCallback((order: PlacedOrder) => {
-    orderStore.update((current) => [order, ...current].slice(0, 8));
-    cartStore.update(() => []);
+    setPastOrders((current) => {
+      const next = [order, ...current].slice(0, 8);
+      try {
+        sessionStorage.setItem("tbf-orders", JSON.stringify(next));
+      } catch {
+        // ignore
+      }
+      return next;
+    });
+    setLines([]);
   }, []);
+
+  const placeOrderRemote = useCallback(async (payload: {
+    customerName: string;
+    phone: string;
+    email?: string;
+    addressLine: string;
+    area?: string;
+    city: string;
+    pincode: string;
+    payment: PlacedOrder["payment"];
+  }) => {
+    const res = await fetch("/api/orders", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    const data = (await res.json()) as { order?: PlacedOrder; error?: string };
+    if (!res.ok || !data.order) throw new Error(data.error || "Could not place order");
+    saveOrder(data.order);
+    return data.order;
+  }, [saveOrder]);
 
   const summary = useMemo(() => {
     const resolved = lines
       .map((line) => {
-        const product = products.find((item) => item.id === line.productId);
+        const product = products.find((item) => item.id === line.productId) ?? seedProducts.find((item) => item.id === line.productId);
         if (!product) return null;
         return { ...line, product, lineTotal: product.price * line.quantity };
       })
-      .filter((line): line is CartLine & { product: ProductSafe; lineTotal: number } => Boolean(line));
+      .filter((line): line is CartLine & { product: Product; lineTotal: number } => Boolean(line));
     return { lines: resolved, ...cartMath(resolved) };
   }, [lines, products]);
 
   const value: CartContextValue = {
     lines,
-    ready: true,
+    ready,
     count: summary.lines.reduce((sum, line) => sum + line.quantity, 0),
     summary,
     isOpen,
@@ -200,6 +300,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
     toasts,
     dismissToast: (id) => setToasts((current) => current.filter((item) => item.id !== id)),
     saveOrder,
+    placeOrderRemote,
     lastOrder,
     pastOrders,
   };
@@ -226,8 +327,6 @@ export function Providers({ children }: { children: React.ReactNode }) {
     </CartContext.Provider>
   );
 }
-
-type ProductSafe = (typeof seedProducts)[number];
 
 export function useCart() {
   const value = useContext(CartContext);

@@ -1,13 +1,5 @@
 "use client";
 
-import {
-  adminCoupons,
-  adminCustomers,
-  adminInventorySeed,
-  adminOrders,
-  adminSubscriptions,
-  deliveryAreas,
-} from "@/data/admin";
 import type {
   AdminCoupon,
   AdminCustomer,
@@ -18,7 +10,9 @@ import type {
   SubscriptionStatus,
 } from "@/types";
 import { useCatalogProducts } from "@/lib/catalogStore";
-import { createContext, useContext, useMemo, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+
+type Area = { id: string; name: string; window: string; active: boolean };
 
 type AdminState = {
   orders: AdminOrder[];
@@ -26,7 +20,8 @@ type AdminState = {
   customers: AdminCustomer[];
   coupons: AdminCoupon[];
   products: AdminProduct[];
-  areas: typeof deliveryAreas;
+  areas: Area[];
+  ready: boolean;
   setOrderStatus: (id: string, status: OrderStatus) => void;
   setSubscriptionStatus: (id: string, status: SubscriptionStatus) => void;
   patchSubscription: (id: string, patch: Partial<AdminSubscription>) => void;
@@ -55,12 +50,47 @@ function stockStatus(stock: number): AdminProduct["status"] {
 
 export function AdminProvider({ children }: { children: React.ReactNode }) {
   const catalog = useCatalogProducts();
-  const [orders, setOrders] = useState(adminOrders);
-  const [subscriptions, setSubscriptions] = useState(adminSubscriptions);
-  const [customers] = useState(adminCustomers);
-  const [coupons, setCoupons] = useState(adminCoupons);
-  const [products, setProducts] = useState(adminInventorySeed);
-  const [areas, setAreas] = useState(deliveryAreas);
+  const [ready, setReady] = useState(false);
+  const [orders, setOrders] = useState<AdminOrder[]>([]);
+  const [subscriptions, setSubscriptions] = useState<AdminSubscription[]>([]);
+  const [customers, setCustomers] = useState<AdminCustomer[]>([]);
+  const [coupons, setCoupons] = useState<AdminCoupon[]>([]);
+  const [products, setProducts] = useState<AdminProduct[]>([]);
+  const [areas, setAreas] = useState<Area[]>([]);
+
+  const load = useCallback(async () => {
+    try {
+      const res = await fetch("/api/admin/dashboard", { cache: "no-store" });
+      if (!res.ok) return;
+      const data = await res.json();
+      setOrders(data.orders ?? []);
+      setSubscriptions(data.subscriptions ?? []);
+      setCustomers(data.customers ?? []);
+      setCoupons(data.coupons ?? []);
+      setProducts(data.products ?? []);
+      setAreas(data.areas ?? []);
+    } finally {
+      setReady(true);
+    }
+  }, []);
+
+  useEffect(() => {
+    void load();
+  }, [load]);
+
+  useEffect(() => {
+    setProducts(
+      catalog.map((product) => ({
+        id: product.id,
+        name: product.name,
+        category: product.category,
+        price: product.price,
+        unit: product.unit,
+        stock: product.stock,
+        status: stockStatus(product.stock),
+      })),
+    );
+  }, [catalog]);
 
   const value = useMemo<AdminState>(() => {
     const revenue = orders.filter((order) => order.status !== "Cancelled").reduce((sum, order) => sum + order.amount, 0);
@@ -71,6 +101,7 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
       coupons,
       products,
       areas,
+      ready,
       stats: {
         orders: orders.length,
         revenue,
@@ -78,20 +109,52 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
         customers: customers.length,
         products: catalog.length,
       },
-      setOrderStatus: (id, status) => setOrders((current) => current.map((order) => (order.id === id ? { ...order, status } : order))),
-      setSubscriptionStatus: (id, status) =>
-        setSubscriptions((current) => current.map((item) => (item.id === id ? { ...item, status } : item))),
-      patchSubscription: (id, patch) =>
-        setSubscriptions((current) => current.map((item) => (item.id === id ? { ...item, ...patch } : item))),
-      setCouponStatus: (id, status) => setCoupons((current) => current.map((item) => (item.id === id ? { ...item, status } : item))),
-      adjustStock: (id, delta) =>
+      setOrderStatus: (id, status) => {
+        setOrders((current) => current.map((order) => (order.id === id ? { ...order, status } : order)));
+        void fetch(`/api/admin/orders/${id}`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ status }),
+        });
+      },
+      setSubscriptionStatus: (id, status) => {
+        setSubscriptions((current) => current.map((item) => (item.id === id ? { ...item, status } : item)));
+        void fetch(`/api/admin/subscriptions/${id}`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ status }),
+        });
+      },
+      patchSubscription: (id, patch) => {
+        setSubscriptions((current) => current.map((item) => (item.id === id ? { ...item, ...patch } : item)));
+        void fetch(`/api/admin/subscriptions/${id}`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(patch),
+        });
+      },
+      setCouponStatus: (id, status) => {
+        setCoupons((current) => current.map((item) => (item.id === id ? { ...item, status } : item)));
+        void fetch(`/api/admin/coupons/${id}`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ status }),
+        });
+      },
+      adjustStock: (id, delta) => {
         setProducts((current) =>
           current.map((item) => {
             if (item.id !== id) return item;
             const stock = Math.max(0, item.stock + delta);
             return { ...item, stock, status: stockStatus(stock) };
           }),
-        ),
+        );
+        void fetch(`/api/products/${id}`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ stockDelta: delta }),
+        });
+      },
       addProduct: (product) =>
         setProducts((current) => [
           { ...product, id: `new-${Date.now()}`, status: stockStatus(product.stock) },
@@ -106,9 +169,12 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
           }),
         ),
       deleteProduct: (id) => setProducts((current) => current.filter((item) => item.id !== id)),
-      toggleArea: (id) => setAreas((current) => current.map((area) => (area.id === id ? { ...area, active: !area.active } : area))),
+      toggleArea: (id) => {
+        setAreas((current) => current.map((area) => (area.id === id ? { ...area, active: !area.active } : area)));
+        void fetch(`/api/admin/areas/${id}`, { method: "PATCH" });
+      },
     };
-  }, [orders, subscriptions, customers, coupons, products, areas, catalog]);
+  }, [orders, subscriptions, customers, coupons, products, areas, catalog, ready]);
 
   return <AdminContext.Provider value={value}>{children}</AdminContext.Provider>;
 }

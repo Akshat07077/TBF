@@ -1,4 +1,3 @@
-/** Demo admin credentials — change here. Client-side gate only; use a real auth provider before production. */
+/** Admin credentials live in env + Postgres User (role ADMIN). Prefer ADMIN_EMAIL / ADMIN_PASSWORD. */
 export const ADMIN_ID = "admin";
-export const ADMIN_PASSWORD = "tbf@2026";
-export const ADMIN_SESSION_KEY = "tbf-admin-session";
+export const ADMIN_PASSWORD = process.env.NEXT_PUBLIC_ADMIN_HINT ?? "set in .env";

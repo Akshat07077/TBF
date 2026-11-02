@@ -1,0 +1,254 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  CUSTOMER
+  ADMIN
+}
+
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  PACKED
+  OUT_FOR_DELIVERY
+  DELIVERED
+  CANCELLED
+}
+
+enum SubscriptionStatus {
+  ACTIVE
+  PAUSED
+  CANCELLED
+}
+
+enum PurchaseMode {
+  ONCE
+  SUBSCRIBE
+}
+
+enum Frequency {
+  DAILY
+  WEEKLY
+  MONTHLY
+}
+
+enum PaymentMethod {
+  UPI
+  CARD
+  COD
+}
+
+enum CouponStatus {
+  ACTIVE
+  PAUSED
+}
+
+enum ProductBadge {
+  BESTSELLER
+  NEW
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  name         String
+  phone        String?
+  role         Role     @default(CUSTOMER)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  addresses     Address[]
+  cart          Cart?
+  orders        Order[]
+  subscriptions Subscription[]
+  reviews       Review[]
+}
+
+model Address {
+  id        String  @id @default(cuid())
+  userId    String
+  user      User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  line      String
+  area      String
+  city      String
+  pincode   String
+  isDefault Boolean @default(false)
+}
+
+model Category {
+  slug        String    @id
+  name        String
+  description String
+  image       String
+  imageAlt    String
+  sortOrder   Int       @default(0)
+  products    Product[]
+}
+
+model Product {
+  id                     String        @id
+  name                   String
+  slug                   String        @unique
+  categorySlug           String
+  category               Category      @relation(fields: [categorySlug], references: [slug])
+  description            String
+  summary                String?
+  about                  String?
+  details                String[]
+  price                  Int
+  compareAtPrice         Int?
+  unit                   String
+  stock                  Int           @default(0)
+  image                  String
+  imageAlt               String
+  rating                 Float         @default(0)
+  reviewCount            Int           @default(0)
+  available              Boolean       @default(true)
+  subscriptionAvailable  Boolean       @default(false)
+  featured               Boolean       @default(false)
+  badge                  ProductBadge?
+  highlights             String[]
+  createdAt              DateTime      @default(now())
+  updatedAt              DateTime      @updatedAt
+
+  cartItems     CartItem[]
+  orderItems    OrderItem[]
+  subscriptions Subscription[]
+  reviews       Review[]
+}
+
+model Cart {
+  id         String     @id @default(cuid())
+  userId     String?    @unique
+  user       User?      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  guestToken String?    @unique
+  updatedAt  DateTime   @updatedAt
+  items      CartItem[]
+}
+
+model CartItem {
+  id          String       @id @default(cuid())
+  cartId      String
+  cart        Cart         @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  productId   String
+  product     Product      @relation(fields: [productId], references: [id], onDelete: Cascade)
+  quantity    Int
+  mode        PurchaseMode @default(ONCE)
+  frequency   Frequency?
+  deliveryDay String?
+  startDate   String?
+
+  @@index([cartId])
+  @@index([productId])
+}
+
+model Order {
+  id           String        @id
+  userId       String?
+  user         User?         @relation(fields: [userId], references: [id], onDelete: SetNull)
+  customerName String
+  phone        String
+  email        String
+  addressLine  String
+  area         String
+  city         String
+  pincode      String
+  slotLabel    String
+  payment      PaymentMethod
+  status       OrderStatus   @default(PENDING)
+  subtotal     Int
+  deliveryFee  Int
+  total        Int
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  items        OrderItem[]
+
+  @@index([status])
+  @@index([createdAt])
+}
+
+model OrderItem {
+  id          String       @id @default(cuid())
+  orderId     String
+  order       Order        @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId   String?
+  product     Product?     @relation(fields: [productId], references: [id], onDelete: SetNull)
+  name        String
+  unit        String
+  quantity    Int
+  price       Int
+  mode        PurchaseMode @default(ONCE)
+  frequency   Frequency?
+  deliveryDay String?
+}
+
+model Subscription {
+  id           String             @id @default(cuid())
+  userId       String?
+  user         User?              @relation(fields: [userId], references: [id], onDelete: SetNull)
+  customerName String
+  productId    String
+  product      Product            @relation(fields: [productId], references: [id], onDelete: Restrict)
+  quantity     Int
+  unit         String
+  frequency    Frequency
+  deliveryDay  String
+  nextDelivery DateTime?
+  status       SubscriptionStatus @default(ACTIVE)
+  createdAt    DateTime           @default(now())
+  updatedAt    DateTime           @updatedAt
+
+  @@index([status])
+}
+
+model Coupon {
+  id            String       @id @default(cuid())
+  code          String       @unique
+  detail        String
+  status        CouponStatus @default(ACTIVE)
+  discountType  String?
+  discountValue Int?
+  createdAt     DateTime     @default(now())
+}
+
+model DeliveryArea {
+  id        String  @id @default(cuid())
+  name      String
+  window    String
+  active    Boolean @default(true)
+  sortOrder Int     @default(0)
+}
+
+model Review {
+  id        String   @id @default(cuid())
+  productId String
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  name      String
+  rating    Int
+  title     String
+  text      String
+  verified  Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([productId])
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  userId    String
+  token     String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+  @@index([expiresAt])
+}

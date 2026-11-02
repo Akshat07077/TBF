@@ -8,6 +8,7 @@ export const CATALOG_KEY = "tbf-cms-catalog-v3";
 
 let value: Product[] = seedProducts;
 let hydrated = false;
+let syncing = false;
 const listeners = new Set<() => void>();
 
 export function stockStatus(stock: number): "In stock" | "Low" | "Out" {
@@ -16,30 +17,34 @@ export function stockStatus(stock: number): "In stock" | "Low" | "Out" {
   return "In stock";
 }
 
-function normalize(list: Product[]): Product[] {
-  return list.map((item) => {
-    const seed = seedProducts.find((p) => p.id === item.id);
-    const stock = Number.isFinite(item.stock) ? Math.max(0, Math.floor(item.stock)) : (seed?.stock ?? 50);
-    return { ...item, stock, available: stock <= 0 ? false : item.available };
-  });
+function emit() {
+  listeners.forEach((listener) => listener());
+}
+
+function setValue(next: Product[]) {
+  value = next;
+  emit();
+}
+
+async function refreshFromApi() {
+  if (syncing) return;
+  syncing = true;
+  try {
+    const res = await fetch("/api/products", { cache: "no-store" });
+    if (!res.ok) return;
+    const data = (await res.json()) as { products: Product[] };
+    if (Array.isArray(data.products)) setValue(data.products);
+  } catch {
+    // Keep seed / last known catalog offline.
+  } finally {
+    syncing = false;
+  }
 }
 
 function hydrate() {
   if (hydrated || typeof window === "undefined") return;
   hydrated = true;
-  try {
-    const raw = localStorage.getItem(CATALOG_KEY);
-    if (raw) {
-      const parsed = JSON.parse(raw) as Product[];
-      if (Array.isArray(parsed)) value = normalize(parsed);
-    }
-  } catch {
-    value = seedProducts;
-  }
-}
-
-function emit() {
-  listeners.forEach((listener) => listener());
+  void refreshFromApi();
 }
 
 function subscribe(listener: () => void) {
@@ -61,17 +66,6 @@ function getSnapshot() {
 
 function getServerSnapshot() {
   return seedProducts;
-}
-
-function update(recipe: (current: Product[]) => Product[]) {
-  hydrate();
-  value = normalize(recipe(value));
-  try {
-    localStorage.setItem(CATALOG_KEY, JSON.stringify(value));
-  } catch {
-    // Storage full/blocked — keep in-memory catalog for this session.
-  }
-  emit();
 }
 
 export function slugify(input: string) {
@@ -101,78 +95,98 @@ export function useCatalogProducts() {
 export function useCatalog() {
   const products = useCatalogProducts();
 
-  const addProduct = useCallback((draft: Omit<Product, "id">) => {
-    let created: Product | null = null;
-    update((current) => {
-      created = {
+  const addProduct = useCallback(async (draft: Omit<Product, "id">) => {
+    const res = await fetch("/api/products", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
         ...draft,
-        id: `p-${Date.now().toString(36)}`,
-        slug: uniqueSlug(draft.slug || draft.name, current),
-      };
-      return [created, ...current];
+        slug: uniqueSlug(draft.slug || draft.name, value),
+      }),
     });
-    return created as unknown as Product;
+    if (!res.ok) throw new Error("Could not create product");
+    const data = (await res.json()) as { product: Product };
+    setValue([data.product, ...value.filter((item) => item.id !== data.product.id)]);
+    return data.product;
   }, []);
 
-  const updateProduct = useCallback((id: string, patch: Partial<Product>) => {
-    update((current) =>
-      current.map((item) => {
-        if (item.id !== id) return item;
-        const next = { ...item, ...patch };
-        if (patch.slug || patch.name) next.slug = uniqueSlug(next.slug || next.name, current, id);
-        return next;
-      }),
-    );
-  }, []);
-
-  const deleteProduct = useCallback((id: string) => {
-    update((current) => current.filter((item) => item.id !== id));
-  }, []);
-
-  const duplicateProduct = useCallback((id: string) => {
-    update((current) => {
-      const source = current.find((item) => item.id === id);
-      if (!source) return current;
-      const copy: Product = {
-        ...source,
-        id: `p-${Date.now().toString(36)}`,
-        name: `${source.name} (Copy)`,
-        slug: uniqueSlug(`${source.slug}-copy`, current),
-        featured: false,
-      };
-      const index = current.findIndex((item) => item.id === id);
-      const next = [...current];
-      next.splice(index + 1, 0, copy);
-      return next;
+  const updateProduct = useCallback(async (id: string, patch: Partial<Product>) => {
+    const current = value.find((item) => item.id === id);
+    if (!current) return;
+    const next = { ...current, ...patch };
+    if (patch.slug || patch.name) next.slug = uniqueSlug(next.slug || next.name, value, id);
+    const res = await fetch(`/api/products/${id}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(next),
     });
+    if (!res.ok) throw new Error("Could not update product");
+    const data = (await res.json()) as { product: Product };
+    setValue(value.map((item) => (item.id === id ? data.product : item)));
   }, []);
 
-  const resetCatalog = useCallback(() => {
-    update(() => seedProducts);
+  const deleteProduct = useCallback(async (id: string) => {
+    const res = await fetch(`/api/products/${id}`, { method: "DELETE" });
+    if (!res.ok) throw new Error("Could not delete product");
+    setValue(value.filter((item) => item.id !== id));
   }, []);
 
-  const replaceCatalog = useCallback((next: Product[]) => {
-    update(() => next);
+  const duplicateProduct = useCallback(async (id: string) => {
+    const source = value.find((item) => item.id === id);
+    if (!source) return;
+    const { id: _id, ...rest } = source;
+    await addProduct({
+      ...rest,
+      name: `${source.name} (Copy)`,
+      slug: uniqueSlug(`${source.slug}-copy`, value),
+      featured: false,
+    });
+  }, [addProduct]);
+
+  const resetCatalog = useCallback(async () => {
+    await refreshFromApi();
   }, []);
 
-  const adjustStock = useCallback((id: string, delta: number) => {
-    update((current) =>
-      current.map((item) => {
-        if (item.id !== id) return item;
-        const stock = Math.max(0, item.stock + delta);
-        return { ...item, stock, available: stock <= 0 ? false : item.available };
-      }),
-    );
+  const replaceCatalog = useCallback(async (next: Product[]) => {
+    for (const product of next) {
+      const exists = value.some((item) => item.id === product.id);
+      if (exists) {
+        await fetch(`/api/products/${product.id}`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(product),
+        });
+      } else {
+        await fetch("/api/products", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(product),
+        });
+      }
+    }
+    await refreshFromApi();
   }, []);
 
-  const setStock = useCallback((id: string, stock: number) => {
-    update((current) =>
-      current.map((item) => {
-        if (item.id !== id) return item;
-        const next = Math.max(0, Math.floor(stock) || 0);
-        return { ...item, stock: next, available: next <= 0 ? false : item.available };
-      }),
-    );
+  const adjustStock = useCallback(async (id: string, delta: number) => {
+    const res = await fetch(`/api/products/${id}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ stockDelta: delta }),
+    });
+    if (!res.ok) throw new Error("Could not adjust stock");
+    const data = (await res.json()) as { product: Product };
+    setValue(value.map((item) => (item.id === id ? data.product : item)));
+  }, []);
+
+  const setStock = useCallback(async (id: string, stock: number) => {
+    const res = await fetch(`/api/products/${id}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ stock: Math.max(0, Math.floor(stock) || 0) }),
+    });
+    if (!res.ok) throw new Error("Could not set stock");
+    const data = (await res.json()) as { product: Product };
+    setValue(value.map((item) => (item.id === id ? data.product : item)));
   }, []);
 
   return { products, addProduct, updateProduct, deleteProduct, duplicateProduct, resetCatalog, replaceCatalog, adjustStock, setStock };

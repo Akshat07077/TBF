@@ -1,21 +1,27 @@
 import { ProductPageClient } from "@/components/product/ProductPageClient";
-import { products } from "@/data/products";
-import { getProduct } from "@/lib/catalog";
+import { getProductBySlug, listProducts } from "@/lib/catalogDb";
 import type { Metadata } from "next";
 
-export function generateStaticParams() {
-  return products.map((product) => ({ slug: product.slug }));
+export const dynamic = "force-dynamic";
+
+export async function generateStaticParams() {
+  try {
+    const products = await listProducts();
+    return products.map((product) => ({ slug: product.slug }));
+  } catch {
+    return [];
+  }
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const product = getProduct(slug);
+  const product = await getProductBySlug(slug);
   if (!product) return { title: "Product" };
   return { title: product.name, description: product.description };
 }
 
 export default async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const initialProduct = getProduct(slug);
-  return <ProductPageClient slug={slug} initialProduct={initialProduct} />;
+  const initialProduct = await getProductBySlug(slug);
+  return <ProductPageClient slug={slug} initialProduct={initialProduct ?? undefined} />;
 }
