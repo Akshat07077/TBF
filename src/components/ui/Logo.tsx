@@ -6,17 +6,20 @@ export function Logo({ tone = "dark", compact = false }: { tone?: "dark" | "ligh
   return (
     <Link
       href="/"
-      className={cn("flex items-center gap-2.5", ink)}
+      className={cn("inline-flex max-w-full items-center gap-2.5", ink)}
       aria-label="Three Brothers Farm, home"
       style={{ fontFamily: '"Segoe UI Variable", "Segoe UI", system-ui, sans-serif' }}
     >
-      <span className="flex h-5 items-end gap-[3px]" aria-hidden>
+      <span className="flex h-5 shrink-0 items-end gap-[3px]" aria-hidden>
         <span className="block h-2.5 w-[3px] bg-current" />
         <span className="block h-4 w-[3px] bg-gold" />
         <span className="block h-3 w-[3px] bg-current" />
       </span>
       <span
-        className={cn("leading-none tracking-[-0.01em]", compact ? "text-[20px]" : "text-[24px]")}
+        className={cn(
+          "whitespace-nowrap leading-none tracking-[-0.01em]",
+          compact ? "text-[18px] sm:text-[20px]" : "text-[20px] sm:text-[24px]",
+        )}
       >
         Three Brothers Farm
       </span>

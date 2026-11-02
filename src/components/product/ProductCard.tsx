@@ -144,23 +144,23 @@ export function ProductCard({ product }: { product: Product }) {
           )}
         </div>
 
-        <div className="mt-auto flex items-center gap-1.5 pt-3 sm:gap-2.5 sm:pt-3.5">
-          <div className="inline-flex h-10 shrink-0 items-center rounded-full border border-line bg-[#f4efe6] px-0.5 sm:h-11 sm:px-1">
+        <div className="mt-auto flex flex-col gap-2 pt-3 sm:flex-row sm:items-center sm:gap-2.5 sm:pt-3.5">
+          <div className="inline-flex h-10 w-full items-center justify-between rounded-full border border-line bg-[#f4efe6] px-1 sm:h-11 sm:w-auto sm:shrink-0 sm:justify-start sm:px-1">
             <button
               type="button"
-              className="grid h-8 w-7 place-items-center rounded-full text-ink transition hover:bg-white disabled:opacity-40 sm:w-8"
+              className="grid h-8 w-8 place-items-center rounded-full text-ink transition hover:bg-white disabled:opacity-40"
               onClick={(e) => bump(-1, e)}
               disabled={qty <= 1}
               aria-label="Decrease quantity"
             >
               <Minus size={13} />
             </button>
-            <span className="min-w-5 text-center text-[13px] font-medium tabular-nums sm:min-w-6 sm:text-sm" aria-live="polite">
+            <span className="min-w-6 text-center text-[13px] font-medium tabular-nums sm:text-sm" aria-live="polite">
               {qty}
             </span>
             <button
               type="button"
-              className="grid h-8 w-7 place-items-center rounded-full text-ink transition hover:bg-white sm:w-8"
+              className="grid h-8 w-8 place-items-center rounded-full text-ink transition hover:bg-white"
               onClick={(e) => bump(1, e)}
               aria-label="Increase quantity"
             >
@@ -172,14 +172,14 @@ export function ProductCard({ product }: { product: Product }) {
             type="button"
             onClick={add}
             disabled={!product.available || added}
-            className={`inline-flex h-10 min-w-0 flex-1 items-center justify-center gap-1 rounded-full px-2.5 text-[12px] font-medium tracking-wide transition disabled:cursor-not-allowed sm:h-11 sm:gap-2 sm:px-3 sm:text-sm ${
+            className={`inline-flex h-10 w-full min-w-0 flex-1 items-center justify-center gap-1.5 rounded-full px-3 text-[13px] font-medium tracking-wide transition disabled:cursor-not-allowed sm:h-11 sm:gap-2 sm:text-sm ${
               added
                 ? "bg-ink text-cream"
                 : "bg-green text-cream hover:bg-green-2 disabled:opacity-40"
             }`}
           >
             {added ? <Check size={15} strokeWidth={2.5} /> : <ShoppingCart size={15} />}
-            <span className="truncate">{added ? "Added" : "Add"}</span>
+            <span className="truncate">{added ? "Added" : "Add to Cart"}</span>
           </button>
         </div>
       </div>
