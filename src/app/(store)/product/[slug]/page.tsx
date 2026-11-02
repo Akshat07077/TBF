@@ -2,8 +2,6 @@ import { ProductPageClient } from "@/components/product/ProductPageClient";
 import { getProductBySlug, listProducts } from "@/lib/catalogDb";
 import type { Metadata } from "next";
 
-export const dynamic = "force-dynamic";
-
 export async function generateStaticParams() {
   try {
     const products = await listProducts();
