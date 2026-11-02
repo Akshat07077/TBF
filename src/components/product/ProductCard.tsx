@@ -59,12 +59,12 @@ export function ProductCard({ product }: { product: Product }) {
   return (
     <article className="group flex h-full w-full min-w-0 flex-col overflow-hidden rounded-2xl border border-line/60 bg-white shadow-[0_12px_32px_-18px_rgba(28,25,21,0.35)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_-16px_rgba(28,25,21,0.4)]">
       <div className="relative shrink-0 overflow-hidden bg-[#f3ebe0]">
-        <Link href={`/product/${product.slug}`} className="relative block aspect-[5/4] w-full overflow-hidden sm:aspect-[4/3]">
+        <Link href={`/product/${product.slug}`} className="relative block aspect-[4/5] w-full overflow-hidden sm:aspect-[4/3]">
           <Image
             src={product.image}
             alt={product.imageAlt}
             fill
-            sizes="(max-width: 768px) 100vw, 33vw"
+            sizes="(max-width: 768px) 50vw, 33vw"
             className="object-cover object-center transition duration-700 ease-out group-hover:scale-[1.03]"
             unoptimized={product.image.startsWith("data:")}
           />
@@ -97,7 +97,7 @@ export function ProductCard({ product }: { product: Product }) {
         </button>
       </div>
 
-      <div className="grid grid-cols-3 border-b border-line/70 bg-cream/60 px-1.5 py-2.5 sm:px-2 sm:py-3">
+      <div className="hidden grid-cols-3 border-b border-line/70 bg-cream/60 px-1.5 py-2.5 sm:grid sm:px-2 sm:py-3">
         {highlights.map((label, index) => (
           <div
             key={label}
@@ -109,44 +109,44 @@ export function ProductCard({ product }: { product: Product }) {
         ))}
       </div>
 
-      <div className="flex flex-1 flex-col px-3.5 pb-3.5 pt-3 sm:px-4 sm:pb-4 sm:pt-3.5">
+      <div className="flex flex-1 flex-col px-2.5 pb-2.5 pt-2.5 sm:px-4 sm:pb-4 sm:pt-3.5">
         <Link href={`/product/${product.slug}`} className="min-w-0">
-          <h3 className="font-display text-[1.15rem] leading-[1.15] tracking-[-0.03em] text-ink transition group-hover:text-green sm:text-[1.35rem]">
+          <h3 className="font-display text-[0.98rem] leading-[1.15] tracking-[-0.03em] text-ink transition group-hover:text-green sm:text-[1.35rem]">
             <span className="line-clamp-2">{product.name}</span>
           </h3>
         </Link>
 
-        <p className="mt-2 flex flex-wrap items-center gap-1.5 text-[12px] text-muted sm:text-[13px]">
-          <Star size={13} className="fill-gold text-gold" aria-hidden />
+        <p className="mt-1.5 flex flex-wrap items-center gap-1 text-[11px] text-muted sm:mt-2 sm:gap-1.5 sm:text-[13px]">
+          <Star size={12} className="fill-gold text-gold" aria-hidden />
           <span className="font-medium tabular-nums text-ink">{product.rating.toFixed(1)}</span>
-          <span className="tabular-nums">
+          <span className="hidden tabular-nums sm:inline">
             ({product.reviews.toLocaleString("en-IN")} {product.reviews === 1 ? "review" : "reviews"})
           </span>
         </p>
 
-        <div className="mt-2.5 flex flex-wrap items-baseline gap-2">
-          <p className="font-display text-[1.45rem] leading-none tracking-[-0.03em] tabular-nums text-ink sm:text-[1.7rem]">
+        <div className="mt-2 flex flex-wrap items-baseline gap-1.5 sm:mt-2.5 sm:gap-2">
+          <p className="font-display text-[1.2rem] leading-none tracking-[-0.03em] tabular-nums text-ink sm:text-[1.7rem]">
             {formatINR(product.price)}
           </p>
           {compareAt ? (
             <>
-              <p className="text-sm tabular-nums text-muted line-through">{formatINR(compareAt)}</p>
+              <p className="text-xs tabular-nums text-muted line-through sm:text-sm">{formatINR(compareAt)}</p>
               {save > 0 ? (
-                <span className="rounded-full bg-[#f3d7b0] px-2 py-0.5 text-[10px] font-medium tracking-wide text-[#8a5a1c] sm:text-[11px]">
+                <span className="rounded-full bg-[#f3d7b0] px-1.5 py-0.5 text-[9px] font-medium tracking-wide text-[#8a5a1c] sm:px-2 sm:text-[11px]">
                   Save {save}%
                 </span>
               ) : null}
             </>
           ) : (
-            <span className="text-xs text-muted">/ {product.unit}</span>
+            <span className="text-[10px] text-muted sm:text-xs">/ {product.unit}</span>
           )}
         </div>
 
-        <div className="mt-auto flex items-center gap-2 pt-3.5 sm:gap-2.5">
-          <div className="inline-flex h-10 shrink-0 items-center rounded-full border border-line bg-[#f4efe6] px-1 sm:h-11">
+        <div className="mt-auto flex flex-col gap-2 pt-3 sm:flex-row sm:items-center sm:gap-2.5 sm:pt-3.5">
+          <div className="inline-flex h-9 w-full items-center justify-between rounded-full border border-line bg-[#f4efe6] px-1 sm:h-11 sm:w-auto sm:shrink-0 sm:justify-start">
             <button
               type="button"
-              className="grid h-8 w-8 place-items-center rounded-full text-ink transition hover:bg-white disabled:opacity-40"
+              className="grid h-7 w-8 place-items-center rounded-full text-ink transition hover:bg-white disabled:opacity-40 sm:h-8 sm:w-8"
               onClick={(e) => bump(-1, e)}
               disabled={qty <= 1}
               aria-label="Decrease quantity"
@@ -158,7 +158,7 @@ export function ProductCard({ product }: { product: Product }) {
             </span>
             <button
               type="button"
-              className="grid h-8 w-8 place-items-center rounded-full text-ink transition hover:bg-white"
+              className="grid h-7 w-8 place-items-center rounded-full text-ink transition hover:bg-white sm:h-8 sm:w-8"
               onClick={(e) => bump(1, e)}
               aria-label="Increase quantity"
             >
@@ -170,14 +170,14 @@ export function ProductCard({ product }: { product: Product }) {
             type="button"
             onClick={add}
             disabled={!product.available || added}
-            className={`inline-flex h-10 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-xl px-3 text-[13px] font-medium tracking-wide transition disabled:cursor-not-allowed sm:h-11 sm:gap-2 sm:text-sm ${
+            className={`inline-flex h-9 w-full min-w-0 flex-1 items-center justify-center gap-1.5 rounded-xl px-2 text-[12px] font-medium tracking-wide transition disabled:cursor-not-allowed sm:h-11 sm:gap-2 sm:px-3 sm:text-sm ${
               added
                 ? "bg-ink text-cream"
                 : "bg-green text-cream hover:bg-green-2 disabled:opacity-40"
             }`}
           >
             {added ? <Check size={15} strokeWidth={2.5} /> : <ShoppingCart size={15} />}
-            <span className="truncate">{added ? "Added" : "Add to Cart"}</span>
+            <span className="truncate">{added ? "Added" : "Add"}</span>
           </button>
         </div>
       </div>

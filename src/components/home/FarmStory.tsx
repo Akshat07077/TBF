@@ -55,10 +55,10 @@ export function FarmStory() {
         </div>
 
         <div className="grid grid-cols-2 gap-3 lg:col-span-7">
-          {frames.map((frame, index) => (
+          {frames.map((frame) => (
             <figure
               key={frame.src}
-              className={`relative overflow-hidden rounded-2xl bg-paper-2 ${index === 0 ? "aspect-[4/5] sm:row-span-2 sm:aspect-auto sm:min-h-full" : "aspect-square"}`}
+              className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-paper-2 sm:aspect-square"
             >
               <Image src={frame.src} alt={frame.alt} fill className="object-cover" sizes="(max-width: 1024px) 50vw, 28vw" />
               <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/70 to-transparent px-3 pb-3 pt-8 text-[11px] uppercase tracking-[0.14em] text-cream">
