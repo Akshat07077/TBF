@@ -5,8 +5,8 @@
 export const businessConfig = {
   name: "Three Brothers Farms",
   shortName: "Three Brothers",
-  tagline: "Fresh from the farm. Delivered to your home.",
-  supportLine: "Pure, fresh and thoughtfully delivered.",
+  tagline: "A2 bilona ghee and cold-pressed oils from the farm kitchen.",
+  supportLine: "Fresh farm products delivered to your door.",
   whatsapp: "",
   phone: "",
   email: "",

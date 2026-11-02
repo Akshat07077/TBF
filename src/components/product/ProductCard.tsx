@@ -67,7 +67,9 @@ export function ProductCard({ product }: { product: Product }) {
               alt={product.imageAlt}
               fill
               sizes="(max-width: 768px) 100vw, 33vw"
-              className={`transition duration-700 ease-out group-hover:scale-[1.03] ${brandShot ? "object-contain object-center" : "object-cover"}`}
+              className={`transition duration-700 ease-out group-hover:scale-[1.03] ${
+                brandShot ? "object-contain object-center" : "object-cover"
+              }`}
               unoptimized={product.image.startsWith("data:")}
             />
           </div>

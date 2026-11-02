@@ -11,8 +11,8 @@ export const adminOrders: AdminOrder[] = [
   { id: "TBF1041", customer: "Household B", items: "Murrah Buffalo Ghee, Sesame Oil", itemCount: 2, amount: 1080, payment: "Cash on Delivery", delivery: "Evening slot", status: "Packed" },
   { id: "TBF1038", customer: "Household C", items: "Mustard Oil, Groundnut Oil", itemCount: 2, amount: 490, payment: "UPI", delivery: "Morning slot", status: "Confirmed" },
   { id: "TBF1036", customer: "Household D", items: "Milk, Eggs", itemCount: 2, amount: 220, payment: "Card", delivery: "Morning slot", status: "Delivered" },
-  { id: "TBF1033", customer: "Household E", items: "Mangoes, Bananas", itemCount: 2, amount: 215, payment: "UPI", delivery: "Evening slot", status: "Delivered" },
-  { id: "TBF1029", customer: "Household F", items: "Onions, Potatoes, Coriander", itemCount: 3, amount: 120, payment: "Cash on Delivery", delivery: "Morning slot", status: "Pending" },
+  { id: "TBF1033", customer: "Household E", items: "Farm Eggs, Chakki Atta", itemCount: 2, amount: 215, payment: "UPI", delivery: "Evening slot", status: "Delivered" },
+  { id: "TBF1029", customer: "Household F", items: "Farm Honey, Everyday Rice", itemCount: 2, amount: 318, payment: "Cash on Delivery", delivery: "Morning slot", status: "Pending" },
   { id: "TBF1024", customer: "Household A", items: "White Butter, Curd", itemCount: 2, amount: 248, payment: "UPI", delivery: "Morning slot", status: "Cancelled" },
   { id: "TBF1018", customer: "Household B", items: "Ghee subscription refill", itemCount: 1, amount: 640, payment: "UPI", delivery: "Morning slot", status: "Delivered" },
 ];
@@ -23,7 +23,7 @@ export const adminSubscriptions: AdminSubscription[] = [
   { id: "SUB-16", customer: "Household C", product: "A2 Desi Murrah Buffalo Ghee", quantity: "1 L", frequency: "Monthly", deliveryDay: "15th", nextDelivery: "15 Oct", status: "Active" },
   { id: "SUB-14", customer: "Household D", product: "Cold-Pressed Sesame Oil", quantity: "1 L", frequency: "Monthly", deliveryDay: "1st", nextDelivery: "1 Nov", status: "Paused" },
   { id: "SUB-11", customer: "Household E", product: "Fresh Paneer", quantity: "200 g", frequency: "Weekly", deliveryDay: "Friday", nextDelivery: "Friday", status: "Active" },
-  { id: "SUB-07", customer: "Household F", product: "Palak", quantity: "2 bunches", frequency: "Weekly", deliveryDay: "Tuesday", nextDelivery: "—", status: "Cancelled" },
+  { id: "SUB-07", customer: "Household F", product: "Chakki Atta", quantity: "1 kg", frequency: "Monthly", deliveryDay: "1st", nextDelivery: "—", status: "Cancelled" },
 ];
 
 export const adminCustomers: AdminCustomer[] = [
@@ -48,10 +48,9 @@ export const adminInventorySeed: AdminProduct[] = [
   { id: "p-groundnut", name: "Cold-Pressed Groundnut Oil", category: "Oils", price: 280, unit: "1 L", stock: 28, status: "In stock" },
   { id: "p-sesame", name: "Cold-Pressed Sesame Oil", category: "Oils", price: 360, unit: "1 L", stock: 18, status: "Low" },
   { id: "p-atta", name: "Chakki Atta", category: "Farm Essentials", price: 52, unit: "1 kg", stock: 60, status: "In stock" },
-  { id: "p-palak", name: "Palak", category: "Vegetables", price: 20, unit: "1 bunch", stock: 30, status: "In stock" },
-  { id: "p-mango", name: "Seasonal Mangoes", category: "Fruits", price: 160, unit: "1 kg", stock: 15, status: "In stock" },
-  { id: "p-tomato", name: "Red Tomatoes", category: "Vegetables", price: 36, unit: "1 kg", stock: 48, status: "In stock" },
-  { id: "p-coconut", name: "Coconut", category: "Fruits", price: 42, unit: "1 pc", stock: 0, status: "Out" },
+  { id: "p-eggs", name: "Farm Eggs", category: "Farm Essentials", price: 78, unit: "6 pc", stock: 40, status: "In stock" },
+  { id: "p-honey", name: "Farm Honey", category: "Farm Essentials", price: 240, unit: "250 g", stock: 15, status: "In stock" },
+  { id: "p-rice", name: "Everyday Rice", category: "Farm Essentials", price: 78, unit: "1 kg", stock: 45, status: "In stock" },
 ];
 
 export const deliveryAreas = [

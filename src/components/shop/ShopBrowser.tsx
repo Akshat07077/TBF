@@ -55,31 +55,35 @@ export function ShopBrowser() {
 
   return (
     <div>
-      <div className="grid gap-3 border border-line bg-white p-4 md:grid-cols-2 xl:grid-cols-5">
+      <div className="grid gap-3 rounded-2xl border border-line bg-white p-4 md:grid-cols-2 xl:grid-cols-5">
         <label className="text-sm xl:col-span-1">
           <span className="mb-1 block text-[11px] uppercase tracking-[0.14em] text-muted">Search</span>
-          <input className="field" value={query.q} placeholder="Search products" onChange={(event) => update("q", event.target.value)} />
+          <input className="field rounded-xl" value={query.q} placeholder="Search products" onChange={(event) => update("q", event.target.value)} />
         </label>
         <label className="text-sm">
           <span className="mb-1 block text-[11px] uppercase tracking-[0.14em] text-muted">Category</span>
-          <select className="field" value={query.category} onChange={(event) => update("category", event.target.value)}>
+          <select className="field rounded-xl" value={query.category} onChange={(event) => update("category", event.target.value)}>
             <option value="all">All categories</option>
             {categories.map((category) => (
-              <option key={category.slug} value={category.slug}>{category.name}</option>
+              <option key={category.slug} value={category.slug}>
+                {category.name}
+              </option>
             ))}
           </select>
         </label>
         <label className="text-sm">
           <span className="mb-1 block text-[11px] uppercase tracking-[0.14em] text-muted">Price</span>
-          <select className="field" value={query.price} onChange={(event) => update("price", event.target.value)}>
+          <select className="field rounded-xl" value={query.price} onChange={(event) => update("price", event.target.value)}>
             {prices.map((price) => (
-              <option key={price.id} value={price.id}>{price.label}</option>
+              <option key={price.id} value={price.id}>
+                {price.label}
+              </option>
             ))}
           </select>
         </label>
         <label className="text-sm">
           <span className="mb-1 block text-[11px] uppercase tracking-[0.14em] text-muted">Availability</span>
-          <select className="field" value={query.availability} onChange={(event) => update("availability", event.target.value)}>
+          <select className="field rounded-xl" value={query.availability} onChange={(event) => update("availability", event.target.value)}>
             <option value="all">All</option>
             <option value="in">In stock</option>
             <option value="out">Out of stock</option>
@@ -87,21 +91,28 @@ export function ShopBrowser() {
         </label>
         <label className="text-sm">
           <span className="mb-1 block text-[11px] uppercase tracking-[0.14em] text-muted">Sort</span>
-          <select className="field" value={query.sort} onChange={(event) => update("sort", event.target.value)}>
+          <select className="field rounded-xl" value={query.sort} onChange={(event) => update("sort", event.target.value)}>
             {sorts.map((sort) => (
-              <option key={sort.id} value={sort.id}>{sort.label}</option>
+              <option key={sort.id} value={sort.id}>
+                {sort.label}
+              </option>
             ))}
           </select>
         </label>
       </div>
+
       <div className="mt-4 flex items-center justify-between text-sm text-muted">
-        <p>{products.length} {products.length === 1 ? "product" : "products"}{query.collection === "staples" ? " · ghee and oil" : ""}</p>
+        <p>
+          {products.length} {products.length === 1 ? "product" : "products"}
+          {query.collection === "staples" ? " · ghee and oil" : ""}
+        </p>
         {params.toString() ? (
           <button type="button" className="underline-offset-4 hover:underline" onClick={() => router.push("/shop")}>
             Clear filters
           </button>
         ) : null}
       </div>
+
       <div className="mt-8">
         <ProductGrid products={products} />
       </div>

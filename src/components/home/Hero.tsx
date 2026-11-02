@@ -17,26 +17,26 @@ export function Hero() {
         <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/45 to-ink/15" />
         <div className="relative flex min-h-[72vh] flex-col justify-end lg:min-h-[86vh]">
           <div className="shell pb-10 pt-28 lg:pb-14">
-            <p className="kicker kicker-light">From farm to kitchen</p>
+            <p className="kicker kicker-light">Three Brothers Farms</p>
             <h1 className="display mt-4 max-w-3xl text-[clamp(3.1rem,6.8vw,6.2rem)] leading-[0.9]">
-              Good food
+              Fresh farm
               <br />
-              starts with
+              products,
               <br />
-              <span className="italic">good ingredients.</span>
+              <span className="italic">delivered.</span>
             </h1>
             <p className="mt-5 max-w-md text-base leading-relaxed text-cream/80">
-              Thoughtfully sourced Indian kitchen essentials, rooted in tradition and made for everyday cooking.
+              A2 bilona ghee and cold-pressed oils from our farm kitchen — packed for the everyday Indian table.
             </p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-              <Button href="/shop" variant="light">
-                Shop products
+              <Button href="/shop?collection=staples" variant="light">
+                Shop the staples
               </Button>
               <Link
-                href="/about"
+                href="#farm-story"
                 className="inline-flex h-12 items-center justify-center border border-cream/40 px-5 text-[15px] tracking-wide text-cream hover:bg-cream hover:text-ink"
               >
-                Explore our story
+                See the farm story
               </Link>
             </div>
           </div>

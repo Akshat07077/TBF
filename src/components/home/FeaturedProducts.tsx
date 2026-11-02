@@ -8,21 +8,20 @@ const signatureIds = ["p-ghee-500", "p-ghee-murrah", "p-mustard", "p-groundnut",
 
 export function FeaturedProducts() {
   const catalog = useCatalogProducts();
-  const signature = signatureIds
+  const picks = signatureIds
     .map((id) => catalog.find((product) => product.id === id))
-    .filter((product): product is NonNullable<typeof product> => Boolean(product));
-  const extraFeatured = catalog.filter((product) => product.featured && !signatureIds.includes(product.id));
-  const picks = [...signature, ...extraFeatured].slice(0, 10);
+    .filter((product): product is NonNullable<typeof product> => Boolean(product))
+    .slice(0, 5);
 
   return (
-    <section className="bg-cream">
-      <div className="shell py-16 md:py-24">
+    <section id="staples" className="bg-paper">
+      <div className="shell py-16 md:py-20">
         <SectionHeading
           eyebrow="The staples"
-          title="Our kitchen essentials."
-          text="From the oils in your tadka to the staples in your everyday meals."
+          title="Five essentials from the farm kitchen."
+          text="Ghee and cold-pressed oils — shown once here. The full shop has the rest of the pantry."
           href="/shop?collection=staples"
-          linkLabel="Shop the collection →"
+          linkLabel="Shop the full collection →"
           align="split"
         />
         <div className="mt-12">

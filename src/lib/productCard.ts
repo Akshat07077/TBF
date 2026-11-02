@@ -4,8 +4,6 @@ const byCategory: Record<Product["category"], [string, string, string]> = {
   ghee: ["A2 Desi", "Bilona Method", "100% Natural"],
   oils: ["Cold-Pressed", "No Chemicals", "Unrefined"],
   dairy: ["Farm Fresh", "Daily Dairy", "Clean Taste"],
-  vegetables: ["Farm Fresh", "Seasonal", "Kitchen Ready"],
-  fruits: ["Seasonal", "Hand Picked", "Farm Fresh"],
   "farm-essentials": ["Pantry Ready", "Everyday Use", "Farm Sourced"],
 };
 

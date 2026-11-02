@@ -4,7 +4,7 @@ import { products as seedProducts } from "@/data/products";
 import type { Product } from "@/types";
 import { useCallback, useSyncExternalStore } from "react";
 
-export const CATALOG_KEY = "tbf-cms-catalog-v2";
+export const CATALOG_KEY = "tbf-cms-catalog-v3";
 
 let value: Product[] = seedProducts;
 let hydrated = false;
