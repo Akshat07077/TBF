@@ -49,15 +49,15 @@ export function Hero() {
 
   return (
     <section
-      className="bg-paper pt-4 pb-2 sm:pt-5"
+      className="bg-paper pt-3 pb-1 sm:pt-5 sm:pb-2"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       aria-roledescription="carousel"
       aria-label="Featured farm products"
     >
       <div className="shell">
-        <div className="relative overflow-hidden rounded-[1.75rem] bg-ink shadow-[0_18px_40px_-24px_rgba(28,25,21,0.55)] sm:rounded-[2rem]">
-          <div className="relative aspect-[4/5] sm:aspect-[16/10] lg:aspect-[21/9]">
+        <div className="relative overflow-hidden rounded-2xl bg-ink shadow-[0_18px_40px_-24px_rgba(28,25,21,0.55)] sm:rounded-[2rem]">
+          <div className="relative aspect-[5/4] sm:aspect-[16/10] lg:aspect-[21/9]">
             {slides.map((item, i) => (
               <div
                 key={item.src}
@@ -72,55 +72,60 @@ export function Hero() {
                   fill
                   priority={i === 0}
                   sizes="(max-width: 1200px) 100vw, 1200px"
-                  className="object-cover object-[center_38%] opacity-[0.88] sm:object-center"
+                  className="object-cover object-[72%_center] opacity-80 sm:object-center sm:opacity-[0.88]"
                 />
               </div>
             ))}
 
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#142018]/55 via-[#142018]/20 to-transparent" />
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#142018]/35 via-transparent to-[#142018]/10" />
+            {/* Cover baked-in banner copy so our UI stays clean */}
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#142018]/80 via-[#142018]/45 to-[#142018]/10 sm:from-[#142018]/55 sm:via-[#142018]/20 sm:to-transparent" />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#142018]/50 via-transparent to-[#142018]/25" />
 
-            <div className="absolute inset-0 z-10 flex flex-col justify-start p-5 sm:p-8 lg:p-10">
-              <p className="text-[10px] uppercase tracking-[0.2em] text-gold-soft sm:text-[11px]">{slide.eyebrow}</p>
-              <h1 className="display mt-2 max-w-[16rem] text-[clamp(1.7rem,4.2vw,3.1rem)] leading-[1.05] text-cream sm:max-w-md">
-                {slide.title}
-              </h1>
-              <div className="mt-5 flex flex-wrap items-center gap-2.5">
-                <Link
-                  href={slide.primary.href}
-                  className="inline-flex h-10 items-center justify-center rounded-full bg-green px-5 text-sm text-cream transition hover:bg-green-2 sm:h-11 sm:px-6"
-                >
-                  {slide.primary.label} →
-                </Link>
-                <Link
-                  href={slide.secondary.href}
-                  className="inline-flex h-10 items-center justify-center rounded-full border border-cream/40 bg-cream/10 px-4 text-sm text-cream backdrop-blur-sm transition hover:bg-cream/20 sm:h-11 sm:px-5"
-                >
-                  {slide.secondary.label}
-                </Link>
+            <div className="absolute inset-0 z-10 flex flex-col justify-end p-4 sm:justify-start sm:p-8 lg:p-10">
+              <div className="max-w-[17rem] sm:max-w-md">
+                <p className="text-[10px] uppercase tracking-[0.18em] text-gold-soft sm:text-[11px] sm:tracking-[0.2em]">
+                  {slide.eyebrow}
+                </p>
+                <h1 className="display mt-1.5 text-[clamp(1.45rem,5.5vw,3.1rem)] leading-[1.08] text-cream sm:mt-2">
+                  {slide.title}
+                </h1>
+                <div className="mt-3 flex flex-wrap items-center gap-2 sm:mt-5 sm:gap-2.5">
+                  <Link
+                    href={slide.primary.href}
+                    className="inline-flex h-9 items-center justify-center rounded-full bg-green px-4 text-[13px] text-cream transition hover:bg-green-2 sm:h-11 sm:px-6 sm:text-sm"
+                  >
+                    {slide.primary.label} →
+                  </Link>
+                  <Link
+                    href={slide.secondary.href}
+                    className="inline-flex h-9 items-center justify-center rounded-full border border-cream/40 bg-cream/10 px-3.5 text-[13px] text-cream backdrop-blur-sm transition hover:bg-cream/20 sm:h-11 sm:px-5 sm:text-sm"
+                  >
+                    {slide.secondary.label}
+                  </Link>
+                </div>
               </div>
             </div>
 
             <button
               type="button"
               onClick={() => go(-1)}
-              className="absolute left-2 top-1/2 z-20 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full bg-cream/85 text-ink shadow-sm backdrop-blur-sm transition hover:bg-cream sm:left-3 sm:h-10 sm:w-10"
+              className="absolute left-1.5 top-1/2 z-20 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-full bg-cream/85 text-ink shadow-sm backdrop-blur-sm transition hover:bg-cream sm:left-3 sm:h-10 sm:w-10"
               aria-label="Previous slide"
             >
-              <ChevronLeft size={17} />
+              <ChevronLeft size={16} />
             </button>
             <button
               type="button"
               onClick={() => go(1)}
-              className="absolute right-2 top-1/2 z-20 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full bg-cream/85 text-ink shadow-sm backdrop-blur-sm transition hover:bg-cream sm:right-3 sm:h-10 sm:w-10"
+              className="absolute right-1.5 top-1/2 z-20 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-full bg-cream/85 text-ink shadow-sm backdrop-blur-sm transition hover:bg-cream sm:right-3 sm:h-10 sm:w-10"
               aria-label="Next slide"
             >
-              <ChevronRight size={17} />
+              <ChevronRight size={16} />
             </button>
           </div>
         </div>
 
-        <div className="mt-4 flex justify-center gap-2" role="tablist" aria-label="Slides">
+        <div className="mt-3 flex justify-center gap-2 sm:mt-4" role="tablist" aria-label="Slides">
           {slides.map((item, i) => (
             <button
               key={item.src}
@@ -129,10 +134,10 @@ export function Hero() {
               aria-selected={i === index}
               aria-label={`Show slide ${i + 1}`}
               onClick={() => setIndex(i)}
-              className={`h-2.5 rounded-full border transition-all ${
+              className={`h-2 rounded-full border transition-all sm:h-2.5 ${
                 i === index
-                  ? "w-2.5 border-ink bg-transparent"
-                  : "w-2.5 border-transparent bg-ink/25 hover:bg-ink/40"
+                  ? "w-2 border-ink bg-transparent sm:w-2.5"
+                  : "w-2 border-transparent bg-ink/25 hover:bg-ink/40 sm:w-2.5"
               }`}
             />
           ))}

@@ -13,15 +13,15 @@ export function FooterNewsletter() {
 
   if (sent) {
     return (
-      <p className="mt-4 rounded-2xl border border-green/20 bg-green/5 px-4 py-3 text-sm text-green">
-        Thanks — we will keep you posted on fresh batches and offers.
+      <p className="mt-3 rounded-xl border border-green/20 bg-green/5 px-3 py-2.5 text-[13px] text-green sm:mt-4 sm:rounded-2xl sm:px-4 sm:py-3 sm:text-sm">
+        Thanks — we will keep you posted on fresh batches.
       </p>
     );
   }
 
   return (
-    <form onSubmit={submit} className="mt-4 space-y-2.5">
-      <label className="relative block">
+    <form onSubmit={submit} className="mt-3 space-y-2 sm:mt-4 sm:space-y-2.5">
+      <label className="relative hidden sm:block">
         <span className="sr-only">Phone</span>
         <input
           name="phone"
@@ -39,14 +39,14 @@ export function FooterNewsletter() {
           type="email"
           required
           placeholder="Enter your email"
-          className="h-11 w-full rounded-full border border-[#c4b49a] bg-cream/80 py-0 pl-10 pr-12 text-sm text-ink outline-none transition placeholder:text-muted/80 focus:border-green"
+          className="h-10 w-full rounded-full border border-[#c4b49a] bg-cream/80 py-0 pl-10 pr-12 text-sm text-ink outline-none transition placeholder:text-muted/80 focus:border-green sm:h-11"
         />
         <button
           type="submit"
-          className="absolute right-1.5 top-1/2 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-full bg-green text-cream transition hover:bg-green-2"
+          className="absolute right-1.5 top-1/2 grid h-7 w-7 -translate-y-1/2 place-items-center rounded-full bg-green text-cream transition hover:bg-green-2 sm:h-8 sm:w-8"
           aria-label="Subscribe"
         >
-          <ArrowRight size={15} />
+          <ArrowRight size={14} />
         </button>
       </label>
     </form>
