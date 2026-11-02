@@ -1,7 +1,6 @@
 import { FooterNewsletter } from "@/components/layout/FooterNewsletter";
 import { Logo } from "@/components/ui/Logo";
 import { businessConfig } from "@/lib/businessConfig";
-import { Instagram } from "lucide-react";
 import Link from "next/link";
 
 const shopLinks = [
@@ -151,7 +150,11 @@ export function Footer() {
                 className="grid h-10 w-10 place-items-center rounded-full bg-[#5c4a32] text-cream transition hover:bg-green"
                 aria-label="Instagram"
               >
-                <Instagram size={16} />
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
+                  <rect x="3" y="3" width="18" height="18" rx="5" />
+                  <circle cx="12" cy="12" r="4" />
+                  <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                </svg>
               </a>
             ) : null}
             <Link
