@@ -48,20 +48,20 @@ export default function CategoriesPage() {
         })}
       </div>
 
-      <div className="mt-12">
-        <Link
-          href="/shop?collection=staples"
-          className="group flex flex-col justify-between gap-4 rounded-2xl bg-green p-7 text-cream transition hover:bg-green-2 sm:flex-row sm:items-end sm:p-9"
-        >
-          <div>
-            <p className="text-[11px] uppercase tracking-[0.16em] text-cream/70">Staples</p>
-            <p className="mt-2 font-display text-[clamp(1.8rem,3.5vw,2.8rem)] tracking-[-0.03em]">
-              Prefer a full list? Open ghee and oils in the shop.
-            </p>
-          </div>
-          <span className="text-sm whitespace-nowrap">Shop staples →</span>
-        </Link>
-      </div>
+      <Link
+        href="/shop?collection=staples"
+        className="group mt-8 flex items-center justify-between gap-4 rounded-2xl border border-line bg-white px-5 py-4 transition hover:border-gold/40 hover:bg-cream sm:px-6"
+      >
+        <div className="min-w-0">
+          <p className="text-[11px] uppercase tracking-[0.16em] text-gold">Staples</p>
+          <p className="mt-1 text-sm leading-snug text-ink sm:text-[15px]">
+            Prefer a full list? Open ghee and oils in the shop.
+          </p>
+        </div>
+        <span className="shrink-0 rounded-full bg-green px-4 py-2 text-sm text-cream transition group-hover:bg-green-2">
+          Shop staples →
+        </span>
+      </Link>
     </div>
   );
 }
