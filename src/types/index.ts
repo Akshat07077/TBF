@@ -16,6 +16,8 @@ export type Product = {
   about?: string;
   details: string[];
   price: number;
+  /** Optional MRP for strikethrough / save badge on cards. */
+  compareAtPrice?: number;
   unit: string;
   stock: number;
   image: string;
@@ -25,6 +27,10 @@ export type Product = {
   available: boolean;
   subscriptionAvailable: boolean;
   featured?: boolean;
+  /** Card badge: bestseller gold / new arrival. */
+  badge?: "bestseller" | "new";
+  /** Up to 3 short USP labels under the card image. */
+  highlights?: [string, string, string] | string[];
 };
 
 export type Category = {

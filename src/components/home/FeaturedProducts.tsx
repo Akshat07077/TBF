@@ -26,7 +26,7 @@ export function FeaturedProducts() {
           align="split"
         />
         <div className="mt-12">
-          <ProductGrid products={picks} className="grid-cols-2 gap-2.5 md:grid-cols-3 md:gap-4 lg:grid-cols-5" />
+          <ProductGrid products={picks} className="grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6" />
         </div>
       </div>
     </section>
