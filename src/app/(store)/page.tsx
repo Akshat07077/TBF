@@ -1,10 +1,10 @@
+import { FarmNumbers } from "@/components/home/FarmNumbers";
 import { FarmStory } from "@/components/home/FarmStory";
 import { FeaturedProducts } from "@/components/home/FeaturedProducts";
 import { Hero } from "@/components/home/Hero";
 import { HomeFaq } from "@/components/home/HomeFaq";
 import { HomePromoRow } from "@/components/home/HomePromoRow";
 import { HomeReviews } from "@/components/home/HomeReviews";
-import { SubscriptionBand } from "@/components/home/SubscriptionBand";
 import { TrustStrip } from "@/components/home/TrustStrip";
 import { MarqueeStrip } from "@/components/ui/MarqueeStrip";
 
@@ -17,7 +17,7 @@ export default function HomePage() {
       <TrustStrip />
       <FeaturedProducts />
       <FarmStory />
-      <SubscriptionBand />
+      <FarmNumbers />
       <HomeReviews />
       <HomeFaq />
     </>
