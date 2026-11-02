@@ -1,7 +1,7 @@
 "use client";
 
 import { useCart } from "@/components/providers/Providers";
-import { cn, formatINR } from "@/lib/format";
+import { formatINR } from "@/lib/format";
 import { cardBadge, cardCompareAt, cardHighlights, savePercent } from "@/lib/productCard";
 import { defaultSizeVariant, productSizeVariants, variantPrice } from "@/lib/productVariants";
 import { useWishlist } from "@/lib/wishlistStore";
@@ -31,12 +31,6 @@ export function ProductCard({ product }: { product: Product }) {
   const compareAtBase = cardCompareAt(product);
   const compareAt = compareAtBase ? variantPrice(compareAtBase, selected) : undefined;
   const save = compareAt ? savePercent(price, compareAt) : 0;
-
-  function pickSize(id: typeof sizeId, event: MouseEvent) {
-    event.preventDefault();
-    event.stopPropagation();
-    setSizeId(id);
-  }
 
   function add(event: MouseEvent<HTMLButtonElement>) {
     event.preventDefault();
@@ -139,28 +133,29 @@ export function ProductCard({ product }: { product: Product }) {
         </div>
 
         <div className="mt-auto flex flex-col gap-2 pt-3">
-          <div className="grid grid-cols-3 gap-1.5" role="radiogroup" aria-label={`${product.name} size`}>
-            {variants.map((variant) => {
-              const selectedSize = variant.id === selected.id;
-              return (
-                <button
-                  key={variant.id}
-                  type="button"
-                  role="radio"
-                  aria-checked={selectedSize}
-                  onClick={(event) => pickSize(variant.id, event)}
-                  className={cn(
-                    "rounded-lg border px-1 py-2 text-center transition",
-                    selectedSize
-                      ? "border-green bg-green/5 ring-1 ring-green"
-                      : "border-line bg-[#f4efe6] hover:border-gold/45",
-                  )}
-                >
-                  <span className="block text-[11px] font-medium leading-none text-ink sm:text-xs">{variant.label}</span>
-                </button>
-              );
-            })}
-          </div>
+          <label className="block">
+            <span className="sr-only">Size</span>
+            <select
+              value={sizeId}
+              aria-label={`${product.name} size`}
+              onClick={(event) => event.stopPropagation()}
+              onChange={(event) => {
+                event.stopPropagation();
+                setSizeId(event.target.value as typeof sizeId);
+              }}
+              className="h-10 w-full appearance-none rounded-full border border-line bg-[#f4efe6] bg-[length:12px] bg-[position:right_12px_center] bg-no-repeat px-3 pr-9 text-[13px] text-ink outline-none transition focus:border-green sm:h-11 sm:text-sm"
+              style={{
+                backgroundImage:
+                  "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236f675e' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E\")",
+              }}
+            >
+              {variants.map((variant) => (
+                <option key={variant.id} value={variant.id}>
+                  {variant.label} · {formatINR(variantPrice(product.price, variant))}
+                </option>
+              ))}
+            </select>
+          </label>
 
           <button
             type="button"

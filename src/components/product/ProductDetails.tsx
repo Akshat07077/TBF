@@ -5,7 +5,7 @@ import { useCart } from "@/components/providers/Providers";
 import { Button } from "@/components/ui/Button";
 import { Stars } from "@/components/ui/Stars";
 import { productWhatsappMessage, whatsappHref } from "@/lib/businessConfig";
-import { cn, formatINR } from "@/lib/format";
+import { formatINR } from "@/lib/format";
 import { productGallery } from "@/lib/gallery";
 import { cardCompareAt, savePercent } from "@/lib/productCard";
 import { defaultSizeVariant, productSizeVariants, variantPrice } from "@/lib/productVariants";
@@ -129,31 +129,24 @@ export function ProductDetails({ product }: { product: Product }) {
           <div className="mt-6 flex flex-col gap-3">
             <div>
               <p className="mb-2.5 text-[11px] uppercase tracking-[0.16em] text-muted">Size</p>
-              <div className="grid grid-cols-3 gap-2" role="radiogroup" aria-label="Choose size">
-                {variants.map((variant) => {
-                  const selectedSize = variant.id === selected.id;
-                  return (
-                    <button
-                      key={variant.id}
-                      type="button"
-                      role="radio"
-                      aria-checked={selectedSize}
-                      onClick={() => setSizeId(variant.id)}
-                      className={cn(
-                        "rounded-xl border px-2 py-3 text-center transition",
-                        selectedSize
-                          ? "border-green bg-green/5 ring-1 ring-green"
-                          : "border-line bg-cream/60 hover:border-gold/50",
-                      )}
-                    >
-                      <span className="block text-sm font-medium text-ink">{variant.label}</span>
-                      <span className="mt-1 block text-[11px] tabular-nums text-muted">
-                        {formatINR(variantPrice(product.price, variant))}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
+              <label className="block">
+                <span className="sr-only">Choose size</span>
+                <select
+                  value={sizeId}
+                  onChange={(event) => setSizeId(event.target.value as typeof sizeId)}
+                  className="h-12 w-full appearance-none rounded-full border border-line bg-cream/80 bg-[length:14px] bg-[position:right_14px_center] bg-no-repeat px-4 pr-10 text-sm text-ink outline-none transition focus:border-green"
+                  style={{
+                    backgroundImage:
+                      "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%236f675e' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E\")",
+                  }}
+                >
+                  {variants.map((variant) => (
+                    <option key={variant.id} value={variant.id}>
+                      {variant.label} — {formatINR(variantPrice(product.price, variant))}
+                    </option>
+                  ))}
+                </select>
+              </label>
             </div>
 
             <DeliveryInfo />
