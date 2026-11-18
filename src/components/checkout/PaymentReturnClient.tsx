@@ -3,10 +3,12 @@
 import { Button } from "@/components/ui/Button";
 import { useCart } from "@/components/providers/Providers";
 import type { PlacedOrder } from "@/types";
-import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { useEffect, useState, Suspense } from "react";
 
-export function PaymentReturnClient({ orderId }: { orderId: string }) {
+function PaymentReturnInner() {
+  const searchParams = useSearchParams();
+  const orderId = searchParams.get("order_id") ?? "";
   const { saveOrder, clear } = useCart();
   const router = useRouter();
   const [error, setError] = useState("");
@@ -89,5 +91,19 @@ export function PaymentReturnClient({ orderId }: { orderId: string }) {
         </>
       )}
     </div>
+  );
+}
+
+export function PaymentReturnClient() {
+  return (
+    <Suspense fallback={
+      <div className="py-16">
+        <p className="text-[11px] uppercase tracking-[0.2em] text-gold">Payment</p>
+        <h1 className="display mt-3 text-[clamp(2.5rem,5vw,4rem)]">Confirming payment…</h1>
+        <p className="mt-4 max-w-md text-muted">Hang tight while we confirm your payment.</p>
+      </div>
+    }>
+      <PaymentReturnInner />
+    </Suspense>
   );
 }
