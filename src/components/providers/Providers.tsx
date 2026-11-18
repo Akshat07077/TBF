@@ -99,7 +99,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
   const toast = useCallback((message: string, link?: { href: string; label: string }) => {
     const id = `${Date.now()}-${Math.random()}`;
     setToasts((current) => [...current, { id, message, href: link?.href, hrefLabel: link?.label }]);
-    window.setTimeout(() => {
+    setTimeout(() => {
       setToasts((current) => current.filter((item) => item.id !== id));
     }, 2800);
   }, []);

@@ -1,5 +1,7 @@
 import { PaymentReturnClient } from "@/components/checkout/PaymentReturnClient";
 
+export const dynamic = "force-dynamic";
+
 export default async function PaymentReturnPage({
   searchParams,
 }: {
