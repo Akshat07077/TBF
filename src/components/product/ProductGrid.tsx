@@ -4,7 +4,7 @@ import type { Product } from "@/types";
 function defaultLayout(count: number) {
   if (count === 1) return "mx-auto max-w-md grid-cols-1 gap-5";
   if (count === 2) return "mx-auto max-w-3xl grid-cols-2 gap-3 sm:gap-5";
-  return "grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3 lg:gap-6";
+  return "grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 lg:gap-5";
 }
 
 export function ProductGrid({ products, className }: { products: Product[]; className?: string }) {

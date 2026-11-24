@@ -1,28 +1,22 @@
-import { cn } from "@/lib/format";
+import Image from "next/image";
 import Link from "next/link";
 
 export function Logo({ tone = "dark", compact = false }: { tone?: "dark" | "light"; compact?: boolean }) {
-  const ink = tone === "light" ? "text-cream" : "text-ink";
+  const height = compact ? 48 : 56;
+  // width derived from the SVG's 705:591 aspect ratio
+  const width = Math.round((height * 705) / 591);
+
   return (
-    <Link
-      href="/"
-      className={cn("inline-flex max-w-full items-center gap-2.5", ink)}
-      aria-label="Three Brothers Farm, home"
-      style={{ fontFamily: '"Segoe UI Variable", "Segoe UI", system-ui, sans-serif' }}
-    >
-      <span className="flex h-5 shrink-0 items-end gap-[3px]" aria-hidden>
-        <span className="block h-2.5 w-[3px] bg-current" />
-        <span className="block h-4 w-[3px] bg-gold" />
-        <span className="block h-3 w-[3px] bg-current" />
-      </span>
-      <span
-        className={cn(
-          "whitespace-nowrap leading-none tracking-[-0.01em]",
-          compact ? "text-[18px] sm:text-[20px]" : "text-[20px] sm:text-[24px]",
-        )}
-      >
-        Three Brothers Farm
-      </span>
+    <Link href="/" aria-label="Three Brothers Farm, home" className="inline-flex shrink-0 items-center">
+      <Image
+        src="/images/logo.svg"
+        alt="Three Brothers Farm"
+        width={width}
+        height={height}
+        priority
+        className={tone === "light" ? "brightness-0 invert" : ""}
+        style={{ width: "auto", height: `${height}px` }}
+      />
     </Link>
   );
 }
