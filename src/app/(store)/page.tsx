@@ -6,20 +6,29 @@ import { HomeFaq } from "@/components/home/HomeFaq";
 import { HomePromoRow } from "@/components/home/HomePromoRow";
 import { HomeReviews } from "@/components/home/HomeReviews";
 import { TrustStrip } from "@/components/home/TrustStrip";
+import { CategorySection } from "@/components/home/CategorySection";
 import { MarqueeStrip } from "@/components/ui/MarqueeStrip";
+import { FadeIn } from "@/components/ui/FadeIn";
 
 export default function HomePage() {
   return (
     <>
       <Hero />
-      <HomePromoRow />
+      <FadeIn variant="fade-up" delay={80}>
+        <HomePromoRow />
+      </FadeIn>
       <MarqueeStrip tone="ink" />
-      <TrustStrip />
+      <FadeIn variant="fade-up" delay={60}>
+        <TrustStrip />
+      </FadeIn>
       <FeaturedProducts />
+      <CategorySection />
       <FarmStory />
       <FarmNumbers />
       <HomeReviews />
-      <HomeFaq />
+      <FadeIn variant="fade-up">
+        <HomeFaq />
+      </FadeIn>
     </>
   );
 }

@@ -82,7 +82,7 @@ export function Hero() {
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#142018]/50 via-transparent to-[#142018]/25" />
 
             <div className="absolute inset-0 z-10 flex flex-col justify-end p-4 sm:justify-start sm:p-8 lg:p-10">
-              <div className="max-w-[17rem] sm:max-w-md">
+              <div key={index} className="anim-fade-up max-w-[17rem] sm:max-w-md" style={{ animationDuration: "0.65s" }}>
                 <p className="text-[10px] uppercase tracking-[0.18em] text-gold-soft sm:text-[11px] sm:tracking-[0.2em]">
                   {slide.eyebrow}
                 </p>
@@ -134,10 +134,10 @@ export function Hero() {
               aria-selected={i === index}
               aria-label={`Show slide ${i + 1}`}
               onClick={() => setIndex(i)}
-              className={`h-2 rounded-full border transition-all sm:h-2.5 ${
+              className={`h-2 rounded-full transition-all duration-500 sm:h-2.5 ${
                 i === index
-                  ? "w-2 border-ink bg-transparent sm:w-2.5"
-                  : "w-2 border-transparent bg-ink/25 hover:bg-ink/40 sm:w-2.5"
+                  ? "w-6 bg-ink sm:w-8"
+                  : "w-2 bg-ink/25 hover:bg-ink/50 sm:w-2.5"
               }`}
             />
           ))}
