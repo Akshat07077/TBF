@@ -1,10 +1,11 @@
 import { fail, ok } from "@/lib/api";
 import { prisma } from "@/lib/db";
 import { mapReview } from "@/lib/mappers";
+import type { NextRequest } from "next/server";
 
-export async function GET(request: Request) {
+export async function GET(request: NextRequest) {
   try {
-    const productId = new URL(request.url).searchParams.get("productId");
+    const productId = request.nextUrl.searchParams.get("productId");
     const rows = await prisma.review.findMany({
       where: productId ? { productId } : undefined,
       orderBy: { createdAt: "desc" },

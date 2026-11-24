@@ -1,18 +1,18 @@
 import type { Metadata } from "next";
-import { Fraunces, Outfit } from "next/font/google";
+import { EB_Garamond, Montserrat } from "next/font/google";
 import { Providers } from "@/components/providers/Providers";
 import "./globals.css";
 
-const fraunces = Fraunces({
+const garamond = EB_Garamond({
   subsets: ["latin"],
   style: ["normal", "italic"],
-  variable: "--font-fraunces",
+  variable: "--font-garamond",
   display: "swap",
 });
 
-const outfit = Outfit({
+const montserrat = Montserrat({
   subsets: ["latin"],
-  variable: "--font-outfit",
+  variable: "--font-montserrat",
   display: "swap",
 });
 
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" className={`${fraunces.variable} ${outfit.variable} h-full antialiased`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${garamond.variable} ${montserrat.variable} h-full antialiased`}>
       <body className="min-h-full bg-paper text-ink">
         <Providers>{children}</Providers>
       </body>
