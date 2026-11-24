@@ -61,7 +61,7 @@ export function Footer() {
             <div className="md:col-span-4 lg:col-span-3">
               <Logo compact />
               <p className="mt-3 max-w-xs text-[13px] leading-relaxed text-ink-soft sm:mt-4 sm:text-sm">
-                Three brothers. One farm kitchen. A2 bilona ghee and cold-pressed oils for everyday cooking.
+                Three brothers. One farm kitchen. A2 bilona ghee, cold-pressed oils, and farm honey.
               </p>
               <p className="mt-2 text-[11px] text-muted sm:text-xs">
                 Free delivery over ₹{businessConfig.freeDeliveryThreshold}

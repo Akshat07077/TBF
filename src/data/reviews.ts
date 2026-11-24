@@ -91,16 +91,6 @@ export const productReviews: ProductReview[] = [
     date: "14 Sep 2026",
     verified: true,
   },
-  {
-    id: "r7",
-    productId: "p-atta",
-    name: "Kavita N.",
-    rating: 5,
-    title: "Soft rotis",
-    text: "Atta works well for the daily dough. Soft texture, and the bag was sealed.",
-    date: "15 Sep 2026",
-    verified: true,
-  },
 ];
 
 export function reviewsForProduct(productId: string): ProductReview[] {

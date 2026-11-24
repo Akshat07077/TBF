@@ -4,14 +4,14 @@ import { ProductGrid } from "@/components/product/ProductGrid";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { useCatalogProducts } from "@/lib/catalogStore";
 
-const signatureIds = ["p-ghee-500", "p-ghee-murrah", "p-mustard", "p-groundnut", "p-sesame"];
+const signatureIds = ["p-ghee-500", "p-ghee-murrah", "p-mustard", "p-groundnut", "p-sesame", "p-honey"];
 
 export function FeaturedProducts() {
   const catalog = useCatalogProducts();
   const picks = signatureIds
     .map((id) => catalog.find((product) => product.id === id))
     .filter((product): product is NonNullable<typeof product> => Boolean(product))
-    .slice(0, 5);
+    .slice(0, 6);
 
   return (
     <section id="staples" className="bg-paper">

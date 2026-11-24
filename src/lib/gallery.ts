@@ -13,7 +13,7 @@ const brand = {
   ghee4: "/images/brand/ghee-4.jpg",
   catGhee: "/images/categories/ghee.jpg",
   catOils: "/images/categories/oils.jpg",
-  catDairy: "/images/categories/dairy.jpg",
+  honey: "/images/honey.jpg",
 } as const;
 
 function unique(paths: string[]) {
@@ -36,8 +36,8 @@ export function productGallery(product: Product): string[] {
       brand.sesame,
     ]).slice(0, 5);
   }
-  if (product.category === "dairy") {
-    return unique([product.image, brand.catDairy, brand.girKitchen, brand.ghee3]).slice(0, 4);
+  if (product.category === "honey") {
+    return unique([product.image, brand.honey, brand.girKitchen]).slice(0, 3);
   }
   if (product.category === "ghee") {
     return unique([product.image, brand.catGhee, brand.girKitchen, brand.ghee4]).slice(0, 4);
@@ -62,18 +62,16 @@ export function productStoryFrames(product: Product): Array<{ src: string; capti
       { src: brand.sesame, caption: "Sesame for tadka" },
     ];
   }
-  if (product.category === "dairy") {
+  if (product.category === "honey") {
     return [
-      { src: brand.catDairy, caption: "Fresh dairy from the farm" },
-      { src: brand.girKitchen, caption: "Alongside the ghee" },
-      { src: brand.ghee3, caption: "For the daily table" },
-      { src: brand.catGhee, caption: "Kitchen staples together" },
+      { src: brand.honey, caption: "Slow-harvested farm honey" },
+      { src: brand.girKitchen, caption: "From the farm kitchen" },
+      { src: brand.catGhee, caption: "Alongside the ghee" },
     ];
   }
   return [
     { src: brand.girKitchen, caption: "From the farm kitchen" },
     { src: brand.catOils, caption: "Packed for home" },
     { src: brand.catGhee, caption: "Everyday cooking" },
-    { src: brand.catDairy, caption: "Pantry ready" },
   ];
 }

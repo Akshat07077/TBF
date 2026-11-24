@@ -47,10 +47,7 @@ export const adminInventorySeed: AdminProduct[] = [
   { id: "p-mustard", name: "Cold-Pressed Yellow Mustard Oil", category: "Oils", price: 210, unit: "1 L", stock: 36, status: "In stock" },
   { id: "p-groundnut", name: "Cold-Pressed Groundnut Oil", category: "Oils", price: 280, unit: "1 L", stock: 28, status: "In stock" },
   { id: "p-sesame", name: "Cold-Pressed Sesame Oil", category: "Oils", price: 360, unit: "1 L", stock: 18, status: "Low" },
-  { id: "p-atta", name: "Chakki Atta", category: "Farm Essentials", price: 52, unit: "1 kg", stock: 60, status: "In stock" },
-  { id: "p-eggs", name: "Farm Eggs", category: "Farm Essentials", price: 78, unit: "6 pc", stock: 40, status: "In stock" },
-  { id: "p-honey", name: "Farm Honey", category: "Farm Essentials", price: 240, unit: "250 g", stock: 15, status: "In stock" },
-  { id: "p-rice", name: "Everyday Rice", category: "Farm Essentials", price: 78, unit: "1 kg", stock: 45, status: "In stock" },
+  { id: "p-honey", name: "Farm Honey", category: "Honey", price: 240, unit: "250 g", stock: 15, status: "In stock" },
 ];
 
 export const deliveryAreas = [

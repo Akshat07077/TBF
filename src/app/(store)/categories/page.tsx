@@ -6,7 +6,7 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Categories",
-  description: "Browse ghee, oils, dairy, and kitchen staples by category from Three Brothers Farms.",
+  description: "Browse ghee, cold-pressed oils, and honey from Three Brothers Farms.",
 };
 
 export default function CategoriesPage() {
@@ -15,7 +15,7 @@ export default function CategoriesPage() {
       <p className="kicker">Browse</p>
       <h1 className="display mt-3 max-w-3xl text-[clamp(2.6rem,5vw,4.4rem)]">Shop by what you cook with.</h1>
       <p className="mt-4 max-w-xl text-base leading-relaxed text-muted">
-        Start with ghee and oils, then open the rest of the pantry. Each category uses real product photography from the farm kitchen.
+        Ghee, cold-pressed oils, and farm honey — everything from the Three Brothers Farm kitchen.
       </p>
 
       <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

@@ -7,7 +7,7 @@ import { z } from "zod";
 const patchSchema = z.object({
   name: z.string().min(2).optional(),
   slug: z.string().min(1).optional(),
-  category: z.enum(["ghee", "oils", "dairy", "farm-essentials"]).optional(),
+  category: z.enum(["ghee", "oils", "honey"]).optional(),
   description: z.string().optional(),
   summary: z.string().optional().nullable(),
   about: z.string().optional().nullable(),

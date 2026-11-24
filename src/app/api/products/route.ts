@@ -14,7 +14,7 @@ const productSchema = z.object({
   id: z.string().optional(),
   name: z.string().min(2),
   slug: z.string().min(1),
-  category: z.enum(["ghee", "oils", "dairy", "farm-essentials"]),
+  category: z.enum(["ghee", "oils", "honey"]),
   description: z.string().min(1),
   summary: z.string().optional().nullable(),
   about: z.string().optional().nullable(),

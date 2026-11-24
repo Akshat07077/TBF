@@ -3,8 +3,7 @@ import type { Product } from "@/types";
 const byCategory: Record<Product["category"], [string, string, string]> = {
   ghee: ["A2 Desi", "Bilona Method", "100% Natural"],
   oils: ["Cold-Pressed", "No Chemicals", "Unrefined"],
-  dairy: ["Farm Fresh", "Daily Dairy", "Clean Taste"],
-  "farm-essentials": ["Pantry Ready", "Everyday Use", "Farm Sourced"],
+  honey: ["Unprocessed", "No Additives", "Slow-Harvested"],
 };
 
 export function cardHighlights(product: Product): [string, string, string] {
