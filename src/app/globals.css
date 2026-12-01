@@ -237,13 +237,25 @@ table.data tr:last-child td { border-bottom: 0; }
   to { transform: translateX(-50%); }
 }
 
+@keyframes marquee-reverse {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+
 .marquee-track {
   display: flex;
   width: max-content;
   animation: marquee 36s linear infinite;
 }
 
-.marquee-track:hover {
+.marquee-track-reverse {
+  display: flex;
+  width: max-content;
+  animation: marquee-reverse 36s linear infinite;
+}
+
+.marquee-track:hover,
+.marquee-track-reverse:hover {
   animation-play-state: paused;
 }
 
@@ -258,7 +270,7 @@ table.data tr:last-child td { border-bottom: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .page-enter, .drawer-in, .toast-in, .marquee-track,
+  .page-enter, .drawer-in, .toast-in, .marquee-track, .marquee-track-reverse,
   .anim-fade-up, .anim-fade-in, .anim-scale-in,
   .anim-slide-left, .anim-slide-right, .anim-count-up { animation: none; }
   html { scroll-behavior: auto; }
