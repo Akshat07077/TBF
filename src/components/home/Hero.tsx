@@ -55,7 +55,7 @@ export function Hero() {
       aria-roledescription="carousel"
       aria-label="Featured farm products"
     >
-      <div className="mx-auto w-full max-w-[1600px] px-3 sm:px-6 lg:px-12">
+      <div className="mx-auto w-full max-w-[1600px] px-1 sm:px-6 lg:px-12">
         <div className="relative overflow-hidden rounded-2xl bg-ink shadow-[0_18px_40px_-24px_rgba(28,25,21,0.55)] sm:rounded-[2rem]">
           <div className="relative aspect-[5/4] sm:aspect-[16/10] lg:aspect-[21/9]">
             {slides.map((item, i) => (
