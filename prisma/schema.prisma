@@ -263,3 +263,16 @@ model Session {
   @@index([userId])
   @@index([expiresAt])
 }
+
+model OrderOtp {
+  id        String   @id @default(cuid())
+  email     String
+  code      String
+  expiresAt DateTime
+  attempts  Int      @default(0)
+  verified  Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([email])
+  @@index([expiresAt])
+}
