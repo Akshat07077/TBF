@@ -12,10 +12,10 @@ export async function POST(request: Request) {
   try {
     const body = bodySchema.parse(await request.json());
     const email = body.email.includes("@") ? body.email.trim().toLowerCase() : process.env.ADMIN_EMAIL ?? "";
-    // Allow legacy admin ID "admin" as email alias
+    // Allow "admin" as a shorthand alias for the configured admin email
     const lookup =
       body.email.trim().toLowerCase() === "admin"
-        ? (process.env.ADMIN_EMAIL ?? "admin@threebrothersfarms.local")
+        ? (process.env.ADMIN_EMAIL ?? "admin@threebrotherfarms.in")
         : email;
 
     const user = await prisma.user.findUnique({ where: { email: lookup } });
