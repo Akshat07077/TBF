@@ -4,6 +4,7 @@ import { useCart } from "@/components/providers/Providers";
 import { QuantitySelector } from "@/components/ui/QuantitySelector";
 import { businessConfig } from "@/lib/businessConfig";
 import { formatINR, frequencyLabel } from "@/lib/format";
+import { productSizeVariants } from "@/lib/productVariants";
 import { X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -33,8 +34,14 @@ export function OrderSummary({
                   <div>
                     <p className="font-medium leading-tight">{line.product.name}</p>
                     <p className="mt-1 text-xs text-muted">
-                      {line.product.unit}
-                      {line.mode === "subscribe" ? ` · ${frequencyLabel(line.frequency)}` : ""}
+                      {(() => {
+                        // Show selected variant label; fall back to product.unit for server-loaded lines
+                        if (line.sizeId) {
+                          const v = productSizeVariants(line.product).find((s) => s.id === line.sizeId);
+                          if (v) return v.label + (line.mode === "subscribe" ? ` · ${frequencyLabel(line.frequency)}` : "");
+                        }
+                        return line.product.unit + (line.mode === "subscribe" ? ` · ${frequencyLabel(line.frequency)}` : "");
+                      })()}
                     </p>
                   </div>
                   <button type="button" onClick={() => removeLine(line.id)} aria-label={`Remove ${line.product.name}`} className="text-muted hover:text-ink">
@@ -104,7 +111,7 @@ export function CartDrawer() {
         role="dialog"
         aria-modal="true"
         aria-label="Your basket"
-        className="drawer-in absolute inset-y-0 right-0 flex w-full max-w-md flex-col bg-cream shadow-[-20px_0_60px_rgba(28,25,21,0.18)]"
+        className="drawer-in absolute inset-y-0 right-0 flex w-3/4 flex-col bg-cream shadow-[-20px_0_60px_rgba(28,25,21,0.18)] sm:w-full sm:max-w-md"
       >
         <div className="flex items-center justify-between border-b border-line px-5 py-4">
           <h2 className="font-display text-2xl tracking-[-0.03em]">Your basket</h2>

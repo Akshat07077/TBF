@@ -111,59 +111,64 @@ export function Navbar() {
       </header>
 
       {menuOpen ? (
-        <div className="fixed inset-0 z-[100] overflow-y-auto bg-paper lg:hidden" role="dialog" aria-modal="true" aria-label="Menu">
-          <div className="shell flex h-[64px] items-center justify-between">
-            <Logo compact />
-            <button type="button" aria-label="Close menu" onClick={() => setMenuOpen(false)} className="grid h-10 w-10 place-items-center">
-              <X size={18} />
-            </button>
-          </div>
-          <nav className="shell flex flex-col pb-8 pt-2" aria-label="Mobile">
-            <div className="divide-y divide-line/80 rounded-2xl border border-line bg-white">
-              {mobileLinks.map((link) => (
+        <div className="fixed inset-0 z-[100] lg:hidden" role="dialog" aria-modal="true" aria-label="Menu">
+          {/* Backdrop */}
+          <button type="button" className="absolute inset-0 bg-ink/40" aria-label="Close menu" onClick={() => setMenuOpen(false)} />
+          {/* Panel — 3/4 screen width, slides in from left */}
+          <div className="drawer-in-left absolute inset-y-0 left-0 flex w-3/4 flex-col overflow-y-auto bg-paper shadow-[20px_0_60px_rgba(28,25,21,0.18)]">
+            <div className="shell flex h-[64px] items-center justify-between">
+              <Logo compact />
+              <button type="button" aria-label="Close menu" onClick={() => setMenuOpen(false)} className="grid h-10 w-10 place-items-center">
+                <X size={18} />
+              </button>
+            </div>
+            <nav className="shell flex flex-col pb-8 pt-2" aria-label="Mobile">
+              <div className="divide-y divide-line/80 rounded-2xl border border-line bg-white">
+                {mobileLinks.map((link) => (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    onClick={closeOverlays}
+                    className={cn(
+                      "flex items-center justify-between px-4 py-3.5 text-[15px] transition hover:bg-cream",
+                      active(link.href) || (link.href === "/" && pathname === "/") ? "font-medium text-green" : "text-ink",
+                    )}
+                    aria-current={active(link.href) || (link.href === "/" && pathname === "/") ? "page" : undefined}
+                  >
+                    {link.label}
+                    <span className="text-muted" aria-hidden>
+                      →
+                    </span>
+                  </Link>
+                ))}
+              </div>
+
+              <div className="mt-4 grid grid-cols-2 gap-2">
                 <Link
-                  key={link.href}
-                  href={link.href}
+                  href="/wishlist"
                   onClick={closeOverlays}
-                  className={cn(
-                    "flex items-center justify-between px-4 py-3.5 text-[15px] transition hover:bg-cream",
-                    active(link.href) || (link.href === "/" && pathname === "/") ? "font-medium text-green" : "text-ink",
-                  )}
-                  aria-current={active(link.href) || (link.href === "/" && pathname === "/") ? "page" : undefined}
+                  className="inline-flex h-11 items-center justify-center rounded-full border border-line bg-white text-sm text-ink"
                 >
-                  {link.label}
-                  <span className="text-muted" aria-hidden>
-                    →
-                  </span>
+                  Wishlist{wishCount > 0 ? ` · ${wishCount}` : ""}
                 </Link>
-              ))}
-            </div>
+                <Link
+                  href="/account"
+                  onClick={closeOverlays}
+                  className="inline-flex h-11 items-center justify-center rounded-full border border-line bg-white text-sm text-ink"
+                >
+                  Account
+                </Link>
+              </div>
 
-            <div className="mt-4 grid grid-cols-2 gap-2">
               <Link
-                href="/wishlist"
+                href="/shop"
                 onClick={closeOverlays}
-                className="inline-flex h-11 items-center justify-center rounded-full border border-line bg-white text-sm text-ink"
+                className="mt-4 inline-flex h-11 items-center justify-center rounded-full bg-green text-sm text-cream hover:bg-green-2"
               >
-                Wishlist{wishCount > 0 ? ` · ${wishCount}` : ""}
+                Shop now
               </Link>
-              <Link
-                href="/account"
-                onClick={closeOverlays}
-                className="inline-flex h-11 items-center justify-center rounded-full border border-line bg-white text-sm text-ink"
-              >
-                Account
-              </Link>
-            </div>
-
-            <Link
-              href="/shop"
-              onClick={closeOverlays}
-              className="mt-4 inline-flex h-11 items-center justify-center rounded-full bg-green text-sm text-cream hover:bg-green-2"
-            >
-              Shop now
-            </Link>
-          </nav>
+            </nav>
+          </div>
         </div>
       ) : null}
 

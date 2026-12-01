@@ -3,6 +3,7 @@
 import { products as seedProducts } from "@/data/products";
 import { useCatalogProducts } from "@/lib/catalogStore";
 import { cartMath, lineId } from "@/lib/format";
+import { productSizeVariants, variantPrice } from "@/lib/productVariants";
 import { playAddSound } from "@/lib/sound";
 import type { CartLine, Frequency, PlacedOrder, Product, PurchaseMode } from "@/types";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
@@ -15,6 +16,8 @@ type AddInput = {
   deliveryDay?: string;
   startDate?: string;
   silent?: boolean;
+  /** Size variant id to add. Defaults to "1l". */
+  sizeId?: string;
 };
 
 type ToastItem = { id: string; message: string; href?: string; hrefLabel?: string };
@@ -112,11 +115,19 @@ export function Providers({ children }: { children: React.ReactNode }) {
         return;
       }
       const mode = input.mode ?? "once";
+      const sizeId = input.sizeId ?? "1l";
+
+      // Compute the variant-adjusted unit price
+      const variants = productSizeVariants(product);
+      const variant = variants.find((v) => v.id === sizeId) ?? variants.find((v) => v.id === "1l") ?? variants[0]!;
+      const unitPrice = variantPrice(product.price, variant);
+
       const id = lineId({
         productId: input.productId,
         mode,
         frequency: input.frequency,
         deliveryDay: input.deliveryDay,
+        sizeId,
       });
       const quantity = Math.max(1, input.quantity ?? 1);
 
@@ -137,6 +148,8 @@ export function Providers({ children }: { children: React.ReactNode }) {
             frequency: input.frequency,
             deliveryDay: input.deliveryDay,
             startDate: input.startDate,
+            sizeId,
+            unitPrice,
           },
         ];
       });
@@ -156,7 +169,22 @@ export function Providers({ children }: { children: React.ReactNode }) {
         .then(async (res) => {
           if (!res.ok) throw new Error("cart");
           const data = (await res.json()) as { lines: CartLine[] };
-          setLines(data.lines);
+          // Re-attach sizeId and unitPrice that the server doesn't know about.
+          // Match by productId+mode+frequency+deliveryDay (the server key).
+          setLines((current) =>
+            data.lines.map((serverLine) => {
+              const existing = current.find(
+                (c) =>
+                  c.productId === serverLine.productId &&
+                  c.mode === serverLine.mode &&
+                  (c.frequency ?? "") === (serverLine.frequency ?? "") &&
+                  (c.deliveryDay ?? "") === (serverLine.deliveryDay ?? ""),
+              );
+              return existing
+                ? { ...serverLine, id: existing.id, sizeId: existing.sizeId, unitPrice: existing.unitPrice }
+                : serverLine;
+            }),
+          );
         })
         .catch(() => {
           if (!input.silent) toast("Could not sync cart. Try again.");
@@ -165,7 +193,9 @@ export function Providers({ children }: { children: React.ReactNode }) {
       if (!input.silent) {
         playAddSound();
         toast(
-          mode === "subscribe" ? `${product.name} added as a subscription` : `${product.name} added to cart`,
+          mode === "subscribe"
+            ? `${product.name} (${variant.label}) added as a subscription`
+            : `${product.name} (${variant.label}) added to cart`,
           { href: "/cart", label: "View cart" },
         );
       }
@@ -278,7 +308,11 @@ export function Providers({ children }: { children: React.ReactNode }) {
       .map((line) => {
         const product = products.find((item) => item.id === line.productId) ?? seedProducts.find((item) => item.id === line.productId);
         if (!product) return null;
-        return { ...line, product, lineTotal: product.price * line.quantity };
+        // Use the stored variant unit price; fall back to base product price for
+        // lines loaded from the server (which don't carry sizeId yet).
+        const unitPrice = line.unitPrice ?? product.price;
+        const lineTotal = unitPrice * line.quantity;
+        return { ...line, product, lineTotal };
       })
       .filter((line): line is CartLine & { product: Product; lineTotal: number } => Boolean(line));
     return { lines: resolved, ...cartMath(resolved) };

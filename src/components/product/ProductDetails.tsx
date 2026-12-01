@@ -32,7 +32,7 @@ export function ProductDetails({ product }: { product: Product }) {
   const save = compareAt ? savePercent(price, compareAt) : 0;
 
   function add() {
-    addItem({ productId: product.id, quantity: 1, mode: "once" });
+    addItem({ productId: product.id, quantity: 1, mode: "once", sizeId: selected.id });
     setAdded(true);
     window.setTimeout(() => setAdded(false), 1400);
   }

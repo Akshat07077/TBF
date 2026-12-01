@@ -242,7 +242,7 @@ function Lane({ reviews, reverse }: { reviews: Review[]; reverse: boolean }) {
     <div className="overflow-hidden">
       <div
         className={reverse ? "marquee-track-reverse" : "marquee-track"}
-        style={{ animationDuration: "42s" }}
+        style={{ animationDuration: "20s" }}
       >
         {doubled.map((r, i) => (
           <ReviewCard key={`${r.name}-${i}`} r={r} />

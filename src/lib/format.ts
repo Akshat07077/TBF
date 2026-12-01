@@ -18,8 +18,9 @@ export function lineId(input: {
   mode: CartLine["mode"];
   frequency?: Frequency;
   deliveryDay?: string;
+  sizeId?: string;
 }) {
-  return [input.productId, input.mode, input.frequency ?? "", input.deliveryDay ?? ""].join("|");
+  return [input.productId, input.mode, input.frequency ?? "", input.deliveryDay ?? "", input.sizeId ?? "1l"].join("|");
 }
 
 export function frequencyLabel(frequency?: Frequency) {
@@ -29,8 +30,8 @@ export function frequencyLabel(frequency?: Frequency) {
   return "One-time";
 }
 
-export function cartMath(lines: Array<CartLine & { product: Product }>) {
-  const subtotal = lines.reduce((sum, line) => sum + line.product.price * line.quantity, 0);
+export function cartMath(lines: Array<CartLine & { product: Product; lineTotal: number }>) {
+  const subtotal = lines.reduce((sum, line) => sum + line.lineTotal, 0);
   const delivery =
     subtotal === 0 || subtotal >= businessConfig.freeDeliveryThreshold
       ? 0

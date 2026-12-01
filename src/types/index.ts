@@ -49,6 +49,10 @@ export type CartLine = {
   frequency?: Frequency;
   deliveryDay?: string;
   startDate?: string;
+  /** Selected size variant id (500ml | 1l | 5l). Defaults to "1l". */
+  sizeId?: string;
+  /** Variant-adjusted unit price (paise-free rupees). Stored client-side only. */
+  unitPrice?: number;
 };
 
 export type PaymentMethod = "upi" | "card" | "cod" | "online";
