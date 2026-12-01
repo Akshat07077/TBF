@@ -229,11 +229,12 @@ model Coupon {
 }
 
 model DeliveryArea {
-  id        String  @id @default(cuid())
+  id        String   @id @default(cuid())
   name      String
   window    String
-  active    Boolean @default(true)
-  sortOrder Int     @default(0)
+  active    Boolean  @default(true)
+  sortOrder Int      @default(0)
+  pincodes  String[] @default([])
 }
 
 model Review {

@@ -1,6 +1,6 @@
 "use client";
 
-import { DeliveryInfo } from "@/components/delivery/DeliveryInfo";
+import { PincodeChecker } from "@/components/delivery/PincodeChecker";
 import { useCart } from "@/components/providers/Providers";
 import { Button } from "@/components/ui/Button";
 import { Stars } from "@/components/ui/Stars";
@@ -149,7 +149,7 @@ export function ProductDetails({ product }: { product: Product }) {
               </label>
             </div>
 
-            <DeliveryInfo />
+            <PincodeChecker />
 
             <Button type="button" onClick={add} disabled={!product.available} className={`w-full rounded-full ${added ? "bg-ink hover:bg-ink" : ""}`}>
               {product.available ? (

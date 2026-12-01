@@ -51,7 +51,9 @@ export const adminInventorySeed: AdminProduct[] = [
 ];
 
 export const deliveryAreas = [
-  { id: "area-1", name: "Area to be added", window: "Morning · 8:00–11:00", active: true },
-  { id: "area-2", name: "Second area to be added", window: "Evening · 4:00–7:00", active: true },
-  { id: "area-3", name: "Third area to be added", window: "Not scheduled yet", active: false },
+  { id: "area-1", name: "Pune Central",    window: "Morning · 7:00–11:00",  active: true  },
+  { id: "area-2", name: "Pune West",       window: "Morning · 7:00–11:00",  active: true  },
+  { id: "area-3", name: "Mumbai South",    window: "Evening · 4:00–8:00",   active: true  },
+  { id: "area-4", name: "Thane",           window: "Evening · 4:00–8:00",   active: true  },
+  { id: "area-5", name: "Nashik",          window: "Morning · 9:00–1:00",   active: true  },
 ];
