@@ -43,10 +43,13 @@ export function ProductCard({ product }: { product: Product }) {
   }
 
   return (
-    <article className="group flex h-full w-full flex-col overflow-hidden rounded-xl border border-[#e8dfc8] bg-white shadow-[0_4px_16px_-6px_rgba(71,41,31,0.12)] transition-all duration-300 hover:-translate-y-1 hover:border-[#c18a43]/60 hover:shadow-[0_14px_32px_-6px_rgba(71,41,31,0.2)] sm:rounded-2xl">
+    <article className="group relative flex h-full w-full flex-col overflow-hidden rounded-xl border border-[#e8dfc8] bg-white shadow-[0_4px_16px_-6px_rgba(71,41,31,0.12)] transition-all duration-300 hover:-translate-y-1 hover:border-[#c18a43]/60 hover:shadow-[0_14px_32px_-6px_rgba(71,41,31,0.2)] sm:rounded-2xl">
+
+      {/* Gold sweep line — animates left→right on hover */}
+      <span className="card-gold-line" aria-hidden="true" />
 
       {/* ── Image ──────────────────────────────────────────────────── */}
-      <div className="relative shrink-0 overflow-hidden bg-[#f5ede0]">
+      <div className="relative shrink-0 overflow-hidden bg-[#c8c4e0] transition-colors duration-500 group-hover:bg-[#f5ede0]">
         <Link href={`/product/${product.slug}`} className="relative block aspect-[4/3] w-full overflow-hidden">
           <Image
             src={product.image}
