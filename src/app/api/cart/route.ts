@@ -14,6 +14,7 @@ export async function GET() {
 }
 
 const postSchema = z.object({
+  sizeId: z.enum(["500ml", "1l", "5l"]).optional(),
   productId: z.string().min(1),
   quantity: z.number().int().positive().default(1),
   mode: z.enum(["once", "subscribe"]).optional(),
@@ -28,6 +29,7 @@ export async function POST(request: Request) {
     const body = postSchema.parse(await request.json());
     const lines = await upsertCartItem({
       productId: body.productId,
+      sizeId: body.sizeId,
       quantity: body.quantity,
       mode: body.mode as PurchaseMode | undefined,
       frequency: body.frequency as Frequency | undefined,
@@ -38,6 +40,7 @@ export async function POST(request: Request) {
     return ok({ lines });
   } catch (error) {
     if (error instanceof Error && error.message === "OUT_OF_STOCK") return fail("That item is out of stock");
+    if (error instanceof Error && error.message === "INVALID_SIZE") return fail("That pack size is unavailable");
     if (error instanceof z.ZodError) return fail("Invalid cart payload");
     console.error(error);
     return fail("Could not update cart", 500);

@@ -151,6 +151,7 @@ model CartItem {
   frequency   Frequency?
   deliveryDay String?
   startDate   String?
+  sizeId      String       @default("1l")
 
   @@index([cartId])
   @@index([productId])

@@ -164,27 +164,13 @@ export function Providers({ children }: { children: React.ReactNode }) {
           frequency: input.frequency,
           deliveryDay: input.deliveryDay,
           startDate: input.startDate,
+          sizeId,
         }),
       })
         .then(async (res) => {
           if (!res.ok) throw new Error("cart");
           const data = (await res.json()) as { lines: CartLine[] };
-          // Re-attach sizeId and unitPrice that the server doesn't know about.
-          // Match by productId+mode+frequency+deliveryDay (the server key).
-          setLines((current) =>
-            data.lines.map((serverLine) => {
-              const existing = current.find(
-                (c) =>
-                  c.productId === serverLine.productId &&
-                  c.mode === serverLine.mode &&
-                  (c.frequency ?? "") === (serverLine.frequency ?? "") &&
-                  (c.deliveryDay ?? "") === (serverLine.deliveryDay ?? ""),
-              );
-              return existing
-                ? { ...serverLine, id: existing.id, sizeId: existing.sizeId, unitPrice: existing.unitPrice }
-                : serverLine;
-            }),
-          );
+          setLines(data.lines);
         })
         .catch(() => {
           if (!input.silent) toast("Could not sync cart. Try again.");
@@ -218,6 +204,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
           mode: line.mode,
           frequency: line.frequency,
           deliveryDay: line.deliveryDay,
+          sizeId: line.sizeId,
         }),
       }).then(async (res) => {
         if (!res.ok) return;
@@ -235,6 +222,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
         mode: line.mode,
         frequency: line.frequency,
         deliveryDay: line.deliveryDay,
+        sizeId: line.sizeId,
         startDate: line.startDate,
       }),
     }).then(async (res) => {
@@ -256,6 +244,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
         mode: line.mode,
         frequency: line.frequency,
         deliveryDay: line.deliveryDay,
+        sizeId: line.sizeId,
       }),
     }).then(async (res) => {
       if (!res.ok) return;
@@ -308,8 +297,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
       .map((line) => {
         const product = products.find((item) => item.id === line.productId) ?? seedProducts.find((item) => item.id === line.productId);
         if (!product) return null;
-        // Use the stored variant unit price; fall back to base product price for
-        // lines loaded from the server (which don't carry sizeId yet).
+        // The API supplies the price for the selected pack.
         const unitPrice = line.unitPrice ?? product.price;
         const lineTotal = unitPrice * line.quantity;
         return { ...line, product, lineTotal };

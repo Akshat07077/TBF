@@ -1,3 +1,5 @@
+import { mapProduct } from "@/lib/mappers";
+import { productSizeVariants, variantPrice } from "@/lib/productVariants";
 import { prisma } from "@/lib/db";
 import { getSessionUser } from "@/lib/auth";
 import { clearCart, resolveCart } from "@/lib/cartDb";
@@ -92,13 +94,15 @@ export async function placeOrder(input: {
   });
   if (!items.length) throw new Error("EMPTY_CART");
 
-  const resolved = items.map((item) => ({
-    ...item,
-    price: item.product.price,
-    name: item.product.name,
-    unit: item.product.unit,
-    lineTotal: item.product.price * item.quantity,
-  }));
+  const resolved = items.map((item) => {
+    const variant = productSizeVariants(mapProduct(item.product)).find((size) => size.id === item.sizeId);
+    return {
+      ...item,
+      price: variant ? variantPrice(item.product.price, variant) : item.product.price,
+      name: item.product.name,
+      unit: variant?.label ?? item.product.unit,
+    };
+  });
   const subtotal = resolved.reduce((sum, item) => sum + item.price * item.quantity, 0);
   const delivery =
     subtotal === 0 || subtotal >= businessConfig.freeDeliveryThreshold ? 0 : businessConfig.deliveryFee;
@@ -106,14 +110,15 @@ export async function placeOrder(input: {
 
   const id = nextOrderId();
   const order = await prisma.$transaction(async (tx) => {
-    for (const item of items) {
-      if (item.product.stock < item.quantity) throw new Error(`STOCK:${item.product.name}`);
-      await tx.product.update({
-        where: { id: item.productId },
-        data: {
-          stock: { decrement: item.quantity },
-          available: item.product.stock - item.quantity > 0 ? item.product.available : false,
-        },
+    for (const item of [...items].sort((a, b) => a.productId.localeCompare(b.productId))) {
+      const updated = await tx.product.updateMany({
+        where: { id: item.productId, available: true, stock: { gte: item.quantity } },
+        data: { stock: { decrement: item.quantity } },
+      });
+      if (updated.count !== 1) throw new Error(`STOCK:${item.product.name}`);
+      await tx.product.updateMany({
+        where: { id: item.productId, stock: 0 },
+        data: { available: false },
       });
     }
 
@@ -151,14 +156,14 @@ export async function placeOrder(input: {
       include: { items: true },
     });
 
-    for (const item of items.filter((row) => row.mode === "SUBSCRIBE" && row.frequency)) {
+    for (const item of resolved.filter((row) => row.mode === "SUBSCRIBE" && row.frequency)) {
       await tx.subscription.create({
         data: {
           userId: user?.id,
           customerName: input.customerName,
           productId: item.productId,
           quantity: item.quantity,
-          unit: item.product.unit,
+          unit: item.unit,
           frequency: item.frequency!,
           deliveryDay: item.deliveryDay || "1st",
           status: "ACTIVE",
@@ -191,12 +196,15 @@ export async function createPendingOnlineOrder(input: {
   });
   if (!items.length) throw new Error("EMPTY_CART");
 
-  const resolved = items.map((item) => ({
-    ...item,
-    price: item.product.price,
-    name: item.product.name,
-    unit: item.product.unit,
-  }));
+  const resolved = items.map((item) => {
+    const variant = productSizeVariants(mapProduct(item.product)).find((size) => size.id === item.sizeId);
+    return {
+      ...item,
+      price: variant ? variantPrice(item.product.price, variant) : item.product.price,
+      name: item.product.name,
+      unit: variant?.label ?? item.product.unit,
+    };
+  });
   const subtotal = resolved.reduce((sum, item) => sum + item.price * item.quantity, 0);
   const delivery =
     subtotal === 0 || subtotal >= businessConfig.freeDeliveryThreshold ? 0 : businessConfig.deliveryFee;
@@ -204,14 +212,15 @@ export async function createPendingOnlineOrder(input: {
   const id = nextOrderId();
 
   const order = await prisma.$transaction(async (tx) => {
-    for (const item of items) {
-      if (item.product.stock < item.quantity) throw new Error(`STOCK:${item.product.name}`);
-      await tx.product.update({
-        where: { id: item.productId },
-        data: {
-          stock: { decrement: item.quantity },
-          available: item.product.stock - item.quantity > 0 ? item.product.available : false,
-        },
+    for (const item of [...items].sort((a, b) => a.productId.localeCompare(b.productId))) {
+      const updated = await tx.product.updateMany({
+        where: { id: item.productId, available: true, stock: { gte: item.quantity } },
+        data: { stock: { decrement: item.quantity } },
+      });
+      if (updated.count !== 1) throw new Error(`STOCK:${item.product.name}`);
+      await tx.product.updateMany({
+        where: { id: item.productId, stock: 0 },
+        data: { available: false },
       });
     }
 
