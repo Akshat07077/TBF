@@ -49,8 +49,10 @@ function getSnapshot() {
   return ids;
 }
 
+const EMPTY: string[] = [];
+
 function getServerSnapshot() {
-  return [] as string[];
+  return EMPTY;
 }
 
 export function useWishlistIds() {
