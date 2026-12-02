@@ -26,7 +26,7 @@ export function FadeIn({
 
   const style: CSSProperties = entered
     ? { animationDelay: `${delay}ms`, animationDuration: `${duration}ms` }
-    : { opacity: 0 };
+    : {};
 
   return (
     <Tag
