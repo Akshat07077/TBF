@@ -19,6 +19,7 @@
     "@cashfreepayments/cashfree-js": "^1.0.7",
     "@prisma/client": "^6.16.3",
     "bcryptjs": "^3.0.3",
+    "framer-motion": "^14.14.0",
     "jose": "^6.2.15",
     "lucide-react": "^1.52.0",
     "next": "16.4.0",

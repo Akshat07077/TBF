@@ -5,11 +5,50 @@ import { QuantitySelector } from "@/components/ui/QuantitySelector";
 import { businessConfig } from "@/lib/businessConfig";
 import { formatINR, frequencyLabel } from "@/lib/format";
 import { productSizeVariants } from "@/lib/productVariants";
+import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect } from "react";
 
+/* ─── Shared animation variants ─────────────────────────────────────────────── */
+const backdropVariants = {
+  hidden:  { opacity: 0 },
+  visible: { opacity: 1, transition: { duration: 0.22 } },
+  exit:    { opacity: 0, transition: { duration: 0.2 } },
+};
+
+const drawerVariants = {
+  hidden:  { x: "100%", opacity: 0.8 },
+  visible: { x: "0%",   opacity: 1,   transition: { type: "spring" as const, stiffness: 340, damping: 32, mass: 0.8 } },
+  exit:    { x: "100%", opacity: 0,   transition: { duration: 0.22, ease: "easeIn" as const } },
+};
+
+const lineVariants = {
+  hidden:  { opacity: 0, x: 24 },
+  visible: (i: number) => ({
+    opacity: 1,
+    x: 0,
+    transition: { type: "spring" as const, stiffness: 300, damping: 28, delay: i * 0.04 },
+  }),
+  exit:    { opacity: 0, x: -16, transition: { duration: 0.15 } },
+};
+
+/* ─── Animated number for subtotal/total ────────────────────────────────────── */
+function AnimatedNumber({ value }: { value: number }) {
+  return (
+    <motion.span
+      key={value}
+      initial={{ opacity: 0, y: -6 }}
+      animate={{ opacity: 1, y: 0, transition: { duration: 0.2 } }}
+      className="tabular-nums"
+    >
+      {formatINR(value)}
+    </motion.span>
+  );
+}
+
+/* ─── OrderSummary (used on cart page + checkout sidebar too) ───────────────── */
 export function OrderSummary({
   cta,
   showLines = true,
@@ -24,37 +63,57 @@ export function OrderSummary({
     <div>
       {showLines ? (
         <ul className="divide-y divide-line">
-          {lines.map((line) => (
-            <li key={line.id} className="flex gap-3 py-4">
-              <div className="relative h-16 w-14 shrink-0 overflow-hidden bg-paper-2">
-                <Image src={line.product.image} alt={line.product.imageAlt} fill className="object-cover" sizes="56px" />
-              </div>
-              <div className="min-w-0 flex-1">
-                <div className="flex items-start justify-between gap-3">
-                  <div>
-                    <p className="font-medium leading-tight">{line.product.name}</p>
-                    <p className="mt-1 text-xs text-muted">
-                      {(() => {
-                        // Show selected variant label; fall back to product.unit for server-loaded lines
-                        if (line.sizeId) {
-                          const v = productSizeVariants(line.product).find((s) => s.id === line.sizeId);
-                          if (v) return v.label + (line.mode === "subscribe" ? ` · ${frequencyLabel(line.frequency)}` : "");
-                        }
-                        return line.product.unit + (line.mode === "subscribe" ? ` · ${frequencyLabel(line.frequency)}` : "");
-                      })()}
-                    </p>
+          <AnimatePresence initial={false}>
+            {lines.map((line) => (
+              <motion.li
+                key={line.id}
+                variants={lineVariants}
+                custom={lines.indexOf(line)}
+                initial="hidden"
+                animate="visible"
+                exit="exit"
+                layout
+                className="flex gap-3 py-4"
+              >
+                <div className="relative h-16 w-14 shrink-0 overflow-hidden bg-paper-2">
+                  <Image src={line.product.image} alt={line.product.imageAlt} fill className="object-cover" sizes="56px" />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-start justify-between gap-3">
+                    <div>
+                      <p className="font-medium leading-tight">{line.product.name}</p>
+                      <p className="mt-1 text-xs text-muted">
+                        {(() => {
+                          if (line.sizeId) {
+                            const v = productSizeVariants(line.product).find((s) => s.id === line.sizeId);
+                            if (v) return v.label + (line.mode === "subscribe" ? ` · ${frequencyLabel(line.frequency)}` : "");
+                          }
+                          return line.product.unit + (line.mode === "subscribe" ? ` · ${frequencyLabel(line.frequency)}` : "");
+                        })()}
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => removeLine(line.id)}
+                      aria-label={`Remove ${line.product.name}`}
+                      className="text-muted transition hover:text-ink"
+                    >
+                      <X size={16} />
+                    </button>
                   </div>
-                  <button type="button" onClick={() => removeLine(line.id)} aria-label={`Remove ${line.product.name}`} className="text-muted hover:text-ink">
-                    <X size={16} />
-                  </button>
+                  <div className="mt-3 flex items-center justify-between">
+                    <QuantitySelector
+                      value={line.quantity}
+                      min={0}
+                      onChange={(value) => updateQty(line.id, value)}
+                      label={line.product.name}
+                    />
+                    <AnimatedNumber value={line.lineTotal} />
+                  </div>
                 </div>
-                <div className="mt-3 flex items-center justify-between">
-                  <QuantitySelector value={line.quantity} min={0} onChange={(value) => updateQty(line.id, value)} label={line.product.name} />
-                  <p className="text-sm tabular-nums">{formatINR(line.lineTotal)}</p>
-                </div>
-              </div>
-            </li>
-          ))}
+              </motion.li>
+            ))}
+          </AnimatePresence>
         </ul>
       ) : null}
 
@@ -70,7 +129,7 @@ export function OrderSummary({
       <dl className="mt-5 space-y-2 border-t border-line pt-4 text-sm">
         <div className="flex justify-between">
           <dt className="text-muted">Subtotal</dt>
-          <dd className="tabular-nums">{formatINR(subtotal)}</dd>
+          <dd><AnimatedNumber value={subtotal} /></dd>
         </div>
         <div className="flex justify-between">
           <dt className="text-muted">Delivery</dt>
@@ -78,7 +137,7 @@ export function OrderSummary({
         </div>
         <div className="flex justify-between pt-2 text-base font-medium">
           <dt>Total</dt>
-          <dd className="tabular-nums">{formatINR(total)}</dd>
+          <dd><AnimatedNumber value={total} /></dd>
         </div>
       </dl>
       {cta ? <div className="mt-5">{cta}</div> : null}
@@ -86,6 +145,7 @@ export function OrderSummary({
   );
 }
 
+/* ─── CartDrawer ────────────────────────────────────────────────────────────── */
 export function CartDrawer() {
   const { isOpen, closeCart, summary } = useCart();
 
@@ -102,47 +162,83 @@ export function CartDrawer() {
     };
   }, [isOpen, closeCart]);
 
-  if (!isOpen) return null;
-
   return (
-    <div className="fixed inset-0 z-[70]">
-      <button type="button" className="absolute inset-0 bg-ink/40" aria-label="Close cart" onClick={closeCart} />
-      <aside
-        role="dialog"
-        aria-modal="true"
-        aria-label="Your basket"
-        className="drawer-in absolute inset-y-0 right-0 flex w-3/4 flex-col bg-cream shadow-[-20px_0_60px_rgba(28,25,21,0.18)] sm:w-full sm:max-w-md"
-      >
-        <div className="flex items-center justify-between border-b border-line px-5 py-4">
-          <h2 className="font-display text-2xl tracking-[-0.03em]">Your basket</h2>
-          <button type="button" onClick={closeCart} aria-label="Close" className="grid h-10 w-10 place-items-center">
-            <X size={18} />
-          </button>
-        </div>
-        <div className="flex-1 overflow-y-auto px-5">
-          {summary.lines.length === 0 ? (
-            <div className="py-16">
-              <p className="font-display text-3xl">The basket is empty.</p>
-              <Link href="/shop" onClick={closeCart} className="mt-4 inline-block text-sm underline-offset-4 hover:underline">
-                Shop fresh
-              </Link>
+    <AnimatePresence>
+      {isOpen && (
+        <div className="fixed inset-0 z-[70]">
+          {/* Backdrop */}
+          <motion.button
+            type="button"
+            aria-label="Close cart"
+            onClick={closeCart}
+            className="absolute inset-0 bg-ink/40"
+            variants={backdropVariants}
+            initial="hidden"
+            animate="visible"
+            exit="exit"
+          />
+
+          {/* Drawer panel */}
+          <motion.aside
+            role="dialog"
+            aria-modal="true"
+            aria-label="Your basket"
+            variants={drawerVariants}
+            initial="hidden"
+            animate="visible"
+            exit="exit"
+            className="absolute inset-y-0 right-0 flex w-3/4 flex-col bg-cream shadow-[-20px_0_60px_rgba(28,25,21,0.22)] sm:w-full sm:max-w-md"
+          >
+            {/* Header */}
+            <div className="flex items-center justify-between border-b border-line px-5 py-4">
+              <h2 className="font-display text-2xl tracking-[-0.03em]">Your basket</h2>
+              <motion.button
+                type="button"
+                onClick={closeCart}
+                aria-label="Close"
+                whileHover={{ rotate: 90, scale: 1.1 }}
+                transition={{ duration: 0.18 }}
+                className="grid h-10 w-10 place-items-center text-muted hover:text-ink"
+              >
+                <X size={18} />
+              </motion.button>
             </div>
-          ) : (
-            <OrderSummary
-              cta={
-                <div className="flex flex-col gap-3">
-                  <Link href="/checkout" onClick={closeCart} className="inline-flex h-12 items-center justify-center bg-green text-cream hover:bg-green-2">
-                    Proceed to checkout
+
+            {/* Body */}
+            <div className="flex-1 overflow-y-auto px-5">
+              {summary.lines.length === 0 ? (
+                <motion.div
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0, transition: { delay: 0.1, duration: 0.3 } }}
+                  className="py-16"
+                >
+                  <p className="font-display text-3xl">The basket is empty.</p>
+                  <Link href="/shop" onClick={closeCart} className="mt-4 inline-block text-sm underline-offset-4 hover:underline">
+                    Shop fresh
                   </Link>
-                  <Link href="/cart" onClick={closeCart} className="text-center text-sm text-muted hover:text-ink">
-                    Review cart page
-                  </Link>
-                </div>
-              }
-            />
-          )}
+                </motion.div>
+              ) : (
+                <OrderSummary
+                  cta={
+                    <div className="flex flex-col gap-3">
+                      <Link
+                        href="/checkout"
+                        onClick={closeCart}
+                        className="inline-flex h-12 items-center justify-center bg-green text-cream transition hover:bg-green-2"
+                      >
+                        Proceed to checkout
+                      </Link>
+                      <Link href="/cart" onClick={closeCart} className="text-center text-sm text-muted hover:text-ink">
+                        Review cart page
+                      </Link>
+                    </div>
+                  }
+                />
+              )}
+            </div>
+          </motion.aside>
         </div>
-      </aside>
-    </div>
+      )}
+    </AnimatePresence>
   );
 }

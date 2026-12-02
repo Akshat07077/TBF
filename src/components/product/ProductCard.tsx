@@ -4,6 +4,7 @@ import { useCart } from "@/components/providers/Providers";
 import { formatINR } from "@/lib/format";
 import { cardBadge, cardCompareAt, cardHighlights, savePercent } from "@/lib/productCard";
 import { defaultSizeVariant, productSizeVariants, variantPrice } from "@/lib/productVariants";
+import { fireCartSpark } from "@/lib/sparkAnimation";
 import { useWishlist } from "@/lib/wishlistStore";
 import type { Product } from "@/types";
 import { Check, Crown, Heart, Leaf, ShoppingCart, Sparkles, Star } from "lucide-react";
@@ -37,6 +38,7 @@ export function ProductCard({ product }: { product: Product }) {
     event.stopPropagation();
     if (!product.available) return;
     addItem({ productId: product.id, quantity: 1, mode: "once", sizeId: selected.id });
+    fireCartSpark(event.currentTarget);
     setAdded(true);
     window.setTimeout(() => setAdded(false), 1400);
   }

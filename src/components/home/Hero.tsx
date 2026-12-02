@@ -1,5 +1,6 @@
 "use client";
 
+import { FloatingParticles } from "@/components/ui/FloatingParticles";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -49,12 +50,13 @@ export function Hero() {
 
   return (
     <section
-      className="bg-paper pt-3 pb-1 sm:pt-5 sm:pb-2"
+      className="relative bg-paper pt-3 pb-1 sm:pt-5 sm:pb-2"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       aria-roledescription="carousel"
       aria-label="Featured farm products"
     >
+      <FloatingParticles />
       <div className="mx-auto w-full max-w-[1600px] px-1 sm:px-6 lg:px-12">
         <div className="relative overflow-hidden rounded-2xl bg-ink shadow-[0_18px_40px_-24px_rgba(28,25,21,0.55)] sm:rounded-[2rem]">
           <div className="relative aspect-[5/4] sm:aspect-[16/10] lg:aspect-[21/9]">

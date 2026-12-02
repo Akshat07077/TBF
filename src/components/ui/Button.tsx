@@ -1,5 +1,6 @@
 import { cn } from "@/lib/format";
 import Link from "next/link";
+import { forwardRef } from "react";
 
 type Variant = "primary" | "secondary" | "ghost" | "light";
 type Size = "sm" | "md";
@@ -19,25 +20,21 @@ const sizes: Record<Size, string> = {
 const base =
   "inline-flex items-center justify-center gap-2 rounded-xl font-medium tracking-wide transition-colors disabled:cursor-not-allowed disabled:opacity-40";
 
-export function Button({
-  variant = "primary",
-  size = "md",
-  className,
-  href,
-  children,
-  ...rest
-}: {
-  variant?: Variant;
-  size?: Size;
-  className?: string;
-  href?: string;
-  children: React.ReactNode;
-} & React.ButtonHTMLAttributes<HTMLButtonElement>) {
+export const Button = forwardRef<
+  HTMLButtonElement,
+  {
+    variant?: Variant;
+    size?: Size;
+    className?: string;
+    href?: string;
+    children: React.ReactNode;
+  } & React.ButtonHTMLAttributes<HTMLButtonElement>
+>(function Button({ variant = "primary", size = "md", className, href, children, ...rest }, ref) {
   const classes = cn(base, variants[variant], sizes[size], className);
   if (href) return <Link href={href} className={classes}>{children}</Link>;
   return (
-    <button className={classes} {...rest}>
+    <button ref={ref} className={classes} {...rest}>
       {children}
     </button>
   );
-}
+});

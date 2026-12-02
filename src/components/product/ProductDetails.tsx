@@ -14,7 +14,7 @@ import type { Product } from "@/types";
 import { Check, Heart } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 
 export function ProductDetails({ product }: { product: Product }) {
   const { addItem } = useCart();
@@ -30,9 +30,15 @@ export function ProductDetails({ product }: { product: Product }) {
   const compareAtBase = cardCompareAt(product);
   const compareAt = compareAtBase ? variantPrice(compareAtBase, selected) : undefined;
   const save = compareAt ? savePercent(price, compareAt) : 0;
+  const addBtnRef = useRef<HTMLButtonElement>(null);
 
   function add() {
     addItem({ productId: product.id, quantity: 1, mode: "once", sizeId: selected.id });
+    if (addBtnRef.current) {
+      import("@/lib/sparkAnimation").then(({ fireCartSpark }) => {
+        if (addBtnRef.current) fireCartSpark(addBtnRef.current);
+      });
+    }
     setAdded(true);
     window.setTimeout(() => setAdded(false), 1400);
   }
@@ -151,7 +157,7 @@ export function ProductDetails({ product }: { product: Product }) {
 
             <PincodeChecker />
 
-            <Button type="button" onClick={add} disabled={!product.available} className={`w-full rounded-full ${added ? "bg-ink hover:bg-ink" : ""}`}>
+            <Button ref={addBtnRef} type="button" onClick={add} disabled={!product.available} className={`w-full rounded-full ${added ? "bg-ink hover:bg-ink" : ""}`}>
               {product.available ? (
                 added ? (
                   <span className="inline-flex items-center gap-2">

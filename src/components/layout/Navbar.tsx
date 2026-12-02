@@ -96,7 +96,7 @@ export function Navbar() {
             <button type="button" className="relative grid h-10 w-10 place-items-center" aria-label={`Open cart, ${count} ${count === 1 ? "item" : "items"}`} onClick={openCart}>
               <ShoppingBag size={18} />
               {count > 0 ? (
-                <span className="absolute right-0.5 top-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-green px-1 text-[10px] text-cream">
+                <span className="cart-badge absolute right-0.5 top-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-green px-1 text-[10px] text-cream">
                   {count}
                 </span>
               ) : null}
