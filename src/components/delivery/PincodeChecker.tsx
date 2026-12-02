@@ -82,15 +82,15 @@ export function PincodeChecker() {
   }
 
   return (
-    <div className="border border-line bg-cream px-4 py-4 text-sm">
+    <div className="rounded-lg border border-[#e8dfc8] bg-[#faf6ef] px-4 py-3.5 text-sm">
       {/* Header */}
-      <p className="flex items-center gap-1.5 font-medium text-ink">
-        <MapPin size={14} className="text-gold flex-shrink-0" aria-hidden />
+      <p className="flex items-center gap-1.5 text-[12px] font-semibold text-ink">
+        <MapPin size={13} className="text-[#c18a43] flex-shrink-0" aria-hidden />
         Check delivery to your pincode
       </p>
 
       {/* Input row */}
-      <div className="mt-3 flex gap-2">
+      <div className="mt-2.5 flex gap-2">
         <input
           ref={inputRef}
           type="text"
@@ -103,73 +103,67 @@ export function PincodeChecker() {
             setError("");
           }}
           onKeyDown={handleKey}
-          placeholder="Enter 6-digit pincode"
+          placeholder="6-digit pincode"
           aria-label="Pincode"
-          className="h-10 min-w-0 flex-1 rounded-full border border-line bg-white px-4 text-[13px] text-ink outline-none transition focus:border-green placeholder:text-muted"
+          className="h-9 min-w-0 flex-1 rounded-lg border border-[#d6c9b0] bg-white px-3 text-[13px] text-ink outline-none transition focus:border-[#c18a43] focus:ring-1 focus:ring-[#c18a43]/20 placeholder:text-[#b8a898]"
         />
         <button
           type="button"
           onClick={() => void check()}
           disabled={loading || pincode.length !== 6}
-          className="h-10 flex-shrink-0 rounded-full bg-ink px-4 text-[12px] font-medium text-cream transition hover:bg-ink/80 disabled:opacity-40"
+          className="h-9 flex-shrink-0 rounded-lg bg-[#6b5f3a] px-4 text-[12px] font-semibold text-cream transition hover:bg-[#47291f] disabled:opacity-40"
           aria-label="Check delivery"
         >
-          {loading ? <Loader size={14} className="animate-spin" aria-hidden /> : "Check"}
+          {loading ? <Loader size={13} className="animate-spin" aria-hidden /> : "Check"}
         </button>
       </div>
 
       {/* Validation error */}
       {error ? (
-        <p className="mt-2 text-[12px] text-clay" role="alert">{error}</p>
+        <p className="mt-1.5 text-[11px] text-clay" role="alert">{error}</p>
       ) : null}
 
       {/* Result */}
       {result !== null ? (
-        <div className="mt-3">
+        <div className="mt-2.5">
           {result.serviceable ? (
-            <div className="flex flex-col gap-1">
+            <div className="space-y-0.5">
               <p className="flex items-center gap-1.5 text-[13px] font-medium text-green">
-                <CheckCircle size={14} aria-hidden />
-                We deliver to {pincode}!
+                <CheckCircle size={13} aria-hidden />
+                Delivery available to {pincode}
               </p>
-              <p className="text-[12px] text-muted">
+              <p className="pl-5 text-[11px] text-muted">
                 {result.areaName} · {result.window}
               </p>
-              <p className="text-[12px] text-muted">
-                Free delivery above ₹{businessConfig.freeDeliveryThreshold}, otherwise ₹{businessConfig.deliveryFee}.
+              <p className="pl-5 text-[11px] text-muted">
+                Free delivery above ₹{businessConfig.freeDeliveryThreshold} · ₹{businessConfig.deliveryFee} otherwise
               </p>
             </div>
           ) : (
-            <div className="flex flex-col gap-1">
+            <div className="space-y-0.5">
               <p className="flex items-center gap-1.5 text-[13px] font-medium text-clay">
-                <XCircle size={14} aria-hidden />
-                Sorry, we don&apos;t deliver to {pincode} yet.
+                <XCircle size={13} aria-hidden />
+                Not yet available to {pincode}
               </p>
-              <p className="text-[12px] text-muted">
-                We&apos;re expanding! Try a nearby pincode or{" "}
-                <a href="/contact" className="underline underline-offset-2 hover:text-ink">
-                  contact us
-                </a>
-                .
+              <p className="pl-5 text-[11px] text-muted">
+                We're expanding.{" "}
+                <a href="/contact" className="underline underline-offset-2 hover:text-ink">Contact us</a>
+                {" "}or try a nearby pincode.
               </p>
             </div>
           )}
+          <button
+            type="button"
+            onClick={clear}
+            className="mt-2 pl-5 text-[11px] text-muted underline-offset-2 hover:text-ink hover:underline"
+          >
+            Try another pincode
+          </button>
         </div>
       ) : null}
 
-      {/* Change pincode link */}
-      {result !== null ? (
-        <button
-          type="button"
-          onClick={clear}
-          className="mt-2 text-[11px] text-muted underline-offset-2 hover:text-ink hover:underline"
-        >
-          Check a different pincode
-        </button>
-      ) : null}
-
       {/* Payment methods */}
-      <p className="mt-3 text-[11px] uppercase tracking-wide text-muted">
+      <p className="mt-3 border-t border-[#e8dfc8] pt-2.5 text-[10px] uppercase tracking-[0.12em] text-muted">
         UPI · Card · Cash on delivery
       </p>
     </div>
