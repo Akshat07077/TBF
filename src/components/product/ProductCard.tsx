@@ -2,21 +2,15 @@
 
 import { useCart } from "@/components/providers/Providers";
 import { formatINR } from "@/lib/format";
-import { cardBadge, cardCompareAt, cardHighlights, savePercent } from "@/lib/productCard";
+import { cardBadge, cardCompareAt, savePercent } from "@/lib/productCard";
 import { defaultSizeVariant, productSizeVariants, variantPrice } from "@/lib/productVariants";
 import { fireCartSpark } from "@/lib/sparkAnimation";
 import { useWishlist } from "@/lib/wishlistStore";
 import type { Product } from "@/types";
-import { Check, Crown, Heart, Leaf, ShoppingCart, Sparkles, Star } from "lucide-react";
+import { Check, Crown, Heart, ShoppingCart, Star } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState, type MouseEvent } from "react";
-
-function HighlightIcon({ index }: { index: number }) {
-  if (index === 0) return <Leaf size={14} className="text-green" aria-hidden />;
-  if (index === 1) return <Sparkles size={14} className="text-gold" aria-hidden />;
-  return <Check size={14} className="text-green" strokeWidth={2.5} aria-hidden />;
-}
 
 export function ProductCard({ product }: { product: Product }) {
   const { addItem } = useCart();
@@ -26,7 +20,6 @@ export function ProductCard({ product }: { product: Product }) {
   const [added, setAdded] = useState(false);
   const wish = has(product.id);
   const badge = cardBadge(product);
-  const highlights = cardHighlights(product);
   const selected = variants.find((item) => item.id === sizeId) ?? variants[0]!;
   const price = variantPrice(product.price, selected);
   const compareAtBase = cardCompareAt(product);
@@ -88,18 +81,6 @@ export function ProductCard({ product }: { product: Product }) {
         >
           <Heart size={16} className={wish ? "fill-clay text-clay" : ""} aria-hidden />
         </button>
-      </div>
-
-      <div className="hidden grid-cols-3 border-b border-line/70 bg-cream/60 px-1.5 py-2.5 sm:grid sm:px-2 sm:py-3">
-        {(highlights ?? []).map((label, index) => (
-          <div
-            key={label}
-            className={`flex flex-col items-center gap-1 px-1 text-center ${index > 0 ? "border-l border-line/80" : ""}`}
-          >
-            <HighlightIcon index={index} />
-            <span className="line-clamp-2 text-[9px] leading-tight text-ink-soft sm:text-[10px]">{label}</span>
-          </div>
-        ))}
       </div>
 
       <div className="flex flex-1 flex-col px-2.5 pb-2.5 pt-2.5 sm:px-4 sm:pb-4 sm:pt-3.5">
