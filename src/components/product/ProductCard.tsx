@@ -91,7 +91,7 @@ export function ProductCard({ product }: { product: Product }) {
       </div>
 
       <div className="hidden grid-cols-3 border-b border-line/70 bg-cream/60 px-1.5 py-2.5 sm:grid sm:px-2 sm:py-3">
-        {highlights.map((label, index) => (
+        {(highlights ?? []).map((label, index) => (
           <div
             key={label}
             className={`flex flex-col items-center gap-1 px-1 text-center ${index > 0 ? "border-l border-line/80" : ""}`}
