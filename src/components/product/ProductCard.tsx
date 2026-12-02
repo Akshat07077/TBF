@@ -52,7 +52,7 @@ export function ProductCard({ product }: { product: Product }) {
       />
 
       {/* ── Image ──────────────────────────────────────────────────── */}
-      <div className="relative shrink-0 bg-[#c8c4e0] transition-colors duration-500 group-hover:bg-[#f5ede0]">
+      <div className="relative shrink-0 bg-[#ede3d1] transition-colors duration-500 group-hover:bg-[#f4ede0]">
         <Link href={`/product/${product.slug}`} className="relative block aspect-[4/3] w-full overflow-hidden p-3 sm:p-4">
           <div className="relative h-full w-full overflow-hidden rounded-lg">
             <Image

@@ -4,12 +4,14 @@ import { useCart } from "@/components/providers/Providers";
 import { QuantitySelector } from "@/components/ui/QuantitySelector";
 import { businessConfig } from "@/lib/businessConfig";
 import { formatINR, frequencyLabel } from "@/lib/format";
-import { productSizeVariants } from "@/lib/productVariants";
+import { productSizeVariants, variantPrice } from "@/lib/productVariants";
+import { fireCartSpark } from "@/lib/sparkAnimation";
+import { useCatalogProducts } from "@/lib/catalogStore";
 import { AnimatePresence, motion } from "framer-motion";
-import { X } from "lucide-react";
+import { ShoppingCart, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 
 /* ─── Shared animation variants ─────────────────────────────────────────────── */
 const backdropVariants = {
@@ -145,6 +147,94 @@ export function OrderSummary({
   );
 }
 
+/* ─── Empty state with bestsellers ─────────────────────────────────────────── */
+function EmptyState({ closeCart }: { closeCart: () => void }) {
+  const { addItem } = useCart();
+  const catalog = useCatalogProducts();
+  const btnRefs = useRef<(HTMLButtonElement | null)[]>([]);
+
+  // Pick top 3 bestsellers / featured products
+  const picks = catalog
+    .filter((p) => p.available && (p.badge === "bestseller" || p.featured))
+    .slice(0, 3);
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0, transition: { delay: 0.1, duration: 0.3 } }}
+      className="py-8"
+    >
+      <p className="font-display text-3xl">The basket is empty.</p>
+      <Link
+        href="/shop"
+        onClick={closeCart}
+        className="mt-2 inline-block text-sm text-muted underline-offset-4 hover:text-ink hover:underline"
+      >
+        Browse all products →
+      </Link>
+
+      {picks.length > 0 && (
+        <div className="mt-7">
+          <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#c18a43]">
+            Best sellers
+          </p>
+          <ul className="space-y-3">
+            {picks.map((product, i) => {
+              const variant = productSizeVariants(product)[0]!;
+              const price = variantPrice(product.price, variant);
+              return (
+                <li key={product.id} className="flex items-center gap-3 rounded-xl border border-line bg-white p-2.5 shadow-sm">
+                  {/* Image */}
+                  <Link
+                    href={`/product/${product.slug}`}
+                    onClick={closeCart}
+                    className="relative h-16 w-14 flex-shrink-0 overflow-hidden rounded-lg bg-[#ede3d1]"
+                  >
+                    <Image
+                      src={product.image}
+                      alt={product.imageAlt}
+                      fill
+                      sizes="56px"
+                      className="object-contain object-center p-1"
+                    />
+                  </Link>
+
+                  {/* Info */}
+                  <div className="min-w-0 flex-1">
+                    <Link href={`/product/${product.slug}`} onClick={closeCart}>
+                      <p className="line-clamp-1 text-[13px] font-medium text-ink hover:text-[#6b3e2e]">
+                        {product.name}
+                      </p>
+                    </Link>
+                    <p className="mt-0.5 text-[12px] font-semibold text-ink">
+                      {formatINR(price)}
+                      <span className="ml-1 font-normal text-muted">/ {variant.label}</span>
+                    </p>
+                  </div>
+
+                  {/* Quick-add button */}
+                  <button
+                    ref={(el) => { btnRefs.current[i] = el; }}
+                    type="button"
+                    onClick={(e) => {
+                      addItem({ productId: product.id, quantity: 1, mode: "once", sizeId: variant.id });
+                      if (btnRefs.current[i]) fireCartSpark(btnRefs.current[i]!);
+                    }}
+                    className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-[#6b5f3a] text-cream transition hover:bg-[#47291f]"
+                    aria-label={`Add ${product.name} to cart`}
+                  >
+                    <ShoppingCart size={15} />
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      )}
+    </motion.div>
+  );
+}
+
 /* ─── CartDrawer ────────────────────────────────────────────────────────────── */
 export function CartDrawer() {
   const { isOpen, closeCart, summary } = useCart();
@@ -207,16 +297,7 @@ export function CartDrawer() {
             {/* Body */}
             <div className="flex-1 overflow-y-auto px-5">
               {summary.lines.length === 0 ? (
-                <motion.div
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0, transition: { delay: 0.1, duration: 0.3 } }}
-                  className="py-16"
-                >
-                  <p className="font-display text-3xl">The basket is empty.</p>
-                  <Link href="/shop" onClick={closeCart} className="mt-4 inline-block text-sm underline-offset-4 hover:underline">
-                    Shop fresh
-                  </Link>
-                </motion.div>
+                <EmptyState closeCart={closeCart} />
               ) : (
                 <OrderSummary
                   cta={
