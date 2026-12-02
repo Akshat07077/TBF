@@ -75,16 +75,16 @@ export function OrderSummary({
                 animate="visible"
                 exit="exit"
                 layout
-                className="flex gap-3 py-4"
+                className="flex gap-2.5 py-3 sm:gap-3 sm:py-4"
               >
-                <div className="relative h-16 w-14 shrink-0 overflow-hidden bg-paper-2">
+                <div className="relative h-14 w-12 shrink-0 overflow-hidden rounded-lg bg-paper-2 sm:h-16 sm:w-14">
                   <Image src={line.product.image} alt={line.product.imageAlt} fill className="object-cover" sizes="56px" />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <div className="flex items-start justify-between gap-3">
-                    <div>
-                      <p className="font-medium leading-tight">{line.product.name}</p>
-                      <p className="mt-1 text-xs text-muted">
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="min-w-0">
+                      <p className="line-clamp-1 text-[13px] font-medium leading-tight sm:text-sm">{line.product.name}</p>
+                      <p className="mt-0.5 text-[11px] text-muted sm:text-xs">
                         {(() => {
                           if (line.sizeId) {
                             const v = productSizeVariants(line.product).find((s) => s.id === line.sizeId);
@@ -98,19 +98,21 @@ export function OrderSummary({
                       type="button"
                       onClick={() => removeLine(line.id)}
                       aria-label={`Remove ${line.product.name}`}
-                      className="text-muted transition hover:text-ink"
+                      className="flex-shrink-0 text-muted transition hover:text-ink"
                     >
-                      <X size={16} />
+                      <X size={15} />
                     </button>
                   </div>
-                  <div className="mt-3 flex items-center justify-between">
+                  <div className="mt-2 flex items-center justify-between gap-2">
                     <QuantitySelector
                       value={line.quantity}
                       min={0}
                       onChange={(value) => updateQty(line.id, value)}
                       label={line.product.name}
                     />
-                    <AnimatedNumber value={line.lineTotal} />
+                    <span className="text-[13px] font-medium tabular-nums sm:text-sm">
+                      <AnimatedNumber value={line.lineTotal} />
+                    </span>
                   </div>
                 </div>
               </motion.li>
@@ -128,16 +130,16 @@ export function OrderSummary({
         <p className="mt-4 text-sm text-green">This order has free delivery.</p>
       ) : null}
 
-      <dl className="mt-5 space-y-2 border-t border-line pt-4 text-sm">
-        <div className="flex justify-between">
+      <dl className="mt-4 space-y-1.5 border-t border-line pt-3 text-sm sm:mt-5 sm:space-y-2 sm:pt-4">
+        <div className="flex justify-between text-[13px] sm:text-sm">
           <dt className="text-muted">Subtotal</dt>
           <dd><AnimatedNumber value={subtotal} /></dd>
         </div>
-        <div className="flex justify-between">
+        <div className="flex justify-between text-[13px] sm:text-sm">
           <dt className="text-muted">Delivery</dt>
           <dd className="tabular-nums">{delivery === 0 ? "Free" : formatINR(delivery)}</dd>
         </div>
-        <div className="flex justify-between pt-2 text-base font-medium">
+        <div className="flex justify-between pt-1.5 text-sm font-medium sm:pt-2 sm:text-base">
           <dt>Total</dt>
           <dd><AnimatedNumber value={total} /></dd>
         </div>
@@ -277,39 +279,39 @@ export function CartDrawer() {
             initial="hidden"
             animate="visible"
             exit="exit"
-            className="absolute inset-y-0 right-0 flex w-3/4 flex-col bg-cream shadow-[-20px_0_60px_rgba(28,25,21,0.22)] sm:w-full sm:max-w-md"
+            className="absolute inset-y-0 right-0 flex w-[88vw] flex-col bg-cream shadow-[-20px_0_60px_rgba(28,25,21,0.22)] sm:w-full sm:max-w-md"
           >
             {/* Header */}
-            <div className="flex items-center justify-between border-b border-line px-5 py-4">
-              <h2 className="font-display text-2xl tracking-[-0.03em]">Your basket</h2>
+            <div className="flex items-center justify-between border-b border-line px-4 py-3 sm:px-5 sm:py-4">
+              <h2 className="font-display text-xl tracking-[-0.03em] sm:text-2xl">Your basket</h2>
               <motion.button
                 type="button"
                 onClick={closeCart}
                 aria-label="Close"
                 whileHover={{ rotate: 90, scale: 1.1 }}
                 transition={{ duration: 0.18 }}
-                className="grid h-10 w-10 place-items-center text-muted hover:text-ink"
+                className="grid h-9 w-9 place-items-center text-muted hover:text-ink sm:h-10 sm:w-10"
               >
-                <X size={18} />
+                <X size={17} />
               </motion.button>
             </div>
 
             {/* Body */}
-            <div className="flex-1 overflow-y-auto px-5">
+            <div className="flex-1 overflow-y-auto px-4 sm:px-5">
               {summary.lines.length === 0 ? (
                 <EmptyState closeCart={closeCart} />
               ) : (
                 <OrderSummary
                   cta={
-                    <div className="flex flex-col gap-3">
+                    <div className="flex flex-col gap-2.5 sm:gap-3">
                       <Link
                         href="/checkout"
                         onClick={closeCart}
-                        className="inline-flex h-12 items-center justify-center bg-green text-cream transition hover:bg-green-2"
+                        className="inline-flex h-11 items-center justify-center bg-green text-sm text-cream transition hover:bg-green-2 sm:h-12"
                       >
                         Proceed to checkout
                       </Link>
-                      <Link href="/cart" onClick={closeCart} className="text-center text-sm text-muted hover:text-ink">
+                      <Link href="/cart" onClick={closeCart} className="text-center text-xs text-muted hover:text-ink sm:text-sm">
                         Review cart page
                       </Link>
                     </div>
