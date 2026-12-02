@@ -182,17 +182,16 @@ export function ProductCard({ product }: { product: Product }) {
         </div>
 
         {/* Controls */}
-        <div className="mt-auto flex flex-col gap-1.5 pt-2 sm:gap-2 sm:pt-3">
+        <div
+          className="mt-auto flex flex-col gap-1.5 pt-2 sm:gap-2 sm:pt-3"
+          onClick={(e) => e.stopPropagation()}
+        >
 
           {/* Size selector */}
           <select
             value={sizeId}
             aria-label={`${product.name} size`}
-            onClick={(e) => e.stopPropagation()}
-            onChange={(e) => {
-              e.stopPropagation();
-              setSizeId(e.target.value as typeof sizeId);
-            }}
+            onChange={(e) => setSizeId(e.target.value as typeof sizeId)}
             className="h-8 w-full appearance-none rounded-lg border border-[#e8dfc8] bg-[#faf6ef] px-2.5 pr-7 text-[11px] text-ink outline-none transition focus:border-[#c18a43] sm:h-10 sm:px-3 sm:pr-8 sm:text-sm"
             style={{
               backgroundImage:
