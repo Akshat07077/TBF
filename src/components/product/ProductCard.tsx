@@ -53,14 +53,14 @@ export function ProductCard({ product }: { product: Product }) {
 
       {/* ── Image ──────────────────────────────────────────────────── */}
       <div className="relative shrink-0">
-        <Link href={`/product/${product.slug}`} className="relative block aspect-[4/3] w-full overflow-hidden">
+        <Link href={`/product/${product.slug}`} className="relative block aspect-[4/3] w-full overflow-hidden p-2 sm:p-3">
           <div className="relative h-full w-full overflow-hidden">
             <Image
               src={product.image}
               alt={product.imageAlt}
               fill
               sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-              className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.06]"
+              className="object-contain object-center transition-transform duration-700 ease-out group-hover:scale-[1.06]"
               unoptimized={product.image.startsWith("data:")}
             />
           </div>
