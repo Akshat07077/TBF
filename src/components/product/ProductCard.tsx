@@ -46,19 +46,24 @@ export function ProductCard({ product }: { product: Product }) {
     <article className="group relative flex h-full w-full flex-col overflow-hidden rounded-xl border border-[#e8dfc8] bg-white shadow-[0_4px_16px_-6px_rgba(71,41,31,0.12)] transition-all duration-300 hover:-translate-y-1 hover:border-[#c18a43]/60 hover:shadow-[0_14px_32px_-6px_rgba(71,41,31,0.2)] sm:rounded-2xl">
 
       {/* Gold sweep line — animates left→right on hover */}
-      <span className="card-gold-line" aria-hidden="true" />
+      <span
+        aria-hidden="true"
+        className="absolute left-0 top-0 z-10 h-[3px] w-full origin-left scale-x-0 rounded-t-xl bg-gradient-to-r from-[#c18a43] via-[#f0ddb8] to-[#c18a43] transition-transform duration-[380ms] ease-out group-hover:scale-x-100"
+      />
 
       {/* ── Image ──────────────────────────────────────────────────── */}
-      <div className="relative shrink-0 overflow-hidden bg-[#c8c4e0] transition-colors duration-500 group-hover:bg-[#f5ede0]">
-        <Link href={`/product/${product.slug}`} className="relative block aspect-[4/3] w-full overflow-hidden">
-          <Image
-            src={product.image}
-            alt={product.imageAlt}
-            fill
-            sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-            className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.06]"
-            unoptimized={product.image.startsWith("data:")}
-          />
+      <div className="relative shrink-0 bg-[#c8c4e0] transition-colors duration-500 group-hover:bg-[#f5ede0]">
+        <Link href={`/product/${product.slug}`} className="relative block aspect-[4/3] w-full overflow-hidden p-3 sm:p-4">
+          <div className="relative h-full w-full overflow-hidden rounded-lg">
+            <Image
+              src={product.image}
+              alt={product.imageAlt}
+              fill
+              sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+              className="object-contain object-center transition-transform duration-700 ease-out group-hover:scale-[1.06]"
+              unoptimized={product.image.startsWith("data:")}
+            />
+          </div>
         </Link>
 
         {/* Badge — top left */}
