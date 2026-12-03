@@ -173,36 +173,24 @@ export function ProductDetails({ product }: { product: Product }) {
 
           {/* ── Size selection ── */}
           <div className="mt-6">
-            <p className="mb-4 text-[10px] font-bold uppercase tracking-[0.22em] text-[#9a8878]">
+            <p className="mb-3 text-[10px] font-bold uppercase tracking-[0.22em] text-[#9a8878]">
               Size
             </p>
-            <div className="flex items-start gap-6">
+            <div className="flex flex-wrap gap-2">
               {variants.map((v) => {
-                const vPrice = variantPrice(product.price, v);
                 const isActive = sizeId === v.id;
                 return (
                   <button
                     key={v.id}
                     type="button"
                     onClick={() => setSizeId(v.id)}
-                    className="relative flex flex-col items-start text-left transition-all duration-150"
+                    className={`h-8 rounded-full px-4 text-[13px] font-medium transition-all duration-150 ${
+                      isActive
+                        ? "bg-[#c18a43] text-white"
+                        : "border border-[#c18a43] bg-[#faf8f4] text-[#c18a43] hover:bg-[#f5e8cc]"
+                    }`}
                   >
-                    {/* Label — bold when active, muted otherwise */}
-                    <span className={`text-[14px] leading-snug transition-colors duration-150 ${
-                      isActive ? "font-bold text-[#1e1108]" : "font-normal text-[#9a8878] hover:text-[#4a3828]"
-                    }`}>
-                      {v.label}
-                    </span>
-                    {/* Price — gold when active */}
-                    <span className={`mt-0.5 text-[12px] tabular-nums transition-colors duration-150 ${
-                      isActive ? "text-[#c18a43]" : "text-[#b8a898]"
-                    }`}>
-                      {formatINR(vPrice)}
-                    </span>
-                    {/* Underline — only under active, same width as label */}
-                    <span className={`mt-1.5 h-0.5 w-full rounded-full bg-[#c18a43] transition-opacity duration-200 ${
-                      isActive ? "opacity-100" : "opacity-0"
-                    }`} />
+                    {v.label}
                   </button>
                 );
               })}
