@@ -82,9 +82,9 @@ export function PincodeChecker() {
   }
 
   return (
-    <div className="rounded-lg border border-[#e8dfc8] bg-[#faf6ef] px-4 py-3.5 text-sm">
+    <div className="rounded-xl border border-[#e8dfc8] bg-[#faf8f4] px-4 py-3.5 text-sm">
       {/* Header */}
-      <p className="flex items-center gap-1.5 text-[12px] font-semibold text-ink">
+      <p className="flex items-center gap-1.5 text-[12px] font-semibold text-[#2a1a0e]">
         <MapPin size={13} className="text-[#c18a43] flex-shrink-0" aria-hidden />
         Check delivery to your pincode
       </p>
@@ -105,13 +105,13 @@ export function PincodeChecker() {
           onKeyDown={handleKey}
           placeholder="6-digit pincode"
           aria-label="Pincode"
-          className="h-9 min-w-0 flex-1 rounded-lg border border-[#d6c9b0] bg-white px-3 text-[13px] text-ink outline-none transition focus:border-[#c18a43] focus:ring-1 focus:ring-[#c18a43]/20 placeholder:text-[#b8a898]"
+          className="h-10 min-w-0 flex-1 rounded-lg border border-[#d6c9b0] bg-white px-3.5 text-[13px] text-ink outline-none transition focus:border-[#c18a43] focus:ring-2 focus:ring-[#c18a43]/15 placeholder:text-[#c4b8a8]"
         />
         <button
           type="button"
           onClick={() => void check()}
           disabled={loading || pincode.length !== 6}
-          className="h-9 flex-shrink-0 rounded-lg bg-[#6b5f3a] px-4 text-[12px] font-semibold text-cream transition hover:bg-[#47291f] disabled:opacity-40"
+          className="h-10 flex-shrink-0 rounded-lg bg-[#5c4f2a] px-4 text-[12px] font-bold text-cream transition hover:bg-[#3d3318] disabled:opacity-40"
           aria-label="Check delivery"
         >
           {loading ? <Loader size={13} className="animate-spin" aria-hidden /> : "Check"}
@@ -128,7 +128,7 @@ export function PincodeChecker() {
         <div className="mt-2.5">
           {result.serviceable ? (
             <div className="space-y-0.5">
-              <p className="flex items-center gap-1.5 text-[13px] font-medium text-green">
+              <p className="flex items-center gap-1.5 text-[12.5px] font-semibold text-[#2d7a4f]">
                 <CheckCircle size={13} aria-hidden />
                 Delivery available to {pincode}
               </p>
@@ -141,7 +141,7 @@ export function PincodeChecker() {
             </div>
           ) : (
             <div className="space-y-0.5">
-              <p className="flex items-center gap-1.5 text-[13px] font-medium text-clay">
+              <p className="flex items-center gap-1.5 text-[12.5px] font-semibold text-clay">
                 <XCircle size={13} aria-hidden />
                 Not yet available to {pincode}
               </p>
@@ -155,7 +155,7 @@ export function PincodeChecker() {
           <button
             type="button"
             onClick={clear}
-            className="mt-2 pl-5 text-[11px] text-muted underline-offset-2 hover:text-ink hover:underline"
+            className="mt-1.5 pl-5 text-[11px] text-muted underline-offset-2 hover:text-ink hover:underline"
           >
             Try another pincode
           </button>
@@ -163,7 +163,7 @@ export function PincodeChecker() {
       ) : null}
 
       {/* Payment methods */}
-      <p className="mt-3 border-t border-[#e8dfc8] pt-2.5 text-[10px] uppercase tracking-[0.12em] text-muted">
+      <p className="mt-3 border-t border-[#e8dfc8] pt-2.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-muted">
         UPI · Card · Cash on delivery
       </p>
     </div>
