@@ -82,7 +82,7 @@ export function PincodeChecker() {
   }
 
   return (
-    <div className="rounded-xl border border-[#e8dfc8] bg-[#faf8f4] px-4 py-3.5 text-sm">
+    <div className="text-sm">
       {/* Header */}
       <p className="flex items-center gap-1.5 text-[12px] font-semibold text-[#2a1a0e]">
         <MapPin size={13} className="text-[#c18a43] flex-shrink-0" aria-hidden />
