@@ -1,7 +1,6 @@
 "use client";
 
 import { FloatingParticles } from "@/components/ui/FloatingParticles";
-import { ChevronLeft, ChevronRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
@@ -108,22 +107,6 @@ export function Hero() {
               </div>
             </div>
 
-            <button
-              type="button"
-              onClick={() => go(-1)}
-              className="absolute left-1.5 top-1/2 z-20 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-full bg-cream/85 text-ink shadow-sm backdrop-blur-sm transition hover:bg-cream sm:left-3 sm:h-10 sm:w-10"
-              aria-label="Previous slide"
-            >
-              <ChevronLeft size={16} />
-            </button>
-            <button
-              type="button"
-              onClick={() => go(1)}
-              className="absolute right-1.5 top-1/2 z-20 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-full bg-cream/85 text-ink shadow-sm backdrop-blur-sm transition hover:bg-cream sm:right-3 sm:h-10 sm:w-10"
-              aria-label="Next slide"
-            >
-              <ChevronRight size={16} />
-            </button>
           </div>
         </div>
 
