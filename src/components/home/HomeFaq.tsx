@@ -12,19 +12,11 @@ const categories: Array<{ label: string; items: FaqItem[] }> = [
     items: [
       {
         q: "What do you actually sell?",
-        a: "A2 bilona ghee from Gir cows and Murrah buffaloes, and cold-pressed mustard, groundnut, and sesame oils. All six products are in the shop.",
+        a: "A2 bilona ghee from Gir cows and Murrah buffaloes, and cold-pressed mustard, groundnut, and sesame oils. All products are in the shop.",
       },
       {
         q: "Are the products organic or certified?",
-        a: "We only state what is on the packaging — bilona method, cold-pressed, A2 breed names. We do not invent organic seals, FSSAI marketing badges, or lab scores that have not been published by the farm.",
-      },
-      {
-        q: "What does 'bilona method' mean?",
-        a: "Bilona is the Vedic hand-churning process: whole milk is curdled, the curd is hand-churned in earthen pots to separate butter, and the butter is then slow-cooked into ghee. It is the method named on our ghee labels.",
-      },
-      {
-        q: "What does 'cold-pressed' mean for the oils?",
-        a: "Cold-pressed means the oil is extracted from seeds using mechanical pressure only, without applying heat. The oil retains its natural aroma, colour, and nutrients. No chemicals are added at any stage.",
+        a: "We only state what is on the packaging — bilona method, cold-pressed, A2 breed names. We do not invent organic seals or FSSAI marketing badges not published by the farm.",
       },
     ],
   },
@@ -36,46 +28,21 @@ const categories: Array<{ label: string; items: FaqItem[] }> = [
         a: `Orders are delivered in the morning window ${businessConfig.morningWindow}. Delivery is ₹${businessConfig.deliveryFee} per order and free once your cart reaches ₹${businessConfig.freeDeliveryThreshold}.`,
       },
       {
-        q: "Which areas do you deliver to?",
-        a: "We are expanding. Use the pincode checker on any product page to confirm delivery to your address before you order.",
-      },
-      {
         q: "How do I track my order?",
         a: "Go to the Track My Order page, enter the email you used at checkout, verify with the OTP we send, and you will see your live order status.",
       },
-      {
-        q: "Can I change or cancel an order?",
-        a: "Contact us on WhatsApp or the contact page as soon as possible. We can usually make changes before the order is packed for the morning slot.",
-      },
     ],
   },
   {
-    label: "Subscriptions",
+    label: "Subscriptions & Accounts",
     items: [
       {
         q: "Can I subscribe for regular deliveries?",
-        a: "Yes. Set weekly or monthly deliveries for ghee and oils from the product page or the subscription builder. You can pause, skip, or change quantities from your account at any time.",
-      },
-      {
-        q: "What happens if I want to skip a delivery?",
-        a: "Log in to your account, go to Subscriptions, and hit Skip for that delivery. No charges are made for skipped deliveries.",
-      },
-    ],
-  },
-  {
-    label: "Payments & Accounts",
-    items: [
-      {
-        q: "What payment methods do you accept?",
-        a: "UPI, debit and credit cards, netbanking via Cashfree, and cash on delivery.",
+        a: "Yes. Set weekly or monthly deliveries from the product page or the subscription builder. Pause, skip, or change quantities from your account at any time.",
       },
       {
         q: "Do I need an account to order?",
         a: "No. Guest checkout works without an account. Create one if you want to track orders across devices, manage subscriptions, or save your address.",
-      },
-      {
-        q: "How do I reorder or ask a question?",
-        a: "Use the shop to reorder, or reach us on WhatsApp from the site or the contact page. The admin panel is for the team managing catalog and orders.",
       },
     ],
   },
@@ -166,30 +133,9 @@ export function HomeFaq() {
           </p>
         </div>
 
-        {/* ── Categories ──────────────────────────────────────────── */}
-        <div className="mt-12 grid gap-10 lg:grid-cols-12 lg:gap-14">
-
-          {/* Left: category nav (desktop sticky) */}
-          <nav
-            aria-label="FAQ categories"
-            className="hidden lg:col-span-3 lg:block lg:sticky lg:top-28 lg:self-start"
-          >
-            <ul className="space-y-1">
-              {categories.map((cat) => (
-                <li key={cat.label}>
-                  <a
-                    href={`#faq-${cat.label.toLowerCase().replace(/\s+/g, "-")}`}
-                    className="block py-1.5 text-[13px] text-muted transition hover:text-ink"
-                  >
-                    {cat.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          {/* Right: questions */}
-          <div className="space-y-10 lg:col-span-9">
+        {/* ── Questions ───────────────────────────────────────────── */}
+        <div className="mt-12">
+          <div className="space-y-10">
             {categories.map((cat) => {
               const catStart = globalCounter;
               globalCounter += cat.items.length;
@@ -258,7 +204,6 @@ export function HomeFaq() {
                 </div>
               </div>
             </div>
-          </div>
         </div>
       </div>
     </section>
