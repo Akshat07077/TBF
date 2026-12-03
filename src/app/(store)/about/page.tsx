@@ -78,7 +78,7 @@ export default function AboutPage() {
             ) : null}
           </div>
         </div>
-        <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-[#ede3d1] lg:col-span-6">
+        <div className="relative aspect-[4/5] overflow-hidden rounded-2xl lg:col-span-6">
           <Image
             src="/images/brand/gir-ghee-kitchen.jpg"
             alt="Three Brothers Farm A2 Gir Cow Desi Ghee jar"
