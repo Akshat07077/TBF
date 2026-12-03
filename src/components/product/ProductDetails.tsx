@@ -171,12 +171,12 @@ export function ProductDetails({ product }: { product: Product }) {
              lowStock ? `Only ${product.stock} remaining` : "✓ In stock · Ready to ship"}
           </p>
 
-          {/* ── Size selection — horizontal text tabs, no boxes ── */}
+          {/* ── Size selection ── */}
           <div className="mt-6">
-            <p className="mb-3 text-[10px] font-bold uppercase tracking-[0.22em] text-[#9a8878]">
+            <p className="mb-4 text-[10px] font-bold uppercase tracking-[0.22em] text-[#9a8878]">
               Size
             </p>
-            <div className="flex gap-0 border-b border-[#ecdfc8]">
+            <div className="flex items-start gap-6">
               {variants.map((v) => {
                 const vPrice = variantPrice(product.price, v);
                 const isActive = sizeId === v.id;
@@ -185,20 +185,24 @@ export function ProductDetails({ product }: { product: Product }) {
                     key={v.id}
                     type="button"
                     onClick={() => setSizeId(v.id)}
-                    className={`relative flex flex-col items-start pb-3 pr-6 text-left transition-all duration-150 ${
-                      isActive ? "text-[#1e1108]" : "text-[#9a8878] hover:text-[#4a3828]"
-                    }`}
+                    className="relative flex flex-col items-start text-left transition-all duration-150"
                   >
-                    <span className={`text-[14px] font-semibold ${isActive ? "" : ""}`}>
+                    {/* Label — bold when active, muted otherwise */}
+                    <span className={`text-[14px] leading-snug transition-colors duration-150 ${
+                      isActive ? "font-bold text-[#1e1108]" : "font-normal text-[#9a8878] hover:text-[#4a3828]"
+                    }`}>
                       {v.label}
                     </span>
-                    <span className={`text-[12px] ${isActive ? "text-[#c18a43]" : "text-[#b8a898]"}`}>
+                    {/* Price — gold when active */}
+                    <span className={`mt-0.5 text-[12px] tabular-nums transition-colors duration-150 ${
+                      isActive ? "text-[#c18a43]" : "text-[#b8a898]"
+                    }`}>
                       {formatINR(vPrice)}
                     </span>
-                    {/* Active underline indicator */}
-                    {isActive && (
-                      <span className="absolute bottom-0 left-0 h-0.5 w-full bg-[#c18a43]" />
-                    )}
+                    {/* Underline — only under active, same width as label */}
+                    <span className={`mt-1.5 h-0.5 w-full rounded-full bg-[#c18a43] transition-opacity duration-200 ${
+                      isActive ? "opacity-100" : "opacity-0"
+                    }`} />
                   </button>
                 );
               })}
